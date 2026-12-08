@@ -1,5 +1,7 @@
 # ASUS Pro WS W890E-SAGE SE
 
+[0603 默认免密、手动设密与改密的完整离线审查 CAP、最终回读及原生登录接口状态](opt-in-0603/README.md)
+
 [0603 本地登录身份、失效时点与固件维护方接口请求](login-owner-0603/README.md)
 
 [0603 原生 Security 改密整包离线审查件、双构建和管理员登录接口缺项](selection-cap-0603/README.md)

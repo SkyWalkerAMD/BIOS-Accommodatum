@@ -1,0 +1,542 @@
+--- a/management_live04/publisher.c
++++ b/management_live04/publisher.c
+@@ -1,5 +1,6 @@
+ #include "internal.h"
+ #include "password_status.h"
++
+ typedef ES(EA *GET_STRING)(STRINGS*,const char*,HANDLE,uint16_t,C16*,UN*,void**);
+ static C16 *texts[6]={0,U("Set or change the independent password."),
+  U("Clear Ai Tweaker Password"),U("Current password is required to clear protection."),
+@@ -7,27 +8,46 @@
+ static C16 *prompt_text(MP_STATE *s, unsigned index, unsigned language){
+  return index ? texts[index] : w890_password_label(w890_password_core.mode,s->languages[language]);
+ }
+-static int get_languages(MP_STATE*s,uint64_t ticket){
+- char all[512];UN n=sizeof(all);memset(all,0xa5,sizeof(all));
+- if(!mp_window(s,ticket))return 0;
+- ES status=s->binding.strings->languages(s->binding.strings,s->binding.hii,all,&n);
+- if(!mp_window(s,ticket)||FAILED(status)||!n||n>sizeof(all))return 0;
+- UN used=0;while(used<n&&all[used])used++;if(used==n)return 0;n=used+1;
+- unsigned count=0;UN at=0;
+- while(at<n-1){
+-  if(count==MP_MAX_LANGUAGES)return 0;UN begin=at;
+-  while(at<n-1&&all[at]!=';'){
+-   char c=all[at];if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'))return 0;at++;
+-  }
+-  UN size=at-begin;if(!size||size>=32)return 0;
+-  memcpy(s->languages[count],all+begin,size);s->languages[count][size]=0;
+-  /* Keyword/config languages are not UI translations and are never modified
+-   * as if they were. Unknown layouts stop before any string mutation. */
+-  if(size>=6&&!memcmp(s->languages[count],"x-UEFI",6))return 0;
+-  for(unsigned i=0;i<count;i++)if(!memcmp(s->languages[i],s->languages[count],32))return 0;
+-  count++;if(at<n-1){at++;if(at==n-1)return 0;}
+- }
+- s->language_count=count;return count>0;
++
++/* The keyword language from this board has no display strings. Only accept
++ * the exact private tag that is present in the hash-bound 0603 package. */
++static int get_languages(MP_STATE *s, uint64_t ticket)
++{
++    char all[512];
++    UN size=sizeof(all);
++    memset(all,0xa5,sizeof(all));
++    if (!mp_window(s,ticket) ||
++        FAILED(s->binding.strings->languages(s->binding.strings,s->binding.hii,all,&size)) ||
++        !mp_window(s,ticket) || !size || size>sizeof(all)) return 0;
++    unsigned count=0, keyword=0;
++    UN begin=0;
++    while (begin<size) {
++        UN end=begin;
++        while (end<size && all[end]!=';' && all[end]) {
++            char c=all[end++];
++            if (!((c>='a' && c<='z') || (c>='A' && c<='Z') ||
++                  (c>='0' && c<='9') || c=='-')) return 0;
++        }
++        UN bytes=end-begin;
++        if (end==size || !bytes || bytes>=sizeof(s->languages[0])) return 0;
++        if (bytes>=6 && !memcmp(all+begin,"x-UEFI",6)) {
++            if (bytes!=sizeof("x-UEFI-AMI")-1 || memcmp(all+begin,"x-UEFI-AMI",bytes) || keyword++) return 0;
++        } else {
++            if (count==MP_MAX_LANGUAGES) return 0;
++            for (unsigned i=0;i<count;++i) {
++                if (!memcmp(s->languages[i],all+begin,bytes) && !s->languages[i][bytes]) return 0;
++            }
++            memcpy(s->languages[count],all+begin,bytes);
++            s->languages[count++][bytes]=0;
++        }
++        if (!all[end]) {
++            s->language_count=count;
++            /* OVMF returns the terminated list with the original capacity. */
++            return count==9;
++        }
++        begin=end+1;
++    }
++    return 0;
+ }
+ static int string_equal(MP_STATE*s,uint64_t ticket,unsigned language,uint16_t id,const C16*expected){
+  C16 value[256];UN n=sizeof(value);memset(value,0xa5,sizeof(value));
+@@ -37,107 +57,361 @@
+  UN expected_size=0;while(expected[expected_size]){if(++expected_size>=255)return 0;}
+  return n==(expected_size+1)*2&&!memcmp(value,expected,n);
+ }
+-static int strings_absent(MP_STATE*s,uint64_t ticket){
+- for(unsigned i=0;i<6;i++){if(s->tokens[i]){for(unsigned lang=0;lang<s->language_count;lang++){
+-  C16 value[2];UN n=sizeof(value);if(!mp_window(s,ticket))return 0;
+-  ES status=((GET_STRING)s->binding.strings->get_string)(s->binding.strings,s->languages[lang],s->binding.hii,s->tokens[i],value,&n,0);
+-  if(!mp_window(s,ticket)||(status!=ERR(14)&&status!=ERR(2)))return 0;
+- }}}return 1;
+-}
+-static int add_strings(MP_STATE*s,uint64_t ticket){
+- for(unsigned i=0;i<6;i++){
+-  if(!mp_window(s,ticket))return 0;s->dirty=1;s->stage=MP_STRINGS;
+-  uint16_t token=0;ES status=s->binding.strings->new_string(s->binding.strings,s->binding.hii,&token,s->languages[0],0,prompt_text(s,i,0),0);
+-  /* Retain an output ID only when it cannot alias a pre-existing string.
+-   * Even a failed NewString may have mutated HII: dirty was set beforehand. */
+-  if(token>s->previous_max_token)s->tokens[i]=token;
+-  if(!mp_window(s,ticket)||FAILED(status)||!token||token<=s->previous_max_token)return 0;
+-  for(unsigned previous=0;previous<i;previous++)if(token==s->tokens[previous])return 0;
+-  if(!string_equal(s,ticket,0,token,prompt_text(s,i,0)))return 0;
+-  for(unsigned lang=1;lang<s->language_count;lang++){
+-   if(!mp_window(s,ticket))return 0;
+-   status=s->binding.strings->set_string(s->binding.strings,s->binding.hii,token,s->languages[lang],prompt_text(s,i,lang),0);
+-   if(!mp_window(s,ticket)||FAILED(status)||!string_equal(s,ticket,lang,token,prompt_text(s,i,lang)))return 0;
+-  }
+- }return 1;
+-}
+-static int recoverable(MP_STATE*s,const uint8_t*current,UN n){
+- const uint8_t*form=0;UN fn=0;uint16_t maximum=0;
+- if(!mp_package(current,n,&form,&fn,&maximum))return 0;
+- if(!mp_original_forms(form,fn)){
+-  const uint8_t*published=0;UN pn=0;
+-  if(!s->published_package||!mp_package(s->published_package,s->published_size,&published,&pn,&maximum)||pn!=fn||memcmp(form,published,fn))return 0;
+- }
+- UN a=20,b=20;
+- for(;;){
+-  if(s->original_size-a<4||n-b<4)return 0;uint32_t ah=mp_u32(s->original_package+a),bh=mp_u32(current+b),an=ah&0xffffff,bn=bh&0xffffff;
+-  if(an<4||an>s->original_size-a||bn<4||bn>n-b||(ah>>24)!=(bh>>24))return 0;
+-  if((ah>>24)==4){if(an<48||bn<an||s->original_package[a+an-1]||memcmp(s->original_package+a+4,current+b+4,an-5))return 0;}
+-  else if((ah>>24)!=2&&(an!=bn||memcmp(s->original_package+a,current+b,an)))return 0;
+-  if((ah>>24)==0xdf)return a+an==s->original_size&&b+bn==n;a+=an;b+=bn;
+- }
+-}
+-static MP_RESULT restore(MP_STATE*s,uint64_t ticket){
+- if(!mp_window(s,ticket)||!mp_identity(s,1)||!mp_window(s,ticket)){s->stage=s->ended?MP_TERMINAL:MP_RECOVERY_REQUIRED;return s->ended?MP_ENDED:MP_DIRTY;}
+- if(!s->original_package||!s->original_size)return MP_INVALID;
+- UN n=0;uint8_t*current=mp_export(s,ticket,&n);
+- /* A vanished, reassigned or foreign package handle is not ours to repair. */
+- if(!current||!recoverable(s,current,n)){mp_free(s,current);s->stage=MP_RECOVERY_REQUIRED;return MP_DIRTY;}
+- mp_free(s,current);
+- if(!mp_window(s,ticket))return MP_DIRTY;
+- ES status=s->binding.database->update_list(s->binding.database,s->binding.hii,s->original_package);
+- if(!mp_window(s,ticket)){s->stage=s->ended?MP_TERMINAL:MP_RECOVERY_REQUIRED;return s->ended?MP_ENDED:MP_DIRTY;}
+- current=mp_export(s,ticket,&n);int exact=current&&n==s->original_size&&!memcmp(current,s->original_package,n);mp_free(s,current);
+- if(!exact||!strings_absent(s,ticket)||!mp_identity(s,1)||!mp_window(s,ticket)){
+-  s->stage=s->ended?MP_TERMINAL:MP_RECOVERY_REQUIRED;return s->ended?MP_ENDED:MP_DIRTY;
+- }
+- if(!s->authority.restoration_finished(s->authority.context,ticket)||!mp_window(s,ticket)){s->stage=MP_RECOVERY_REQUIRED;return MP_DIRTY;}
+- s->dirty=0;s->stage=MP_RESTORED;return FAILED(status)?MP_ROLLED_BACK:MP_OK;
+-}
+-MP_RESULT mp_publish(MP_STATE*s,uint64_t ticket){
+- if(!mp_live(s))return s==mp_current&&s->ended?MP_ENDED:MP_INVALID;
+- if(s->busy||s->management_busy)return MP_BUSY;if(s->stage!=MP_BOUND||s->original_package)return MP_INVALID;
+- if(!mp_window(s,ticket)||!mp_identity(s,1)||!mp_window(s,ticket))return MP_DENIED;
+- s->busy=1;s->active_window=ticket;MP_RESULT result=MP_IO;uint8_t*strings_pack=0,*changed=0,*update=0,*readback=0;
+- UN n=0,fn=0;const uint8_t*f=0;uint16_t maximum=0;size_t written=0;
+- s->original_package=mp_export(s,ticket,&s->original_size);
+- if(!s->original_package||!mp_package(s->original_package,s->original_size,&f,&fn,&s->previous_max_token)||!mp_original_forms(f,fn)||!get_languages(s,ticket))goto done;
+- if(!add_strings(s,ticket))goto done;
+- strings_pack=mp_export(s,ticket,&n);
+- if(!strings_pack||!mp_package(strings_pack,n,&f,&fn,&maximum)||!mp_original_forms(f,fn)||
+-  !mp_string_growth_only(s->original_package,s->original_size,strings_pack,n))goto done;
+- changed=mp_alloc(s,ticket,fn+45);if(!changed||!w890_security_insert(f,fn,s->tokens,changed,fn+45,&written)||written!=fn+45)goto done;
+- s->published_size=n+45;s->published_package=mp_alloc(s,ticket,s->published_size);if(!s->published_package)goto done;
+- UN offset=(UN)(f-strings_pack);memcpy(s->published_package,strings_pack,offset);memcpy(s->published_package+offset,changed,written);
+- memcpy(s->published_package+offset+written,strings_pack+offset+fn,n-offset-fn);mp_put32(s->published_package+16,(uint32_t)s->published_size);
+- update=mp_alloc(s,ticket,written+24);if(!update)goto done;memcpy(update,s->original_package,16);mp_put32(update+16,(uint32_t)written+24);
+- memcpy(update+20,changed,written);mp_put32(update+20+written,0xdf000004);
+- if(!mp_window(s,ticket)||!mp_identity(s,1)||!mp_window(s,ticket))goto done;
+- ES status=s->binding.database->update_list(s->binding.database,s->binding.hii,update);
+- if(!mp_window(s,ticket)||FAILED(status))goto done;
+- readback=mp_export(s,ticket,&n);
+- if(!readback||n!=s->published_size||memcmp(readback,s->published_package,n)||!mp_nonform_equal(strings_pack,n-45,readback,n))goto done;
+- for(unsigned i=0;i<6;i++)for(unsigned lang=0;lang<s->language_count;lang++)if(!string_equal(s,ticket,lang,s->tokens[i],prompt_text(s,i,lang)))goto done;
+- if(!mp_identity(s,1)||!mp_window(s,ticket))goto done;
+- ap_sha256(changed,written,s->published_forms_sha256);
+- if(!s->authority.publication_finished(s->authority.context,ticket,s->tokens,s->published_forms_sha256)||!mp_window(s,ticket))goto done;
+- s->stage=MP_PUBLISHED;result=MP_OK;
++
++#define PART_COUNT 12u   /* FORMS, ten language packages, END */
++#define KEYWORD_PART 10u /* x-UEFI-AMI in the hash-bound stock list */
++
++typedef struct {
++    const uint8_t *header;
++    const uint8_t *part[PART_COUNT];
++    const uint8_t *device_path;
++    UN size;
++} PACKAGE_VIEW;
++
++static const uint8_t setup_list_guid[16] = {
++    0xd7,0x07,0x94,0x89,0xfe,0x99,0xd8,0x43,0x9a,0x21,0x79,0xec,0x32,0x8c,0xac,0x21
++};
++
++static UN part_size(const uint8_t *p)
++{
++    return mp_u32(p) & 0xffffff;
++}
++
++/* An HII database may export its driver-owned DEVICE_PATH. Save and compare
++ * it as part of the snapshot. It is never included in an update request.
++ */
++static int view(const uint8_t *data, UN size, PACKAGE_VIEW *v)
++{
++    if (!data || size < 24 || size > MP_MAX_PACKAGE || mp_u32(data + 16) != size ||
++        memcmp(data, setup_list_guid, sizeof(setup_list_guid))) return 0;
++    v->header = data;
++    v->device_path = 0;
++    v->size = size;
++    unsigned count = 0;
++    for (UN offset = 20; offset < size; ) {
++        if (size - offset < 4) return 0;
++        const uint8_t *p = data + offset;
++        UN bytes = part_size(p);
++        if (bytes < 4 || bytes > size - offset) return 0;
++        if (p[3] == 8) {
++            if (v->device_path || bytes < 8) return 0;
++            v->device_path = p;
++        } else {
++            unsigned kind = count == 0 ? 2 : count == PART_COUNT - 1 ? 0xdf : 4;
++            if (count == PART_COUNT || p[3] != kind) return 0;
++            if (kind == 0xdf && (bytes != 4 || offset + bytes != size)) return 0;
++            v->part[count++] = p;
++        }
++        offset += bytes;
++    }
++    return count == PART_COUNT;
++}
++
++static int same_part(const uint8_t *a, const uint8_t *b)
++{
++    if (!a || !b) return a == b;
++    UN bytes = part_size(a);
++    return bytes == part_size(b) && !memcmp(a, b, bytes);
++}
++
++static int same_keyword(const uint8_t *expected, const uint8_t *actual)
++{
++    if (same_part(expected, actual)) return 1;
++    /* EDK II aligns token ranges in its export. This is the exact SKIP2(6)
++     * expansion seen on OVMF. It defines no strings for the six new IDs.
++     */
++    static const uint8_t tail[] = {0x21, 6, 0, 0};
++    UN n = part_size(expected);
++    return n >= 48 && part_size(actual) == n + 3 && !expected[n - 1] &&
++           !memcmp(expected + 3, actual + 3, n - 4) && !memcmp(actual + n - 1, tail, sizeof(tail));
++}
++
++
++/* A verified later SetString may change only the first new status text. The
++ * other five private strings, all existing tokens and the language metadata
++ * must still match the package this publisher built. */
++static int known_status_change(const uint8_t *stock, const uint8_t *expected, const uint8_t *actual)
++{
++    UN old=part_size(stock), planned=part_size(expected), seen=part_size(actual);
++    if (old<48 || old>=planned || old>=seen || stock[old-1] ||
++        memcmp(expected+3,actual+3,old-4) || expected[old-1]!=0x14 || actual[old-1]!=0x14) return 0;
++    UN tail=old;
++    while (planned-tail>=2 && (expected[tail] || expected[tail+1])) tail+=2;
++    if (planned-tail<2) return 0;
++    tail+=2;
++    const unsigned modes[]={AP_MODE_UNCONFIGURED,AP_MODE_ENABLED,AP_MODE_FAULT};
++    for (unsigned j=0;j<sizeof(modes)/sizeof(modes[0]);++j) {
++        const C16 *text=w890_password_label(modes[j],(const char *)stock+46);
++        UN at=old;
++        while (seen-at>=2) {
++            C16 c=*text++;
++            if (actual[at]!=(uint8_t)c || actual[at+1]!=(uint8_t)(c>>8)) break;
++            at+=2;
++            if (!c) {
++                if (planned-tail==seen-at && !memcmp(expected+tail,actual+at,seen-at)) return 1;
++                break;
++            }
++        }
++    }
++    return 0;
++}
++
++static int compare_export(const PACKAGE_VIEW *stock, const PACKAGE_VIEW *updated,
++                          const uint8_t *bytes, UN length, int allow_partial)
++{
++    PACKAGE_VIEW current;
++    if (!view(bytes, length, &current) || !same_part(current.device_path, stock->device_path)) return 0;
++    for (unsigned i = 0; i < PART_COUNT; ++i) {
++        if (allow_partial && same_part(stock->part[i], current.part[i])) continue;
++        if (allow_partial && i > 0 && i < KEYWORD_PART &&
++            known_status_change(stock->part[i],updated->part[i],current.part[i])) continue;
++        if (i == KEYWORD_PART) {
++            if (!same_keyword(updated->part[i], current.part[i])) return 0;
++        } else if (!same_part(updated->part[i], current.part[i])) {
++            return 0;
++        }
++    }
++    return 1;
++}
++
++static const uint8_t *update_data(MP_STATE *s, uint64_t ticket, const PACKAGE_VIEW *v,
++                                  uint8_t **allocation, UN *size)
++{
++    *allocation = 0;
++    *size = v->size;
++    if (!v->device_path) return v->header;
++    *size -= part_size(v->device_path);
++    uint8_t *data = mp_alloc(s, ticket, *size);
++    if (!data) return 0;
++    memcpy(data, v->header, 20);
++    mp_put32(data + 16, (uint32_t)*size);
++    UN offset = 20;
++    for (unsigned i = 0; i < PART_COUNT; ++i) {
++        UN n = part_size(v->part[i]);
++        memcpy(data + offset, v->part[i], n);
++        offset += n;
++    }
++    *allocation = data;
++    return data;
++}
++
++static int authorized(MP_STATE *s, uint64_t ticket)
++{
++    return mp_window(s, ticket) && mp_identity(s, 1) && mp_window(s, ticket);
++}
++
++static int original_export(MP_STATE *s, uint64_t ticket)
++{
++    UN size = 0;
++    uint8_t *data = mp_export(s, ticket, &size);
++    int original = data && size == s->original_size && !memcmp(data, s->original_package, size);
++    mp_free(s, data);
++    return original;
++}
++
++static MP_RESULT dirty(MP_STATE *s)
++{
++    s->stage = s->ended ? MP_TERMINAL : MP_RECOVERY_REQUIRED;
++    return s->ended ? MP_ENDED : MP_DIRTY;
++}
++
++static int release_snapshots(MP_STATE *s, uint64_t ticket)
++{
++    if (!mp_window(s, ticket)) return 0;
++    uint8_t *buffer = s->original_package;
++    s->original_package = 0;
++    s->original_size = 0;
++    mp_free(s, buffer);
++    if (!mp_window(s, ticket)) return 0;
++    buffer = s->published_package;
++    s->published_package = 0;
++    s->published_size = 0;
++    mp_free(s, buffer);
++    return mp_window(s, ticket);
++}
++
++static MP_RESULT restore(MP_STATE *s, uint64_t ticket)
++{
++    PACKAGE_VIEW stock, updated;
++    if (!authorized(s, ticket) || !view(s->original_package, s->original_size, &stock) ||
++        !view(s->published_package, s->published_size, &updated)) return dirty(s);
++    UN n = 0;
++    uint8_t *current = mp_export(s, ticket, &n);
++    int already = current && n == s->original_size && !memcmp(current, s->original_package, n);
++    /* An unrelated edit, missing package or reassigned handle cannot be
++     * overwritten. A proven mixture of our old/new packages can be restored.
++     */
++    int ours = already || compare_export(&stock, &updated, current, n, 1);
++    if (!ours || !authorized(s, ticket)) {
++        mp_free(s, current);
++        return dirty(s);
++    }
++    ES status = 0;
++    if (!already) {
++        uint8_t *allocation = 0;
++        UN bytes;
++        const uint8_t *data = update_data(s, ticket, &stock, &allocation, &bytes);
++        UN fresh_size = 0;
++        uint8_t *fresh = data ? mp_export(s, ticket, &fresh_size) : 0;
++        if (!fresh || fresh_size != n || memcmp(current, fresh, n) || !mp_window(s, ticket)) {
++            mp_free(s, fresh);
++            mp_free(s, allocation);
++            mp_free(s, current);
++            return dirty(s);
++        }
++        status = s->binding.database->update_list(s->binding.database, s->binding.hii, (void *)data);
++        mp_free(s, fresh);
++        mp_free(s, allocation);
++    }
++    mp_free(s, current);
++    if (!authorized(s, ticket) || !original_export(s, ticket) || !mp_window(s, ticket) ||
++        !s->authority.restoration_finished(s->authority.context, ticket) || !mp_window(s, ticket))
++        return dirty(s);
++    s->dirty = 0;
++    s->stage = MP_RESTORED;
++    return FAILED(status) ? MP_ROLLED_BACK : MP_OK;
++}
++
++
++/* The nine UI packages in this exact stock list share their highest token.
++ * Emit new UCS-2 blocks in a private buffer before one database update. */
++static UN append_labels(MP_STATE *s, unsigned language, uint8_t *dst)
++{
++    UN pos=0;
++    for (unsigned i=0;i<6;++i) {
++        const C16 *text=prompt_text(s,i,language);
++        if (dst) dst[pos]=0x14;
++        ++pos;
++        C16 c;
++        do {
++            c=*text++;
++            if (dst) { dst[pos]=(uint8_t)c; dst[pos+1]=(uint8_t)(c>>8); }
++            pos+=2;
++        } while (c);
++    }
++    return pos;
++}
++
++MP_RESULT mp_publish(MP_STATE *s, uint64_t ticket)
++{
++    static const uint8_t stock_sha[32]={
++        0x75,0xa7,0x27,0x40,0x14,0x71,0xa1,0x7e,0xee,0xc7,0xd8,0xf9,0x65,0x47,0x33,0x2f,
++        0xaf,0x38,0xa5,0x8d,0xfa,0xe3,0x07,0x50,0xa1,0xf8,0x11,0x17,0xa2,0x30,0xb4,0xfa};
++    if (!mp_live(s)) return s && s==mp_current && s->ended ? MP_ENDED : MP_INVALID;
++    if (s->busy || s->management_busy) return MP_BUSY;
++    if (s->stage!=MP_BOUND || s->original_package || s->published_package) return MP_INVALID;
++    s->busy=1;
++    s->active_window=ticket;
++    PACKAGE_VIEW stock, updated;
++    uint8_t *canonical=0,*readback=0,digest[32];
++    const uint8_t *forms=0;
++    UN n=0,source_size,forms_size=0,offset;
++    unsigned lang_for[KEYWORD_PART]={0};
++    unsigned seen=0;
++    MP_RESULT result=MP_DENIED;
++    if (!authorized(s,ticket)) goto done;
++    result=MP_IO;
++    s->original_package=mp_export(s,ticket,&s->original_size);
++    if (!view(s->original_package,s->original_size,&stock)) goto done;
++    const uint8_t *source=update_data(s,ticket,&stock,&canonical,&source_size);
++    if (!source || !mp_package(source,source_size,&forms,&forms_size,&s->previous_max_token)) goto done;
++    ap_sha256(source,source_size,digest);
++    if (!ap_constant_equal(digest,stock_sha,sizeof(digest)) || !get_languages(s,ticket) ||
++        s->previous_max_token>UINT16_MAX-6) goto done;
++    for (unsigned i=0;i<6;++i) s->tokens[i]=(uint16_t)(s->previous_max_token+i+1);
++    s->published_size=source_size+45;
++    for (unsigned i=1;i<KEYWORD_PART;++i) {
++        const char *language=(const char *)stock.part[i]+46;
++        UN len=0;
++        while (language[len]) ++len; /* Exact stock package verified above. */
++        unsigned j=0;
++        while (j<s->language_count && (len>=sizeof(s->languages[j]) ||
++               memcmp(language,s->languages[j],len+1))) ++j;
++        if (j==s->language_count || (seen&(1u<<j))) goto done;
++        seen|=1u<<j;
++        lang_for[i]=j;
++        s->published_size+=append_labels(s,j,0);
++    }
++    s->published_package=mp_alloc(s,ticket,s->published_size);
++    if (!s->published_package) goto done;
++    memcpy(s->published_package,source,20);
++    mp_put32(s->published_package+16,(uint32_t)s->published_size);
++    offset=20;
++    size_t written=0;
++    if (!w890_security_insert(forms,forms_size,s->tokens,s->published_package+offset,
++                              forms_size+45,&written) || written!=forms_size+45) goto done;
++    offset+=written;
++    for (unsigned i=1;i<PART_COUNT;++i) {
++        const uint8_t *input=stock.part[i];
++        UN size=part_size(input);
++        uint8_t *dst=s->published_package+offset;
++        if (i<KEYWORD_PART) {
++            memcpy(dst,input,size-1);
++            size+=append_labels(s,lang_for[i],dst+size-1);
++            dst[size-1]=0;
++            mp_put32(dst,UINT32_C(0x04000000)|(uint32_t)size);
++        } else memcpy(dst,input,size);
++        offset+=size;
++    }
++    if (offset!=s->published_size || !view(s->published_package,offset,&updated)) goto done;
++    ap_sha256(updated.part[0],written,s->published_forms_sha256);
++    if (!authorized(s,ticket) || !original_export(s,ticket) || !mp_window(s,ticket)) goto done;
++    s->dirty=1;
++    s->stage=MP_STRINGS;
++    ES status=s->binding.database->update_list(s->binding.database,s->binding.hii,s->published_package);
++    if (FAILED(status) || !authorized(s,ticket)) goto done;
++    readback=mp_export(s,ticket,&n);
++    if (!compare_export(&stock,&updated,readback,n,0)) goto done;
++    for (unsigned i=0;i<6;++i)
++        for (unsigned j=0;j<s->language_count;++j)
++            if (!string_equal(s,ticket,j,s->tokens[i],prompt_text(s,i,j))) goto done;
++    if (!authorized(s,ticket) || !s->authority.publication_finished(s->authority.context,ticket,s->tokens,
++        s->published_forms_sha256) || !mp_window(s,ticket)) goto done;
++    s->stage=MP_PUBLISHED;
++    result=MP_OK;
+ done:
+- mp_free(s,readback);mp_free(s,update);mp_free(s,changed);mp_free(s,strings_pack);
+- if(result!=MP_OK&&s->dirty){MP_RESULT restored=restore(s,ticket);result=(restored==MP_OK||restored==MP_ROLLED_BACK)?MP_ROLLED_BACK:restored;}
+- if(s->ended)result=MP_ENDED;s->busy=0;return result;
+-}
+-MP_RESULT mp_rollback(MP_STATE*s,uint64_t ticket){
+- if(!mp_live(s))return s==mp_current&&s->ended?MP_ENDED:MP_INVALID;
+- if(s->busy||s->management_busy)return MP_BUSY;
+- if(!s->original_package||!s->dirty)return MP_INVALID;
+- s->busy=1;s->active_window=ticket;MP_RESULT result=restore(s,ticket);s->busy=0;return result;
+-}
+-ES EA mp_native_publish(void*context,uint64_t ticket){return mp_publish(context,ticket)==MP_OK?0:ERR(15);}
+-MP_RESULT mp_dispose(MP_STATE*s,uint64_t ticket){
+- if(!mp_live(s)||!mp_window(s,ticket)||s->busy||s->management_busy||s->dirty||
+-  (s->stage!=MP_BOUND&&s->stage!=MP_RESTORED)||!mp_identity(s,0)||!mp_window(s,ticket))return MP_DENIED;
+- s->active_window=ticket;void*original=s->original_package,*published=s->published_package;s->original_package=0;s->published_package=0;
+- mp_free(s,original);mp_free(s,published);
+- if(!mp_window(s,ticket)){s->stage=MP_RECOVERY_REQUIRED;return MP_DIRTY;}memset(s,0,sizeof(*s));mp_current=0;return MP_OK;
+-}
++    mp_free(s,readback);
++    mp_free(s,canonical);
++    if (result!=MP_OK && s->dirty) {
++        MP_RESULT restored=restore(s,ticket);
++        result=(restored==MP_OK || restored==MP_ROLLED_BACK) ? MP_ROLLED_BACK : restored;
++    } else if (result!=MP_OK && (s->original_package || s->published_package)) {
++        release_snapshots(s,ticket);
++    }
++    if (s->ended) result=MP_ENDED;
++    s->busy=0;
++    return result;
++}
++
++MP_RESULT mp_rollback(MP_STATE *s, uint64_t ticket)
++{
++    if (!mp_live(s)) return s && s == mp_current && s->ended ? MP_ENDED : MP_INVALID;
++    if (s->busy || s->management_busy) return MP_BUSY;
++    if (!s->original_package || !s->dirty) return MP_INVALID;
++    s->busy = 1;
++    s->active_window = ticket;
++    MP_RESULT result = restore(s, ticket);
++    s->busy = 0;
++    return result;
++}
++
++ES EA mp_native_publish(void *context, uint64_t ticket)
++{
++    return mp_publish(context, ticket) == MP_OK ? 0 : ERR(15);
++}
++
++MP_RESULT mp_dispose(MP_STATE *s, uint64_t ticket)
++{
++    if (!mp_live(s)) return MP_DENIED;
++    if (s->busy || s->management_busy) return MP_BUSY;
++    if (s->dirty || (s->stage != MP_BOUND && s->stage != MP_RESTORED)) return MP_DENIED;
++    s->busy = 1;
++    s->active_window = ticket;
++    if (!mp_window(s, ticket) || !mp_identity(s, 0) || !release_snapshots(s, ticket)) {
++        s->busy = 0;
++        return s->ended ? MP_ENDED : MP_DENIED;
++    }
++    memset(s, 0, sizeof(*s));
++    mp_current = 0;
++    return MP_OK;
++}

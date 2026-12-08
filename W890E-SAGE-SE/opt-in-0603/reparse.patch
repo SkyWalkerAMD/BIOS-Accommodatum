@@ -1,0 +1,94 @@
+--- a/integration05/make_static_sources.py
++++ b/integration05/make_static_sources.py
+@@ -53,6 +53,7 @@
+ s=s.replace('uint8_t package[PKG_CAP],forms', 'uint8_t spf_scratch[0xf245c];uint8_t package[PKG_CAP],forms')
+ s=s.replace('cp(s.package,(void*)raw,0xf245c);s.package[0x54]=4;s.package[0xee040]=0;return digest(s.package,0xf245c,h);','cp(s.spf_scratch,(void*)raw,0xf245c);s.spf_scratch[0x54]=4;s.spf_scratch[0xee040]=0;return digest(s.spf_scratch,0xf245c,h);')
+ s+='''
++#include "../navigation05/navigation.h"
+ /* Called by a five-byte JMP from the original parser prologue. RETADDR is
+  * therefore the original AMITSE caller, not a caller-supplied address. */
+ API ES EA i05_preparse(void){
+@@ -74,6 +75,7 @@
+  if(!identity_live(1))goto failed;
+  uintptr_t native=s.tse.base+i05_layout_symbol("i05_original_parser",1);
+  if(native==s.tse.base||!no_range(native,10,NO_READ|NO_EXEC))goto failed;
++ n05_parser_enter();
+  ES r=((ES(EA*)(void))native)();s.parsing=0;pop(f);return r;
+ failed:s.parsing=0;s.pubtoken=0;s.changing=0;revoke();pop(f);i05_failure();
+ }
+--- a/navigation05/navigation.h
++++ b/navigation05/navigation.h
+@@ -9,6 +9,8 @@
+ void *EA n05_history_reallocate(void *,UN,UN);
+ void EA n05_forget_history(void *); /* exact free-stub callsites only */
+ uint32_t EA n05_fallback_main(void);
++/* Invalidate the previous visit immediately before a verified native parse. */
++void EA n05_parser_enter(void);
+ ES EA n05_check(uint32_t,uintptr_t,uintptr_t);
+ uint32_t EA n05_first(void); /* 1=keep current, 2=Main, 0=unproved owner/recovery */
+ ES EA n05_menu(void *,void *,void *);
+--- a/navigation05/navigation.c
++++ b/navigation05/navigation.c
+@@ -97,22 +97,46 @@
+ done:zero(&a,sizeof(a));zero(&b,sizeof(b));busy=0;return result;
+ }
+ #include "page_visit.inc"
+-ES EA n05_check(uint32_t point,uintptr_t object,uintptr_t auxiliary){
+- NO_IDENTITY id;WG_SNAPSHOT first,last;if(!identity(&id)||!no_observe(0,point,object,auxiliary,&first)){
+-  forget_page();return NO_DENIED;
+- }
+- int kind=point==WG_CONTROL_INPUT?w890_classify_control(first.formset,first.form,first.ifr,first.ifr_size):w890_classify_form(first.formset,first.form);
+- if(kind!=W890_PROTECTED&&kind!=W890_UNPROTECTED){forget_page();return NO_DENIED;}
+- select_page(&id,&first,point);
+- /* A credential storage/UI fault must not disable proven safe BIOS pages. */
+- if(kind==W890_PROTECTED){uint32_t flags=w890_provider.query(&w890_provider);
+-  if((flags&3)!=3||(flags&112))return NO_DENIED;if(!(flags&12)&&w890_provider.request(&w890_provider)!=0)return NO_DENIED;
+-  flags=w890_provider.query(&w890_provider);if((flags&3)!=3||(flags&112)||!(flags&12))return NO_DENIED;}
+- NO_IDENTITY after;
+- if(!identity(&after)||after.epoch!=id.epoch||!no_observe(0,point,object,auxiliary,&last)||!equal(&first,&last,sizeof(first))){
+-  forget_page();return NO_DENIED;
+- }
+- return 0;
++
++/* HII Forms bytes and FormId can survive a complete rebuild of browser pages. */
++static uint64_t parser_generation = 1;
++
++void EA n05_parser_enter(void)
++{
++    forget_page();
++    /* Zero permanently exhausts the counter. It cannot alias an old visit. */
++    if (parser_generation) ++parser_generation;
+ }
++
++ES EA n05_check(uint32_t point, uintptr_t object, uintptr_t auxiliary)
++{
++    const uint32_t required = W890_PROVIDER_READY | W890_PROVIDER_OWNED;
++    const uint32_t unavailable = W890_PROVIDER_BUSY | W890_PROVIDER_FAULT | W890_PROVIDER_ENDED;
++    const uint32_t allowed = W890_PROVIDER_GRANTED | W890_PROVIDER_DISABLED;
++    uint64_t generation = parser_generation;
++    NO_IDENTITY id, after;
++    WG_SNAPSHOT first, last;
++
++    if (!identity(&id) || !no_observe(0, point, object, auxiliary, &first)) goto denied;
++    int kind = point == WG_CONTROL_INPUT
++        ? w890_classify_control(first.formset, first.form, first.ifr, first.ifr_size)
++        : w890_classify_form(first.formset, first.form);
++    if ((kind != W890_PROTECTED && kind != W890_UNPROTECTED) || generation != parser_generation) goto denied;
++    select_page(&id, &first, point);
++    if (kind == W890_PROTECTED) {
++        if (!generation) goto denied;
++        uint32_t flags = w890_provider.query(&w890_provider);
++        if ((flags & required) != required || (flags & unavailable) || generation != parser_generation) goto denied;
++        if (!(flags & allowed) && w890_provider.request(&w890_provider) != 0) goto denied;
++        flags = w890_provider.query(&w890_provider);
++        if ((flags & required) != required || (flags & unavailable) || !(flags & allowed)) goto denied;
++    }
++    if (!identity(&after) || after.epoch != id.epoch || !no_observe(0, point, object, auxiliary, &last) ||
++        !equal(&first, &last, sizeof(first)) || generation != parser_generation) goto denied;
++    return 0;
++denied:
++    forget_page();
++    return NO_DENIED;
++}
+ uint32_t EA n05_first(void){if(n05_check(WG_FIRST,0,0)==0)return N05_CONTINUE;return n05_fallback_main();}
+ ES EA n05_menu(void *app,void *control,void *cookie){if(n05_check(WG_MENU,(uintptr_t)control,(uintptr_t)cookie))return NO_DENIED;((void(EA*)(void*,void*,void*))(bound.tse_base+0x22818))(app,control,cookie);return 0;}

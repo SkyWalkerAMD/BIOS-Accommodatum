@@ -87,7 +87,7 @@ def execute_case(dll_path, case):
                                ("readback mismatch; success withheld" if case=="bad-readback" else "A byte-identical")}}
 
 
-def run_suite(base, work, env, zig):
+def run_suite(base, work, env, zig, fixture=None, extra_sources=(), extra_objects=()):
     integration = base / "integration05"
     source = (integration / "observer_static05.c").read_text(encoding="ascii")
     target = work / "host-cases"
@@ -108,11 +108,11 @@ def run_suite(base, work, env, zig):
             raise RuntimeError((proc.stderr+proc.stdout).decode("utf-8","replace")[-3600:])
         return proc.stdout
     objects=[]
-    for source_path in (HERE/"host_fixture.c",BASE/"tests/host/console.c"):
+    for source_path in (fixture or HERE/"host_fixture.c",BASE/"tests/host/console.c",*extra_sources):
         obj=target/(source_path.stem+".obj")
         run([*flags,"-c",source_path,"-o",obj]); objects.append(obj)
     production=("bridge_static05","static_calls","provider","ui","w890_policy","w890_management",
-                "password_core","password_crypto","admin_visit")
+                "password_core","password_crypto","admin_visit",*extra_objects)
     for name in production:
         matches=list((integration/"aggregate_build").glob("*_"+name+".obj"))
         require(len(matches)==1,"Nonunique production object: "+name)

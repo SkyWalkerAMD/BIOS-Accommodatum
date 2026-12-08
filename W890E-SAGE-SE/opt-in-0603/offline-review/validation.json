@@ -1,0 +1,688 @@
+{
+  "capsule_file": "A5709-0603-OPT-IN-OFFLINE-REVIEW.CAP",
+  "capsule_bytes": 67112960,
+  "capsule_sha256": "41cc56cc7b85578d9e972c26fe0792d0c1b46bbae049819c9ead6ce14484ba43",
+  "module_bytes": 1078272,
+  "module_sha256": "56a6ce9bac67e2448b539c06828b1087a7232de239d057b6262f838115d65040",
+  "module_readback_byte_equal": true,
+  "setup_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+  "firmware_ids": [
+    {
+      "offset": "0x3e93e5c",
+      "project": "A5709",
+      "version": "0603"
+    }
+  ],
+  "browser_startup": {
+    "entry": "0xdf650",
+    "original_parser": "0x40d94",
+    "preparse": "0xe67f0"
+  },
+  "public_factory_bytes_outside_dxe_unchanged": true,
+  "menu_from_capsule": {
+    "security_form": "0x271d",
+    "change_qid_before_publication": 0,
+    "private_actions": [
+      "0xffd0",
+      "0xffd1",
+      "0xffd2"
+    ],
+    "change_qid_count": 1,
+    "generated_forms_sha256_with_test_string_ids": "7226b74554c783dc8e631548e399879c0dc40171499397ac416cb0d076e8befd",
+    "ai_form": "0x2713",
+    "ai_protected": true,
+    "linked_platform_owner": null,
+    "mutating_questions_denied_for_unbound_identity": [
+      "0xffd0",
+      "0xffd1"
+    ]
+  },
+  "code_from_capsule": {
+    "links_read_from_pe": {
+      "i05_services": [
+        "w890_runtime_bind",
+        "mp_bind",
+        "install_callback",
+        "n05_bind"
+      ],
+      "mp_native_publish": [
+        "mp_publish"
+      ],
+      "mp_publish": [
+        "w890_security_insert"
+      ],
+      "i05_preparse": [
+        "i05_services"
+      ],
+      "mp_callback": [
+        "mp_call_provider"
+      ],
+      "mp_call_provider": [
+        "w890_config_callback"
+      ],
+      "w890_config_callback": [
+        "interact"
+      ],
+      "w890_provider_request": [
+        "interact"
+      ],
+      "w890_console_prompt": [
+        "w890_management_action"
+      ],
+      "w890_management_action": [
+        "ap_set_password",
+        "ap_unlock"
+      ],
+      "ap_set_password": [
+        "authenticate",
+        "commit"
+      ],
+      "no_management_enter": [
+        "w890_0603_current_admin",
+        "selected_management_control"
+      ],
+      "no_management_valid": [
+        "w890_0603_current_admin",
+        "selected_management_control"
+      ],
+      "host_active": [
+        "no_management_valid"
+      ],
+      "w890_0603_current_admin": [
+        "w890_0603_platform_owner"
+      ],
+      "n05_check": [
+        "w890_provider_request (provider slot 40)"
+      ]
+    },
+    "native_binding_references": {
+      "i05_services": [
+        "mp_callback",
+        "mp_native_publish"
+      ],
+      "no_prepare": [
+        "mp_callback",
+        "mp_native_publish"
+      ]
+    },
+    "private_variable_service_order": [
+      "GetVariable",
+      "SetVariable",
+      "GetVariable"
+    ],
+    "actual_efi_arguments": {
+      "original_get": {
+        "name_rva": "0x10a0b0",
+        "guid_rva": "0x10a0a0"
+      },
+      "original_set": {
+        "name_rva": "0x10a0b0",
+        "guid_rva": "0x10a0a0",
+        "attributes": 3,
+        "bytes": 128
+      }
+    }
+  },
+  "credential": {
+    "name": "AiTweakerPasswordW890V1",
+    "guid": "7aa1505b-ef11-4c41-9002-427f826903e6",
+    "record_bytes": 128
+  },
+  "platform_login": {
+    "verified_input_path": "AMITSE prompt 0x67964, input 0x68814, credential comparison 0x4d80c",
+    "comparison_return": "0=no match, 1=User slot, 2=Administrator slot",
+    "role_result_events": {
+      "effective_role_2": "541d5a75-95ee-43c7-9e5d-2394dc486249",
+      "effective_role_1": "ab1404ca-4801-4208-98bf-30d521dad4d3",
+      "failure_path": "fdfbbfab-bc61-4961-b917-77445641507b"
+    },
+    "payload": "empty protocol installed and removed by 0x10704",
+    "effective_role_may_differ_from_comparison_result": true,
+    "live_login_id_or_active_form_in_notification": false,
+    "scope": "original code and data flow, no physical credentials read or compared"
+  },
+  "setup_enter": {
+    "guid": "71202eee-5f53-40d9-ab3d-9e0c26d96657",
+    "evidence": "static cross-module references and boot service arguments",
+    "publisher": "AMITSE",
+    "subscriber": "Setup",
+    "publisher_operations": [
+      "InstallProtocolInterface",
+      "UninstallProtocolInterface"
+    ],
+    "published_interface": null,
+    "subscriber_operations": [
+      "CreateEvent",
+      "RegisterProtocolNotify"
+    ],
+    "runtime_notification_observed_this_round": false,
+    "platform_role_or_form_id_from_this_interface": false,
+    "pre_paint_or_input_veto_verified": false
+  },
+  "other_stock_consumers": {
+    "beaeffe1-0633-41b5-913c-9389339c2927": {
+      "ffs_sha256": "3258cc9cf3860033c9b19877038d5cc81ff6d2e2a056f143faec8119aa46cca2",
+      "pe_sha256": "94084d0a55203aec4931bbf4cf6890409e12e17f049648d72754b9a337a0243b",
+      "located_protocol": "6fd5b00c-d426-4283-9887-6cf5cf1cb1fe",
+      "service": "LocateProtocol",
+      "calls_on_located_interface": true,
+      "expression_dispatch_case": "0x60",
+      "redfish_language_prefix": true,
+      "native_setup_role_from_this_path_observed": false
+    },
+    "9d0cea63-745b-417d-bba4-e5193061c907": {
+      "ffs_sha256": "cdfb0e567b90e4dfe5e61dee75fcc9b27b0507d177a42bb30f5f7aee5230ee61",
+      "pe_sha256": "9a1cc12c32983a0df04a3d80c0326ccd9fd15af7388569ca0cab14d1c5de18eb",
+      "subscribed_guids": [
+        "073e7e01-2611-4e85-b896-a3b6767cba00",
+        "b9b038b0-e2b6-4aab-9435-4165ecfed032"
+      ],
+      "separate_callbacks": true,
+      "services": [
+        "CreateEvent",
+        "RegisterProtocolNotify"
+      ],
+      "runtime_event_observed": false
+    }
+  },
+  "signature": {
+    "original_payload": true,
+    "modified_payload": false,
+    "firmware_key_certificate": true
+  },
+  "physical_flashback": "untested",
+  "full_asus_menu": "untested",
+  "opt_in_from_capsule": {
+    "extracted_amitse_sha256": "56a6ce9bac67e2448b539c06828b1087a7232de239d057b6262f838115d65040",
+    "access_state_combinations": 32,
+    "symbol_rvas": {
+      "ap_init": 988160,
+      "ap_session_begin": 988512,
+      "ap_session_end": 988608,
+      "ap_can_enter": 988624,
+      "ap_unlock": 988688,
+      "w890_management_action": 987376,
+      "ap_record_valid": 987616,
+      "w890_password_label": 962448,
+      "w890_0603_platform_owner": 1031200,
+      "ap_pbkdf2_sha256": 995968,
+      "ap_sha256": 991360,
+      "w890_persist_record": 969472,
+      "w890_read_record": 969168,
+      "w890_password_core": 12492064,
+      "original_get": 12491936,
+      "original_set": 12491944,
+      "w890_runtime_alive": 968112,
+      "w890_runtime_active": 968176,
+      "w890_provider_fault": 982128,
+      "w890_provider_initialize": 982720,
+      "w890_provider_begin": 980912,
+      "w890_provider_end": 981376,
+      "w890_provider": 1089808,
+      "w890_system_table": 12491920
+    },
+    "ordinary_reference": {
+      "source_form": "0x2710",
+      "question": "0x0003",
+      "target_form": "0x2713",
+      "ifr_hex": "0f0f7e06020003000000ffff001327"
+    },
+    "status_languages_executed": [
+      "en-US",
+      "zh-CN"
+    ],
+    "native_calls": {
+      "i05_preparse": "n05_parser_enter",
+      "w890_console_prompt": "w890_refresh_password_label",
+      "n05_menu": "n05_check",
+      "n05_native_control_input": "n05_check",
+      "n05_native_render": "n05_check"
+    }
+  },
+  "host_callback_regression": {
+    "source": "host-provided authenticated visit, browser callsite/tree, keyboard, console and variable service",
+    "production_objects_from_firmware_link": [
+      "bridge_static05",
+      "static_calls",
+      "provider",
+      "ui",
+      "w890_policy",
+      "w890_management",
+      "password_core",
+      "password_crypto",
+      "admin_visit",
+      "navigation"
+    ],
+    "events": [
+      {
+        "role": "Administrator",
+        "event": "success",
+        "result": {
+          "status": "completed",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": true,
+          "Done_before_readback": false,
+          "record": "B verified"
+        }
+      },
+      {
+        "role": "User",
+        "event": "User",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 0,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "unknown",
+        "event": "unknown",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 0,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "logout",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "switch-user",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "new-admin-login",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "change-control",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "refresh",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "change-control-at-prewrite",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "wrong-current",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "confirmation-mismatch",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "cancel",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "write-denied",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "bad-readback",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "readback mismatch; success withheld"
+        }
+      }
+    ]
+  },
+  "first_enrollment_negative_tests": [
+    {
+      "event": "mismatch",
+      "result": "still password-free",
+      "SetVariable_calls": 0
+    },
+    {
+      "event": "Esc",
+      "result": "still password-free",
+      "SetVariable_calls": 0
+    },
+    {
+      "event": "write-refused",
+      "result": "still password-free",
+      "SetVariable_calls": 1
+    },
+    {
+      "event": "corrupt-existing",
+      "result": "fault"
+    }
+  ],
+  "ovmf": {
+    "scope": "Synthetic role, page observations, HII string service and keyboard; linked firmware callback, navigation, UI and record code; real OVMF pflash across four separate QEMU processes.",
+    "clean_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "test_loader_sha256": "37bef5f8456af57201e764d470d0d0b2d148228bcf141a2bfefa9d9ba4fe8cab",
+    "contiguous_writable_vars_hash_chain": true,
+    "legacy_record_issued_by_control_objects": true,
+    "legacy_fixture_sha256": "c36ddf42e747f4d373a907856e353cb03655544a5fe3d9f51101b83321b8337a",
+    "boots": [
+      {
+        "boot": "blank_enroll_change",
+        "checks": [
+          "valid initial credential state",
+          "expected boot generation",
+          "start synthetic Administrator browser",
+          "empty store reports Not set",
+          "blank store enters Ai Tweaker without UI or writes",
+          "Main opens Security using its stock REF",
+          "manual enrollment A once with full readback and Set status",
+          "fixture observes the original Setup source form 0x2710",
+          "wrong credential on stock REF 0x0003 stays on Setup",
+          "stock REF 0x0003 accepts A",
+          "same-page redraw does not prompt",
+          "leave Ai Tweaker",
+          "right tab from Main refuses wrong credential on source",
+          "right tab accepts A, then leaves for Advanced",
+          "left tab from Advanced refuses wrong credential on source",
+          "left tab accepts A and Main opens Security through its stock REF",
+          "change A to B once, verify 128 bytes before Done"
+        ],
+        "guest_exit": 33
+      },
+      {
+        "boot": "restart_clear",
+        "checks": [
+          "valid initial credential state",
+          "expected boot generation",
+          "start synthetic Administrator browser",
+          "B persisted through OVMF restart",
+          "restart rejects A",
+          "restart accepts B",
+          "new HII generation requires authentication again",
+          "B authenticates renewed page",
+          "same FormId loses authorization at parser entry",
+          "B authenticates reparsed page, then Main opens Security",
+          "incorrect current password cannot clear",
+          "authorized clear verifies storage and returns Not set"
+        ],
+        "guest_exit": 33
+      },
+      {
+        "boot": "cleared",
+        "checks": [
+          "valid initial credential state",
+          "expected boot generation",
+          "start synthetic Administrator browser",
+          "cleared record remains password-free after restart",
+          "test loads a V1 record minted by previous firmware objects"
+        ],
+        "guest_exit": 33
+      },
+      {
+        "boot": "legacy_upgrade",
+        "checks": [
+          "valid initial credential state",
+          "expected boot generation",
+          "start synthetic Administrator browser",
+          "upgrade imports exact legacy record without migration",
+          "fixture selects the stock REF source after upgrade",
+          "upgrade rejects unrelated B at stock REF",
+          "upgrade accepts original A without rewriting its record"
+        ],
+        "guest_exit": 33
+      }
+    ]
+  },
+  "publication_in_ovmf": {
+    "scope": "Production HII publisher and status objects with real OVMF HII Database and String services. A fixture supplies the publication and status-change authority. ASUS Setup and console login do not run.",
+    "production_objects_from_firmware_link": [
+      "publisher_static05",
+      "package_static05",
+      "bridge_static05",
+      "w890_policy",
+      "password_crypto"
+    ],
+    "input_hii_package_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+    "ui_languages": 9,
+    "readable_labels_per_state": 54,
+    "keyword_language": "x-UEFI-AMI",
+    "submitted_keyword_bytes_unchanged": true,
+    "original_export_restored_after_status_change": true,
+    "guest_exit": 33,
+    "checks": [
+      "real OVMF HII protocols",
+      "installed the complete factory Setup list",
+      "initial real HII export",
+      "unknown provider language denied before any publication",
+      "unknown provider leaves original list untouched",
+      "native publisher accepted board languages and one Security insertion",
+      "keyword language present",
+      "submitted keyword package matches stock byte for byte",
+      "published real HII export",
+      "keyword language present",
+      "exported keyword payload preserved with at most six absent token slots",
+      "no keyword text for any of six private IDs",
+      "read all 54 active HII strings when unset",
+      "real HII SetString updates issued enrollment status",
+      "read all 54 active HII strings after set",
+      "real HII SetString updates issued clear status",
+      "read all 54 active HII strings when unset",
+      "restore Set status before rollback",
+      "test changes a different private token",
+      "rollback refuses a foreign second-token change",
+      "restore test token",
+      "rollback accepts only the known status change",
+      "rollback reads the exact original HII list"
+    ]
+  },
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "id": "A5709",
+  "version": "0603",
+  "classification": "offline review; native management owner is unavailable",
+  "base_capsule_sha256": "8f66efba03fc601e97742a736f5520dec6853e1220645603fce5602f94b92e02",
+  "base_module_rebuilt_sha256": "2ba013f1cd5d14d570f8a76c559ef6ab832ba992def5bd8ca250726a74320a37",
+  "factory_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "archive_sha256": "dc460c9deb7936632d72c36b23f386d178a0c3b9ba931b8059b00202d77a4e80",
+  "preserved_other_inner_files": 472,
+  "preserved_other_outer_files": 7,
+  "compiled_source_sha256": {
+    "integration05/bootstrap05.c": "ec86ae1621b38fe07c7b2070272585af93adc53db66fcd781b578c0a000b7565",
+    "integration05/observer_static05.c": "01f21eaeb741286651d9aeedcb6ef96ae4f39c6b2f0efd1d4e9f91da39cef645",
+    "integration05/identity_static05.c": "525f0814d2701d5fa6d11e0bed3158f88fbcafe5aa809b7e39a3eee243b239a2",
+    "integration05/package_static05.c": "ec900c540fb6324be18e0f39510348812c0274e1494c1dc11db401ce15abf2d6",
+    "integration05/publisher_static05.c": "ca6d07dc0af9e85d8d3a9604407ddb51b357229c33dedbc6989e6f8cedd51ad9",
+    "integration05/bridge_static05.c": "a856318f2d07f22bacbd2eeed8de15261a0413fc8fd4bbaa56de56369bd507a2",
+    "integration05/static_calls.S": "aef5a2ff8ba4dacc4b54d0e1269a7f16ad7bdce4f4c963ca2113a411bb0e9db8",
+    "native_observer04/provider_calls.S": "ce5d24c6120c97218c9a1a7991d4927b72db2d7a369793998dbdeace9023d7b0",
+    "installer04/source/memory.c": "3ef35fd0d02623e232b1855d23f17abd380755bd7c935de0edb1fb297f5d6a8b",
+    "packaging05/layout.c": "0d02bb8f0534aa7c8e377d58a48e83b05c5458072526876480d3007b04e0ad98",
+    "packaging05/layout_slot.c": "24c901f25ccb1873ba028894d4e8e90fbc7238000da62bd66f811ae9ec862ea1",
+    "password_runtime02/source/services.c": "09501ae4e9fcf356f1e396040f9d301617e53106cc3b96717471e37afa84d3b3",
+    "password_runtime02/source/ui.c": "3471e9c762b72a84c475c5cdd0d590e42f7dc902a7e99ddcde9943bfd3f9a446",
+    "password_runtime02/source/cpu_entropy.c": "83637cd9c24858a529b3aa14a2dbded9d6dfb3ca31725cd80778e42fb09a4a1e",
+    "password_runtime02/source/recovery.c": "64e95e20b7e2a303f4ea669c647e692c7639082129de4dfca2a9b983a6472a55",
+    "password/provider/provider.c": "7401c66aad35c67b3b1b2713157bf8ca4dc798d5d82f48bd88783d710c4b7c9a",
+    "password/w890_policy.c": "44b41777c440e9c29e7e3be40860b4bd79c605c1d71faa86d3150f4a1c26a44f",
+    "password/w890_management.c": "c8b3d174200819dbd350733b18edc081f6307b91b4e9e8717da674045e2b60c1",
+    "password/core/password_core.c": "01d097a31ab080d618f47c84dc0e22f73100e0fc5236d0772ebac9c49a745c4a",
+    "password/core/password_crypto.c": "1574cf4d64d5931b700d70d48adbb03c6fc42d3d1011ba9b48e245e177baff9f",
+    "navigation05/navigation.c": "b5fe22603afc102e5c004e28309e29b07fcc63a9387edd9b5d300365b33c0f08",
+    "navigation05/bridges.c": "158d3ead9a2ae49d04da34449722da827917e3f6819b8916dcf8db871a451696",
+    "navigation05/free_stubs.S": "1be434369503ca4d3a21d1d645e43eda264e5117dfd4c50f5db1b699501104a1",
+    "navigation05/first_bridge.S": "757cc715f8a1a7d39727b50f3a0fc9db0f3572d80b8d3f2fe2cea3344012875f",
+    "write_sinks05/save_guard05.c": "00a180557eff6f770320626e18d287efae8ea98386fa0de730af8a750e1b1e25",
+    "write_sinks05/save_thunk05.S": "f901d7a2e731dda19aaef7485edc4674f068aa931553c2e150e97ddabd7837d2",
+    "integration05/admin_visit.c": "99cc3039581006acd3d719493ce003de7b51cd9438b9d8cbc03b47a41416525b",
+    "integration05/offline_owner.c": "ddfbbb7f5880270409ad01002f153a4fc6c5a5c7a3d27ada59ff5d857c66ec63"
+  },
+  "opt_in_sources": {
+    "opt-in.patch": "7f58a71312e48ebb6455789a0487664b9f713358fb8ea6f2d126683e24047cd9",
+    "reparse.patch": "eb97b3d6b78bafb6dce43ad38a6e065f515925c113d3043a86ca7faeb2b36cbe",
+    "hii-languages.patch": "4a4b911a80bcfaf1536716a6e3710808a311afc411000a0fe98c28e6f42c2828",
+    "page_visit.inc": "397bf51d2df0cf186155226b909407f1acf2b7b7d07efe2c468cd48d80ea4332",
+    "password_status.h": "d321536023fd5cb0f2caa1c20523ca5b4afd0a8f866d8bf1cfe4209f656bf059",
+    "status.inc": "e0a002a686b0dbd993af3ce5459f7d3c0f9b752f074861f37a1e2bbd9ad93e59"
+  },
+  "tab_keys_from_final_cap": {
+    "scope": "CAP factory top-tab key handler, key mapping, row selection and bound menu callback. Test supplies the browser objects, rows and input event. Stops at the callback boundary.",
+    "cases": [
+      {
+        "input": "Right",
+        "source_form": "0x2712",
+        "source_unchanged": true,
+        "destination_form": "0x2713",
+        "reached_menu_gate": true
+      },
+      {
+        "input": "Left",
+        "source_form": "0x2714",
+        "source_unchanged": true,
+        "destination_form": "0x2713",
+        "reached_menu_gate": true
+      },
+      {
+        "input": "pointer event on type-14 handler",
+        "source_form": "0x2712",
+        "source_unchanged": true,
+        "destination_form": null,
+        "reached_menu_gate": false
+      },
+      {
+        "input": "F10 on type-14 handler",
+        "source_form": "0x2712",
+        "source_unchanged": true,
+        "destination_form": null,
+        "reached_menu_gate": false
+      }
+    ]
+  },
+  "credential_replay_from_final_cap": {
+    "source": "Final CAP machine code with emulated EFI variables, browser lifetime, entropy and clock. The extracted KDF runs a known-answer check; hashlib executes full-cost PBKDF2 calls.",
+    "checks": [
+      "EFI_NOT_FOUND leaves the independent credential unset",
+      "default entry without a write",
+      "enrollment mismatch keeps empty store",
+      "enrollment takes one write and full readback",
+      "fresh visit accepts A",
+      "wrong current credential retains A",
+      "mismatched B retains A",
+      "explicit write refusal leaves A byte-identical",
+      "change writes B exactly once and reads back all 128 bytes",
+      "new visit rejects A",
+      "new visit accepts B",
+      "fresh AMITSE emulator loads the persisted record",
+      "fresh instance rejects A",
+      "fresh instance accepts B",
+      "clear requires B and verified persistence",
+      "cleared record remains password-free in a fresh instance",
+      "legacy fixture equals the previous firmware issuer output",
+      "existing V1 accepts A with zero migration writes",
+      "mismatch in readback byte 128 withholds success",
+      "present corrupt record does not grant default access",
+      "EFI variable read error does not grant default access"
+    ]
+  }
+}

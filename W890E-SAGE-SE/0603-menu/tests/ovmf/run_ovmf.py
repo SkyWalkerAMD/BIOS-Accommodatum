@@ -80,7 +80,7 @@ def build(zig, work, env):
     return app, library, version
 
 
-def boot(qemu, code, variables, esp, work, env, phase, timeout):
+def boot(qemu, code, variables, esp, work, env, phase, timeout, phases=PHASES):
     log = work / f"phase-{phase}.log"
     args = [qemu, "-L", qemu.parent / "share", "-machine", "q35,accel=tcg", "-cpu", "max",
             "-m", "512", "-smp", "1", "-nic", "none", "-display", "none", "-monitor", "none",
@@ -92,19 +92,19 @@ def boot(qemu, code, variables, esp, work, env, phase, timeout):
             "-device", "qemu-xhci", "-device", "usb-storage,drive=esp,removable=on,bootindex=1"]
     before = sha(variables)
     start = time.monotonic()
-    print(f"Starting cold boot {phase + 1}/{len(PHASES)} ({PHASES[phase]})", flush=True)
+    print(f"Starting cold boot {phase + 1}/{len(phases)} ({phases[phase]})", flush=True)
     result = subprocess.run(args, cwd=work, stdin=subprocess.DEVNULL, capture_output=True, env=env,
                             timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     lines = log.read_text("ascii", errors="replace").splitlines()
     prefix = "W890 PASS "
     checks = [line[len(prefix):] for line in lines if line.startswith(prefix)]
-    expected = f"W890 COLD_BOOT {PHASES[phase]}"
+    expected = f"W890 COLD_BOOT {phases[phase]}"
     if result.returncode != 33 or not checks or expected not in lines or any("W890 FAIL" in s for s in lines):
         tail = "\n".join(lines[-16:])
         raise RuntimeError(f"Cold boot {phase + 1} exited {result.returncode}:\n{tail}\n"
                            + result.stderr.decode("utf-8", errors="replace")[-400:])
     print(f"  guest checks passed: {len(checks)}", flush=True)
-    return dict(phase=PHASES[phase], guest_exit=result.returncode, checks=checks,
+    return dict(phase=phases[phase], guest_exit=result.returncode, checks=checks,
                 seconds=round(time.monotonic()-start, 2), vars_before_sha256=before,
                 vars_after_sha256=sha(variables))
 

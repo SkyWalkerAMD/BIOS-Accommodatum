@@ -1,0 +1,169 @@
+--- a/password/core/password_core.c
++++ b/password/core/password_core.c
+@@ -39,7 +39,9 @@
+ }
+ AP_API void ap_session_end(AP_CORE *c){if(c){c->active=0;c->unlocked=0;}}
+ AP_API int ap_can_enter(const AP_CORE *c){
+-    return c&&c->active&&!c->busy&&(c->mode==AP_MODE_DISABLED||(c->mode==AP_MODE_ENABLED&&c->unlocked));
++    if (!c || !c->active || c->busy) return 0;
++    return c->mode == AP_MODE_UNCONFIGURED || c->mode == AP_MODE_DISABLED ||
++           (c->mode == AP_MODE_ENABLED && c->unlocked);
+ }
+ static AP_STATUS session(AP_CORE *c,uint64_t token){
+     if(!c)return AP_BAD_ARGUMENT;
+@@ -73,8 +75,7 @@
+ }
+ AP_API AP_STATUS ap_unlock(AP_CORE *c,uint64_t token,const uint8_t *pw,size_t len){
+     AP_STATUS s=enter(c,token);if(s)return s;
+-    if(c->mode==AP_MODE_UNCONFIGURED)s=AP_UNCONFIGURED;
+-    else if(c->mode==AP_MODE_DISABLED||c->unlocked)s=AP_OK;
++    if (c->mode == AP_MODE_UNCONFIGURED || c->mode == AP_MODE_DISABLED || c->unlocked) s=AP_OK;
+     else{s=authenticate(c,token,pw,len,1);if(s==AP_OK)c->unlocked=1;}
+     c->busy=0;return s;
+ }
+--- a/password/core/password_core.h
++++ b/password/core/password_core.h
+@@ -68,8 +68,8 @@
+     uint8_t clock_valid;
+ } AP_CORE;
+ 
+-/* Initialize once per resident driver instance. Missing storage denies access
+- * until explicit enrollment. Clear writes DISABLED; it never deletes storage.
++/* Initialize once per resident driver instance. A confirmed missing record leaves factory navigation in effect
++ * until explicit enrollment. Read errors and invalid V1 records fail closed. Clear writes DISABLED; it never deletes storage.
+  * Initial enrollment authority is a responsibility of the BIOS management UI.
+  */
+ AP_API AP_STATUS ap_init(AP_CORE *, const AP_ENV *);
+--- a/password_runtime02/source/ui.c
++++ b/password_runtime02/source/ui.c
+@@ -1,4 +1,5 @@
+ #include "runtime.h"
++#include "password_status.h"
+ static GUID gop_guid={0x9042a9de,0x23dc,0x4a38,{0x96,0xfb,0x7a,0xde,0xd0,0x80,0x51,0x6a}};
+ typedef struct {GOP *gop;GOPMODE *gop_state;GOPINFO *gop_info;PIXEL *pixels;TEXTOUT *out;OUTMODE *out_state;
+  INPUT *input;OUTMODE mode;UN width,height;uint32_t gop_mode;} SCREEN;
+@@ -108,10 +109,10 @@
+ static void message(AP_STATUS status){
+  if(status==AP_OK)print(U("\r\nDone.\r\n"));
+  else if(status==AP_RATE_LIMITED)print(U("\r\nPlease wait at least 5 seconds before retrying.\r\n"));
+- else if(status==AP_UNCONFIGURED)print(U("\r\nSet an independent password under Security first.\r\n"));
++ else if(status==AP_UNCONFIGURED)print(U("\r\nNo independent password is set.\r\n"));
+  else if(status==AP_BAD_ARGUMENT)print(U("\r\nUse matching passwords with 8-128 printable ASCII characters.\r\n"));
+  else if(status==AP_STORAGE_FAILED||status==AP_CREDENTIAL_ERROR||status==AP_ENTROPY_FAILED||status==AP_CLOCK_FAILED)
+-  print(U("\r\nPassword storage or platform service failed. Access remains locked.\r\n"));
++  print(U("\r\nPassword operation could not be verified.\r\n"));
+  else print(U("\r\nPassword was not accepted. No change was authorized.\r\n"));
+ }
+ static void acknowledge(void){KEY k;if(print(U("\r\nPress any key to return.\r\n")))key(&k);}
+@@ -120,11 +121,12 @@
+  AP_STATUS status=AP_CANCELLED;int restore=0;
+  memset(current,0,sizeof(current));memset(next,0,sizeof(next));memset(confirm,0,sizeof(confirm));memset(&screen,0,sizeof(screen));
+  if(ui_busy||!w890_runtime_active()||w890_password_core.busy||operation< -1||operation>1)return 0;
++ if(operation<0 && ap_can_enter(&w890_password_core))return 1;
+  ui_busy=1;current_screen=&screen;uint64_t token=w890_password_core.session_token;
+  if(!screen_open(&screen))goto done;
+  if(!print(U("Ai Tweaker - independent password\r\n\r\nESC cancels. 8-128 printable ASCII characters.\r\n\r\n")))goto done;
+  if(w890_password_core.mode==AP_MODE_FAULT){status=AP_CREDENTIAL_ERROR;goto show;}
+- if(operation<0&&w890_password_core.mode==AP_MODE_UNCONFIGURED){status=AP_UNCONFIGURED;goto show;}
++ if(operation==1&&w890_password_core.mode==AP_MODE_UNCONFIGURED){status=AP_UNCONFIGURED;goto show;}
+  {uint64_t remaining=ap_retry_remaining_ms(&w890_password_core);if(remaining){status=remaining==UINT64_MAX?AP_CLOCK_FAILED:AP_RATE_LIMITED;goto show;}}
+  if(operation<0){
+   int input=password(U("Password: "),current,&cn);if(input<0){status=AP_BAD_ARGUMENT;goto show;}if(!input)goto done;
+@@ -143,7 +145,11 @@
+   status=w890_runtime_active()?w890_management_action(&w890_password_core,token,W890_SET_QID,current,cn,next,nn,confirm,vn):AP_OUTSIDE_SESSION;
+  }
+ show:
+- ap_secure_zero(current,sizeof(current));ap_secure_zero(next,sizeof(next));ap_secure_zero(confirm,sizeof(confirm));message(status);acknowledge();
++ ap_secure_zero(current,sizeof(current));ap_secure_zero(next,sizeof(next));ap_secure_zero(confirm,sizeof(confirm));
++ if(status==AP_OK && operation>=0 && !w890_refresh_password_label())
++  print(U("\r\nPassword saved. Reopen Setup to refresh the status.\r\n"));
++ else message(status);
++ acknowledge();
+ done:
+  if(status==AP_CANCELLED)ap_cancel(&w890_password_core,token);
+  ap_secure_zero(current,sizeof(current));ap_secure_zero(next,sizeof(next));ap_secure_zero(confirm,sizeof(confirm));
+--- a/management_live04/publisher.c
++++ b/management_live04/publisher.c
+@@ -1,8 +1,12 @@
+ #include "internal.h"
++#include "password_status.h"
+ typedef ES(EA *GET_STRING)(STRINGS*,const char*,HANDLE,uint16_t,C16*,UN*,void**);
+-static C16 *texts[6]={U("Ai Tweaker Password"),U("Set or change the independent password."),
++static C16 *texts[6]={0,U("Set or change the independent password."),
+  U("Clear Ai Tweaker Password"),U("Current password is required to clear protection."),
+- U("Verify Ai Tweaker Password"),U("Unlock for this BIOS visit.")};
++ U("Verify Ai Tweaker Password"),U("Verify the independent password.")};
++static C16 *prompt_text(MP_STATE *s, unsigned index, unsigned language){
++ return index ? texts[index] : w890_password_label(w890_password_core.mode,s->languages[language]);
++}
+ static int get_languages(MP_STATE*s,uint64_t ticket){
+  char all[512];UN n=sizeof(all);memset(all,0xa5,sizeof(all));
+  if(!mp_window(s,ticket))return 0;
+@@ -43,17 +47,17 @@
+ static int add_strings(MP_STATE*s,uint64_t ticket){
+  for(unsigned i=0;i<6;i++){
+   if(!mp_window(s,ticket))return 0;s->dirty=1;s->stage=MP_STRINGS;
+-  uint16_t token=0;ES status=s->binding.strings->new_string(s->binding.strings,s->binding.hii,&token,s->languages[0],0,texts[i],0);
++  uint16_t token=0;ES status=s->binding.strings->new_string(s->binding.strings,s->binding.hii,&token,s->languages[0],0,prompt_text(s,i,0),0);
+   /* Retain an output ID only when it cannot alias a pre-existing string.
+    * Even a failed NewString may have mutated HII: dirty was set beforehand. */
+   if(token>s->previous_max_token)s->tokens[i]=token;
+   if(!mp_window(s,ticket)||FAILED(status)||!token||token<=s->previous_max_token)return 0;
+   for(unsigned previous=0;previous<i;previous++)if(token==s->tokens[previous])return 0;
+-  if(!string_equal(s,ticket,0,token,texts[i]))return 0;
++  if(!string_equal(s,ticket,0,token,prompt_text(s,i,0)))return 0;
+   for(unsigned lang=1;lang<s->language_count;lang++){
+    if(!mp_window(s,ticket))return 0;
+-   status=s->binding.strings->set_string(s->binding.strings,s->binding.hii,token,s->languages[lang],texts[i],0);
+-   if(!mp_window(s,ticket)||FAILED(status)||!string_equal(s,ticket,lang,token,texts[i]))return 0;
++   status=s->binding.strings->set_string(s->binding.strings,s->binding.hii,token,s->languages[lang],prompt_text(s,i,lang),0);
++   if(!mp_window(s,ticket)||FAILED(status)||!string_equal(s,ticket,lang,token,prompt_text(s,i,lang)))return 0;
+   }
+  }return 1;
+ }
+@@ -113,7 +117,7 @@
+  if(!mp_window(s,ticket)||FAILED(status))goto done;
+  readback=mp_export(s,ticket,&n);
+  if(!readback||n!=s->published_size||memcmp(readback,s->published_package,n)||!mp_nonform_equal(strings_pack,n-45,readback,n))goto done;
+- for(unsigned i=0;i<6;i++)for(unsigned lang=0;lang<s->language_count;lang++)if(!string_equal(s,ticket,lang,s->tokens[i],texts[i]))goto done;
++ for(unsigned i=0;i<6;i++)for(unsigned lang=0;lang<s->language_count;lang++)if(!string_equal(s,ticket,lang,s->tokens[i],prompt_text(s,i,lang)))goto done;
+  if(!mp_identity(s,1)||!mp_window(s,ticket))goto done;
+  ap_sha256(changed,written,s->published_forms_sha256);
+  if(!s->authority.publication_finished(s->authority.context,ticket,s->tokens,s->published_forms_sha256)||!mp_window(s,ticket))goto done;
+--- a/management_live04/bridge.c
++++ b/management_live04/bridge.c
+@@ -39,3 +39,4 @@
+  s->management_ticket=0;s->management_caller=0;s->management_qid=0;s->management_busy=0;
+  return still_valid?status:ERR(15);
+ }
++#include "status.inc"
+--- a/navigation05/navigation.c
++++ b/navigation05/navigation.c
+@@ -96,15 +96,23 @@
+  }
+ done:zero(&a,sizeof(a));zero(&b,sizeof(b));busy=0;return result;
+ }
++#include "page_visit.inc"
+ ES EA n05_check(uint32_t point,uintptr_t object,uintptr_t auxiliary){
+- NO_IDENTITY id;WG_SNAPSHOT first,last;if(!identity(&id)||!no_observe(0,point,object,auxiliary,&first))return NO_DENIED;
++ NO_IDENTITY id;WG_SNAPSHOT first,last;if(!identity(&id)||!no_observe(0,point,object,auxiliary,&first)){
++  forget_page();return NO_DENIED;
++ }
+  int kind=point==WG_CONTROL_INPUT?w890_classify_control(first.formset,first.form,first.ifr,first.ifr_size):w890_classify_form(first.formset,first.form);
+- if(kind!=W890_PROTECTED&&kind!=W890_UNPROTECTED)return NO_DENIED;
++ if(kind!=W890_PROTECTED&&kind!=W890_UNPROTECTED){forget_page();return NO_DENIED;}
++ select_page(&id,&first,point);
+  /* A credential storage/UI fault must not disable proven safe BIOS pages. */
+  if(kind==W890_PROTECTED){uint32_t flags=w890_provider.query(&w890_provider);
+   if((flags&3)!=3||(flags&112))return NO_DENIED;if(!(flags&12)&&w890_provider.request(&w890_provider)!=0)return NO_DENIED;
+   flags=w890_provider.query(&w890_provider);if((flags&3)!=3||(flags&112)||!(flags&12))return NO_DENIED;}
+- if(!no_observe(0,point,object,auxiliary,&last)||!equal(&first,&last,sizeof(first)))return NO_DENIED;return 0;
++ NO_IDENTITY after;
++ if(!identity(&after)||after.epoch!=id.epoch||!no_observe(0,point,object,auxiliary,&last)||!equal(&first,&last,sizeof(first))){
++  forget_page();return NO_DENIED;
++ }
++ return 0;
+ }
+ uint32_t EA n05_first(void){if(n05_check(WG_FIRST,0,0)==0)return N05_CONTINUE;return n05_fallback_main();}
+ ES EA n05_menu(void *app,void *control,void *cookie){if(n05_check(WG_MENU,(uintptr_t)control,(uintptr_t)cookie))return NO_DENIED;((void(EA*)(void*,void*,void*))(bound.tse_base+0x22818))(app,control,cookie);return 0;}
+

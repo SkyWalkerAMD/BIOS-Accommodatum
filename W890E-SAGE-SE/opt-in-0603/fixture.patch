@@ -1,0 +1,91 @@
+--- a/host_fixture.c
++++ b/host_fixture.c
+@@ -27,6 +27,9 @@
+ static uint64_t serial, login, generation, clock_ms, dispatch_action;
+ static uint16_t question;
+ static uint8_t storage[128];
++static int present, nav_active;
++static RT *backing_rt;
++static void bind_strings(void);
+ static MP_STATE publisher;
+ MP_STATE *mp_current = &publisher;
+ extern int mp_provider_caller(void *);
+@@ -52,14 +55,14 @@
+ }
+ static int page_identity(uintptr_t p,uint32_t index) { return p==(uintptr_t)page && !index; }
+ static int management_control(uintptr_t p,uintptr_t c,uint16_t qid) {
+-    return p==(uintptr_t)page && c==controls[0] && qid==0xffd0;
++    return p==(uintptr_t)page && c==controls[0] && qid==question && (qid==0xffd0 || qid==0xffd1);
+ }
+ static void mint(TICKET *t,unsigned kind,uintptr_t obj,uintptr_t caller) {
+     (void)kind; (void)caller; t->sequence=++serial; t->object=obj; t->active=1;
+ }
+ static int ticket_valid(TICKET *t) { return t->active != 0; }
+ static int callsite(uintptr_t address, unsigned kind) {
+-    return kind==NO_CALL_SCOPE && mp_provider_caller((void *)address);
++    return (nav_active && kind==NO_CALL_REQUEST) || (kind==NO_CALL_SCOPE && mp_provider_caller((void *)address));
+ }
+ #include "ticket-functions.inc"
+ 
+@@ -102,14 +105,23 @@
+ }
+ static ES EA read_var(C16 *name,GUID *guid,uint32_t *attrs,UN *n,void *out) {
+     if(name!=w890_credential_name || guid!=&w890_credential_guid || *n!=128) { ++unexpected_variable; return ERR(2); }
+-    ++gets; *attrs=3; *n=sizeof(storage); memcpy(out,storage,*n);
++    ++gets;
++    if (backing_rt) {
++        ES result=backing_rt->get_variable(name,guid,attrs,n,out);
++        if (result) return result;
++    } else {
++        if (!present) return ERR(14);
++        *attrs=3; *n=sizeof(storage); memcpy(out,storage,*n);
++    }
+     if(sets) { after_bytes=(int)*n; premature_done=has_done(); if(io_mode==2) ((uint8_t *)out)[127]^=1; }
+     if(on_read) { apply_event((unsigned)on_read); on_read=0; }
+     return 0;
+ }
+ static ES EA write_var(C16 *name,GUID *guid,uint32_t attrs,UN n,void *in) {
+     if(name!=w890_credential_name || guid!=&w890_credential_guid || attrs!=3 || n!=128) { ++unexpected_variable; return ERR(2); }
+-    ++sets; if(io_mode==1) return ERR(8); memcpy(storage,in,n); return 0;
++    ++sets; if(io_mode==1) return ERR(8);
++    if(backing_rt) return backing_rt->set_variable(name,guid,attrs,n,in);
++    memcpy(storage,in,n); present=1; return 0;
+ }
+ static GETVAR original_get=read_var;
+ static SETVAR original_set=write_var;
+@@ -121,7 +133,7 @@
+     (void)caller;(void)held;return op==1 && !depth && out;
+ }
+ static int entropy(void *ctx,uint8_t *out,size_t n) {
+-    (void)ctx; for(size_t i=0;i<n;++i) out[i]=(uint8_t)(i+1); return 0;
++    (void)ctx; for(size_t i=0;i<n;++i) out[i]=(uint8_t)(i+1+w890_password_core.record[24]); return 0;
+ }
+ static int now(void *ctx,uint64_t *ms) { (void)ctx; *ms=++clock_ms; return 0; }
+ __declspec(dllexport) int start_case(const uint8_t *seed,const uint8_t *setup,const uint8_t *tse_hash,int initial_role) {
+@@ -133,20 +145,23 @@
+     publisher.binding.config=&config; publisher.stage=MP_PUBLISHED; publisher.dirty=1;
+     publisher.authority.management_enter=enter_from_browser;
+     publisher.authority.management_valid=no_management_valid; publisher.authority.management_leave=no_management_leave;
+-    memcpy(storage,seed,128); test_console_start(probe);
++    present=seed!=0; if(present) memcpy(storage,seed,128); test_console_start(probe);
+     W890_HOST host={1,sizeof(W890_HOST),available,available,browser_owner,host_active,memory,w890_console_prompt,host_authorize};
+     AP_ENV env={0,w890_read_record,w890_persist_record,entropy,now};
+-    if(w890_provider_initialize(&env,&host,setup,tse_hash)!=AP_OK) return 0;
++    AP_STATUS result=w890_provider_initialize(&env,&host,setup,tse_hash);
++    if(result!=AP_OK && result!=AP_UNCONFIGURED) return 0;
++    bind_strings();
+     return w890_provider_begin(&w890_provider,&s.provider_token)==0;
+ }
+ __declspec(dllexport) void set_io(int mode,int event) { io_mode=mode; on_read=event; }
+ __declspec(dllexport) uint64_t action(unsigned a) {
+     UN request=0; uint16_t value=0;
+     dispatch_action=a;
+-    return mp_callback(&config,a,0xffd0,10,&value,&request);
++    return mp_callback(&config,a,question,10,&value,&request);
+ }
+ __declspec(dllexport) int observe_result(uint8_t *record,int *metrics) {
+     memcpy(record,storage,128);
+     metrics[0]=gets; metrics[1]=sets; metrics[2]=after_bytes; metrics[3]=premature_done; metrics[4]=unexpected_variable;
+     return has_done();
+ }
++#include "fixture.inc"
