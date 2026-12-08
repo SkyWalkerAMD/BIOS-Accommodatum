@@ -24,7 +24,7 @@
       "exit_code": 0
     },
     {
-      "input": "stock.CAP",
+      "input": "A5710-stock.CAP",
       "bytes": 67112960,
       "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
       "accepted": true,
@@ -55,54 +55,54 @@
       "efi": "ui",
       "checks": 6,
       "scope": "empty-state, enrollment and discard",
-      "vars_after_sha256": "1379f35b96d80aa480bd2c5cbaf777d0413ebfa392b11d4531ae3151f446dde4"
+      "vars_after_sha256": "ef4550b4a5aae76cb966c40ab1551d3d58b730dfe6bfa25364135df0d930f959"
     },
     {
       "boot": 2,
       "efi": "qa",
       "checks": 6,
       "scope": "three real OVMF write rejections under injected attributes",
-      "vars_after_sha256": "dc8df518eb797cab7c26ba885b8d613131d5fd0defb99f8efeda37e883562939"
+      "vars_after_sha256": "8ce4c90530af5b8cfacdcf72e8d6fce2159debab5f00cd39d6e6824d45895703"
     },
     {
       "boot": 3,
       "efi": "ui",
       "checks": 7,
       "scope": "old credential after failed save, F10 and authorized change",
-      "vars_after_sha256": "65a6a47f1f1073816481cdd0f29f0f2c0e722c9f43cd14ba7cfd793f885ed0c3"
+      "vars_after_sha256": "54845a77a519d11d8e60229e135628f658d3371196a87f4fb38f22d75f04d5a8"
     },
     {
       "boot": 4,
       "efi": "ui",
       "checks": 5,
       "scope": "cross-boot old/new credentials, child entry and rejected clear",
-      "vars_after_sha256": "4a3d9573b4fe76effa5fe67e7203e627639c6a2fa4d27ca4fda3541a55b1a1f9"
+      "vars_after_sha256": "fbaf5ad02fe77066d5ffee728ffb028fc4bb02cbddfc0afd67b9ff46e8a26c4b"
     },
     {
       "boot": 5,
       "efi": "qa",
       "checks": 5,
       "scope": "second resident changes credentials and revokes stale UI grant",
-      "vars_after_sha256": "ca8c7298dde7215071e8fa13d49c52ff844b5346468de12b6dfb19e5e69ad465"
+      "vars_after_sha256": "ae326d563505c9da73dd0c820c6e706286c9cc5cfe0cb5255fbb2400476f7ed8"
     },
     {
       "boot": 6,
       "efi": "ui",
       "checks": 5,
       "scope": "rotated credential across boot and authorized clear",
-      "vars_after_sha256": "4da881cd176db54e4d4de585c8c14e6c0eee6721bf30ec68ad62a99731991da8"
+      "vars_after_sha256": "a46f5f5edf8c47b6335511d481db931799ef1269cec7a2323dd85eecb279e7ed"
     },
     {
       "boot": 7,
       "efi": "ui",
       "checks": 3,
       "scope": "cleared state and saved field across another boot",
-      "vars_after_sha256": "ed88c48a69724364f12d7c84a5bf065ba06f2769396f2b66a97060baee7c50e8"
+      "vars_after_sha256": "2c52f6b01364ca54555b2e47fb5fb1b59cac27a8e90953ace3c1d566d4c66635"
     }
   ],
   "pflash_reader": {
     "format": "EDK II authenticated-format store headers, VAR_ADDED",
-    "final_vars_sha256": "ed88c48a69724364f12d7c84a5bf065ba06f2769396f2b66a97060baee7c50e8",
+    "final_vars_sha256": "2c52f6b01364ca54555b2e47fb5fb1b59cac27a8e90953ace3c1d566d4c66635",
     "credential": {
       "name": "W890SageAiTweakerCredential",
       "guid": "f8cc3901-9791-5bd2-b99b-12f68c6b2168",

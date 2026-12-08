@@ -1,9 +1,9 @@
 {
   "library_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
-  "test_owner_efi_sha256": "d747c359851eee2a44b49f185b5d5aa30eb9299c500fa4d0a9298ba1f5bc54b9",
+  "test_owner_efi_sha256": "a53db0db3efb96b578372238bb094a8d3b395096a38783931764a04645ca301d",
   "code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
   "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
-  "passed_checks": 40,
+  "passed_checks": 44,
   "boots": [
     {
       "cold_boot": 1,
@@ -35,7 +35,10 @@
         "CHANGE_CANCEL",
         "CHANGE_REJECTED_WRITE",
         "ROTATE",
-        "STALE_SUBMIT"
+        "STALE_SUBMIT",
+        "REOPEN_RECORD",
+        "REOPEN_OLD",
+        "REOPEN_NEW"
       ],
       "nv_generation": 2,
       "nv_mode": "enabled",
@@ -46,6 +49,7 @@
       "checks": [
         "COLD_OLD",
         "MODAL_EXIT",
+        "COLD_ROOT_NEW",
         "COLD_NEW",
         "STAGE",
         "OTHER_READER",
@@ -179,6 +183,20 @@
       "fresh_visit_new_accepted": true
     }
   ],
+  "whole_browser_reentry": {
+    "environment": "new test-owner instance and handle, same OVMF boot",
+    "same_nv_record_reloaded": true,
+    "retired_handle_rejected": true,
+    "old_password_accepted": false,
+    "new_password_accepted": true,
+    "credential_read_on_new_grant": true
+  },
+  "second_cold_boot": {
+    "tweaker_root": "0x2713",
+    "old_rejected_at_root": true,
+    "new_accepted_at_root_after_fresh_prompt_and_read": true,
+    "new_accepted_on_direct_child_after_leaving_subtree": true
+  },
   "commit_timing": "Successful write, immediate library readback and fresh authentication precede any F10 or exit",
   "write_fault": "For one valid candidate the test service sends attributes 4 to the real OVMF SetVariable",
   "runtime": "OVMF x64 with UEFI GetVariable, SetVariable and RNG; synthetic owner role and masked-dialog callbacks",

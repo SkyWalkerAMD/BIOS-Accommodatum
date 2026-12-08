@@ -20,8 +20,8 @@ GROUPS = [
     "EMPTY OWNER SECURITY STOCK_PASSWORDS ACTION_PHASE ROLE CONFIRM ROLE_LOST ENROLL WRONG UNLOCK SUBTREE "
     "UNTAGGED EDIT LEAVE SUBMIT RELOCK RETURN_SECURITY ENABLED_SNAPSHOT CHANGE_ORIGIN CHANGE_USER CHANGE_ROLE_LOST "
     "WRONG_CHANGE CHANGE_MISMATCH "
-    "CHANGE_CANCEL CHANGE_REJECTED_WRITE ROTATE STALE_SUBMIT",
-    "COLD_OLD MODAL_EXIT COLD_NEW STAGE OTHER_READER EXIT_DISCARD SECURITY_AGAIN WRONG_CLEAR USER_CLEAR CLEAR LIVE_RECHECK",
+    "CHANGE_CANCEL CHANGE_REJECTED_WRITE ROTATE STALE_SUBMIT REOPEN_RECORD REOPEN_OLD REOPEN_NEW",
+    "COLD_OLD MODAL_EXIT COLD_ROOT_NEW COLD_NEW STAGE OTHER_READER EXIT_DISCARD SECURITY_AGAIN WRONG_CLEAR USER_CLEAR CLEAR LIVE_RECHECK",
     "COLD_CLEAR",
 ]
 
@@ -106,6 +106,13 @@ def run(args):
             "code_sha256": digest(code.read_bytes()), "blank_vars_sha256": digest(blank.read_bytes()),
             "passed_checks": sum(len(group.split()) for group in GROUPS), "boots": boots,
             "enabled_change_cases": changes,
+            "whole_browser_reentry": {"environment": "new test-owner instance and handle, same OVMF boot",
+                                      "same_nv_record_reloaded": True, "retired_handle_rejected": True,
+                                      "old_password_accepted": False, "new_password_accepted": True,
+                                      "credential_read_on_new_grant": True},
+            "second_cold_boot": {"tweaker_root": "0x2713", "old_rejected_at_root": True,
+                                 "new_accepted_at_root_after_fresh_prompt_and_read": True,
+                                 "new_accepted_on_direct_child_after_leaving_subtree": True},
             "commit_timing": "Successful write, immediate library readback and fresh authentication precede any F10 or exit",
             "write_fault": "For one valid candidate the test service sends attributes 4 to the real OVMF SetVariable",
             "runtime": "OVMF x64 with UEFI GetVariable, SetVariable and RNG; synthetic owner role and masked-dialog callbacks",

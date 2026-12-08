@@ -1,6 +1,6 @@
 # A5710 0603 · 已有 Ai Tweaker 密码的更改
 
-适用 ASUS Pro WS W890-SAGE（非 E、非 SE），起点为 `ffb7c115358e619dfa603b870275c2511519183f`。原厂 Security 中尚无 `0x70F2`，隔离回放中原厂 Setup 对该动作返回 `EFI_UNSUPPORTED`。本轮交付供 OEM 接入的中英文 HII 审查包和可复现的改密验证。实板可刷 CAP 仍缺原厂动作接入及受信更新授权。
+本页记录从 `ffb7c115358e619dfa603b870275c2511519183f` 到 `b5112da` 的 ASUS Pro WS W890-SAGE 0603（非 E、非 SE）改密测试及中英文 HII 审查包。后续已在原厂注册链填入 353 项，运行了原厂可见 User 密码控件，并补测了完整测试会话重开。当前 FlashBack 候选的状态见后续核查。[最新原厂回放与最小材料](factory-session.md)
 
 ## Security 的回调由谁发起
 
@@ -12,7 +12,7 @@
 | 尚缺的调用 | 本板 Setup 所有者须在自己的 Security 处理程序中，将有来源的页面、动作和题号交给 `w890_security_action`。还需将 `is_administrator` 绑定到当前原厂已认证的登录角色，将 `read_masked` 绑定到可取消的原生输入框。 |
 | OVMF 如何运行策略 | `test_owner.c::action` 直接调用上述函数，`page` 使用夹具句柄，`current_role` 和 `dialog` 分别提供角色和输入。策略、密码核心和变量适配器来自交付的库，RNG、GetVariable、SetVariable 来自 OVMF。原厂 `0x17/0x18` 继续由原有处理者接收，策略测试确认这两题未被认领。 |
 
-原厂指令回放使用隔离的句柄查询和内存服务，动态注册链从原厂代码初始化的空链开始。该实验覆盖分派，不包含渲染、键盘选中或原厂登录。两次回放与 40 项 OVMF 库检查分别记录。[原厂分派与资源回读](results/security-dispatch.json) · [OVMF 改密结果](results/owner.json) · [UEFI ConfigAccess 回调约定](https://uefi.org/specs/UEFI/2.11/35_HII_Configuration_Processing_and_Browser_Protocol.html)
+该次指令回放使用隔离的句柄查询和内存服务，动态注册链从原厂代码初始化的空链开始，覆盖选中 ACTION 后的分派。基线的两次回放与 40 项 OVMF 库检查分别记录。[原厂分派与资源回读](results/security-dispatch.json) · [基线 40 项库检查](https://github.com/SkyWalkerAMD/BIOS-Accommodatum/blob/b5112da12b42cbdcad47fabdf5ff3c17c79cb803/W890-SAGE/oem-integration/results/owner.json) · [UEFI ConfigAccess 回调约定](https://uefi.org/specs/UEFI/2.11/35_HII_Configuration_Processing_and_Browser_Protocol.html)
 
 ## 从 A 改为 B
 

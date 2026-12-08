@@ -14,6 +14,7 @@ static int role, cancel = -1, revoke_on_confirm, exit_on_prompt;
 static const uint8_t sample = 1, other_sample = 2;
 static uint16_t credential_name[] = W890_CREDENTIAL_NAME;
 static W890_GUID credential_guid = W890_CREDENTIAL_GUID;
+static unsigned credential_reads;
 
 /* Observe only the services passed to our test owner. Direct snapshots below
  * use the original OVMF runtime table independently of these observers. */
@@ -37,11 +38,12 @@ static STATUS W890_EFIAPI observe_get(uint16_t *name, W890_GUID *guid, uint32_t 
                                       size_t *size, void *data)
 {
     STATUS status = vm.system->rt->get_variable(name, guid, attrs, size, data);
+    int valid = status == 0 && credential_key(name, guid) && attrs &&
+                *attrs == W890_CREDENTIAL_ATTRIBUTES && *size == AP_RECORD_BYTES && ap_record_valid(data, *size);
+    if (valid) credential_reads++;
     if (audit.active && audit.awaiting_read) {
         audit.awaiting_read = 0;
-        audit.read_back = status == 0 && credential_key(name, guid) && attrs &&
-                          *attrs == W890_CREDENTIAL_ATTRIBUTES && *size == AP_RECORD_BYTES &&
-                          ap_record_valid(data, *size);
+        audit.read_back = valid;
         if (audit.read_back)
             for (size_t i = 0; i < *size; i++) audit.returned[i] = ((uint8_t *)data)[i];
     }
@@ -246,6 +248,31 @@ static int enroll_and_rotate(void)
     CHECK(ROTATE, check_change(SUCCESSFUL_CHANGE, AP_OK, original));
     ap_secure_zero(original, sizeof(original));
     CHECK(STALE_SUBMIT, !w890_can_submit(&policy, page(SAGE_SAMPLE_CHILD), 1, &sample, 1, &edit));
+
+    /* Close the whole synthetic browser. The replacement starts with its own
+     * handle and reloads from OVMF; it has no copy of the old owner's grant. */
+    w890_end_browser(&policy);
+    W890_POLICY reopened;
+    W890_SERVICES services = policy.services;
+    char reopened_handle;
+    services.setup_hii_handle = &reopened_handle;
+    W890_PAGE tweaker = {&reopened_handle, &setup, SAGE_TWEAKER};
+    unsigned reads = credential_reads;
+    CHECK(REOPEN_RECORD, w890_init(&reopened, &services) == AP_OK &&
+                         reopened.core.mode == AP_MODE_ENABLED && credential_reads > reads &&
+                         snapshot(original) && ap_constant_equal(reopened.core.record, original, sizeof(original)) &&
+                         w890_enter_page(&reopened, page(SAGE_TWEAKER)) == AP_DENIED);
+    ap_secure_zero(original, sizeof(original));
+    previous = prompts;
+    answer[W890_UNLOCK] = old_password;
+    CHECK(REOPEN_OLD, w890_enter_page(&reopened, tweaker) == AP_DENIED && prompts == previous + 1);
+    vm.milliseconds += AP_RETRY_DELAY_MS + 1;
+    reads = credential_reads;
+    answer[W890_UNLOCK] = new_password;
+    CHECK(REOPEN_NEW, w890_enter_page(&reopened, tweaker) == AP_OK && prompts == previous + 2 &&
+                      credential_reads > reads);
+    w890_end_browser(&reopened);
+    ap_secure_zero(&reopened, sizeof(reopened));
     return 1;
 }
 
@@ -259,7 +286,11 @@ static int clear_after_restart(void)
     exit_on_prompt = 1;
     CHECK(MODAL_EXIT, w890_enter_page(&policy, page(SAGE_TWEAKER)) == AP_STALE_SESSION);
     exit_on_prompt = 0;
-    CHECK(COLD_NEW, w890_enter_page(&policy, page(SAGE_SAMPLE_CHILD)) == AP_OK);
+    unsigned before = prompts, reads = credential_reads;
+    CHECK(COLD_ROOT_NEW, w890_enter_page(&policy, page(SAGE_TWEAKER)) == AP_OK &&
+                         prompts == before + 1 && credential_reads > reads);
+    CHECK(COLD_NEW, w890_enter_page(&policy, page(SAGE_SECURITY)) == AP_OK &&
+                    w890_enter_page(&policy, page(SAGE_SAMPLE_CHILD)) == AP_OK && prompts == before + 2);
     CHECK(STAGE, w890_prepare_edit(&policy, page(SAGE_SAMPLE_CHILD), 3, &sample, 1, &edit) == AP_OK);
     W890_POLICY other_reader;
     W890_EDIT other_edit;

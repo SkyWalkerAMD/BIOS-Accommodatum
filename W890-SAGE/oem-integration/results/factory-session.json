@@ -1,0 +1,114 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project_id": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "browser_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "spf_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "hii_resource_sha256": "2e0c076a3e9b7af49a64a9669e7e61f897d3f79e2cb25127540a7d6850b33124",
+  "factory_publication_service_calls": [
+    "locate",
+    "locate",
+    "handle_protocol",
+    "handle_protocol",
+    "copy",
+    "copy",
+    "allocate",
+    "install",
+    "new_package"
+  ],
+  "config_access_callback_rva": "0x2264",
+  "setup_formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "security_form": "0x271d",
+  "factory_security_controls": 15,
+  "set_action_in_stock_security": false,
+  "executed_factory_set_variable_calls": 0,
+  "registrar_image_evidence": {
+    "setup_pe_export_directory_present": false,
+    "direct_text_calls_to_registrar": 3,
+    "relocated_image_pointers_to_registrar": 0
+  },
+  "post_publication_registrations": [
+    33,
+    327,
+    353
+  ],
+  "compiled_question_rows": 871,
+  "security_visible_password": {
+    "registered_questions": [
+      "0x17",
+      "0x18"
+    ],
+    "native_type": 13,
+    "input_question": "0x18",
+    "stored_state_fixture": "empty stock AMITSESetup cache",
+    "registered_control_callback_rva": "0x230c4",
+    "enter_prompt_from_browser_hii": "Create New Password",
+    "mask": "*",
+    "escape_scancode": "0x17",
+    "popup_cancel_return": "0x8000000000000003",
+    "control_return": "0x0",
+    "config_access_changing_calls": 0,
+    "text_entered": false,
+    "screen_rendered": false
+  },
+  "security_hidden_action": {
+    "phase": "CHANGING",
+    "return": "0x67a",
+    "action_request": "NONE",
+    "dynamic_rows_examined": 353,
+    "stock_status_handler_calls": 1,
+    "stock_variable_queries": [
+      "AMITSESetup",
+      "PlatformLang",
+      "PlatformLang",
+      "PlatformLang",
+      "PlatformLang"
+    ],
+    "english_status_label_updates": [
+      [
+        "0x679",
+        "Not Installed"
+      ],
+      [
+        "0x67a",
+        "Not Installed"
+      ]
+    ]
+  },
+  "review_action": {
+    "phase": "CHANGING",
+    "return": "0x8000000000000003",
+    "action_request": "NONE",
+    "dynamic_rows_examined": 353,
+    "stock_status_handler_calls": 0,
+    "stock_variable_queries": [],
+    "english_status_label_updates": []
+  },
+  "factory_dynamic_positive": {
+    "question": "0x2759",
+    "source": "factory ONE_OF outside Security",
+    "phase": "CHANGING",
+    "runtime_registered_handler_reached": true,
+    "stop": "entry, before changing a setting"
+  },
+  "factory_tweaker_entries": [
+    {
+      "entry": "root REF",
+      "destination": "0x2713",
+      "selected_page": 6,
+      "efi_calls_through_page_assignment": 0
+    },
+    {
+      "entry": "tab",
+      "destination": "0x2713",
+      "selected_page": 6,
+      "efi_calls_through_page_assignment": 0
+    }
+  ],
+  "independent_credential_identifiers_in_setup_browser_or_spf": false,
+  "full_browser_boot": false,
+  "authenticated_asus_session_observed": false,
+  "hardware_tested": false
+}
