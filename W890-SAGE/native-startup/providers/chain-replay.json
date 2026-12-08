@@ -1,0 +1,58 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "emulator": "Unicorn 2.1.4",
+  "database_hob": {
+    "size": 28997,
+    "sha256": "8df5074c2d708af4e31a166f675fd40bfbaf38aec804261b1a9f110e664fdda8",
+    "source": "Unmodified default-SKU IA32 PcdPeim entry and stock RAW section."
+  },
+  "board_hobs": [
+    "3c1526ff-d33e-4ba8-970d-4b9f289250a5",
+    "7080648f-430e-430c-bc7a-6625d4583b74",
+    "ac45d3d6-a36e-43a6-ad17-0a45bb47bed6",
+    "7650a0f2-0d91-4b0c-923b-bdcf22d16435"
+  ],
+  "pcd_dxe_default_uint64": {
+    "0x20": 0,
+    "0x21": 0
+  },
+  "stock_function_driver_pcd_calls": [
+    {
+      "method": "Get64",
+      "token": "0x20",
+      "caller_return_rva": "0x1d43"
+    },
+    {
+      "method": "Set64",
+      "token": "0x20",
+      "caller_return_rva": "0x1d89"
+    }
+  ],
+  "0x20_after_start": "allocated modeled physical page",
+  "0x21_after_start": 0,
+  "pm_timer_reads": 4,
+  "published_in_order": [
+    "11b34006-d85b-4d0a-a290-d5a571310ef7",
+    "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+    "5be40f57-fa68-4610-bbbf-e9c5fcdad365",
+    "fd0f4478-0efd-461d-ba2d-e58c45fd5f5e",
+    "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "76c8dfce-9908-4fc2-982f-6c0302dc2f6c",
+    "fd480a76-b134-4ef7-adfe-b0e054639807"
+  ],
+  "browser_first_missing_standard_service": {
+    "pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+    "entry_rva": "0x6480",
+    "successful_lookups": [
+      "83e72b1e-6842-407c-96c3-6bdee8255034",
+      "76c8dfce-9908-4fc2-982f-6c0302dc2f6c"
+    ],
+    "stopped_at_call_rva": "0x67b5",
+    "service": "BootServices.LocateProtocol",
+    "requested_protocol": "EFI_HII_STRING_PROTOCOL",
+    "guid": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+    "scope": "Stopped at the original call instruction. This component model has no HII string service."
+  },
+  "outcome": "The original data and function providers returned EFI_SUCCESS and published both requested protocols.",
+  "scope": "Three original DXE entries completed in a service model. A bounded AMITSE entry ran to its first unavailable standard service. The model contains no PI dispatcher or interactive UI."
+}

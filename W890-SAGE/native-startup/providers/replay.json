@@ -1,0 +1,138 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "emulator": "Unicorn 2.1.4",
+  "peim": {
+    "status": "EFI_SUCCESS",
+    "created_guid_hobs": 6,
+    "payload_bytes": 912,
+    "payload_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+    "pointer_to_payload_published_as_ppi": "6052067b-8dba-4b35-bf6a-4861f5bf1ade",
+    "nonzero_payload_byte_offsets": [
+      "0x2c5",
+      "0x2c6"
+    ],
+    "ppi_calls": [
+      {
+        "locate": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "status": "0x8000000e"
+      },
+      {
+        "install": "780d94c7-16e5-4aa4-b659-93dd8e59c769"
+      },
+      {
+        "install": "6052067b-8dba-4b35-bf6a-4861f5bf1ade"
+      },
+      {
+        "install": "4dde9cda-8293-4f96-8218-63ea375ad18e"
+      }
+    ],
+    "hob_arena": "0x140000",
+    "allocator_fill": "0x0",
+    "config_hobs": {
+      "3c1526ff-d33e-4ba8-970d-4b9f289250a5": {
+        "bytes": 289,
+        "sha256": "6559f403524ea6ef9bf2e1d0bb66d1af8152920fb002ec2c4ced993083124a88",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 7,
+        "alignment_hex": "00000000000000",
+        "sha256_including_alignment": "250f52cb2d6f1966a29f6ac771fa1cd185b8f8531396c8a4026c0fe635617e0c"
+      },
+      "7080648f-430e-430c-bc7a-6625d4583b74": {
+        "bytes": 2664,
+        "sha256": "870f4d10309408e7dccc9ab45d8a62350e0e14710fa6c5f0332b38a07c2c59dc",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 0,
+        "alignment_hex": "",
+        "sha256_including_alignment": "870f4d10309408e7dccc9ab45d8a62350e0e14710fa6c5f0332b38a07c2c59dc"
+      },
+      "ac45d3d6-a36e-43a6-ad17-0a45bb47bed6": {
+        "bytes": 348,
+        "sha256": "2e384af86a480f952aa16443fd29646a9063865e62d7c403fc7ed697bb771243",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 4,
+        "alignment_hex": "00000000",
+        "sha256_including_alignment": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+      }
+    },
+    "scope": "One original IA32 PEIM entry under modeled PI services, before subsequent PEIMs."
+  },
+  "peim_relocated_hob_arena": {
+    "status": "EFI_SUCCESS",
+    "created_guid_hobs": 6,
+    "payload_bytes": 912,
+    "payload_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+    "pointer_to_payload_published_as_ppi": "6052067b-8dba-4b35-bf6a-4861f5bf1ade",
+    "nonzero_payload_byte_offsets": [
+      "0x2c5",
+      "0x2c6"
+    ],
+    "ppi_calls": [
+      {
+        "locate": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "status": "0x8000000e"
+      },
+      {
+        "install": "780d94c7-16e5-4aa4-b659-93dd8e59c769"
+      },
+      {
+        "install": "6052067b-8dba-4b35-bf6a-4861f5bf1ade"
+      },
+      {
+        "install": "4dde9cda-8293-4f96-8218-63ea375ad18e"
+      }
+    ],
+    "hob_arena": "0x161000",
+    "allocator_fill": "0xa5",
+    "config_hobs": {
+      "3c1526ff-d33e-4ba8-970d-4b9f289250a5": {
+        "bytes": 289,
+        "sha256": "6559f403524ea6ef9bf2e1d0bb66d1af8152920fb002ec2c4ced993083124a88",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 7,
+        "alignment_hex": "a5a5a5a5a5a5a5",
+        "sha256_including_alignment": "f6d0313b0708b784617ad10d62581cdd1f7e8e3e5fc8cb2c68ef1b2fadd7cc53"
+      },
+      "7080648f-430e-430c-bc7a-6625d4583b74": {
+        "bytes": 2664,
+        "sha256": "870f4d10309408e7dccc9ab45d8a62350e0e14710fa6c5f0332b38a07c2c59dc",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 0,
+        "alignment_hex": "",
+        "sha256_including_alignment": "870f4d10309408e7dccc9ab45d8a62350e0e14710fa6c5f0332b38a07c2c59dc"
+      },
+      "ac45d3d6-a36e-43a6-ad17-0a45bb47bed6": {
+        "bytes": 348,
+        "sha256": "2e384af86a480f952aa16443fd29646a9063865e62d7c403fc7ed697bb771243",
+        "nonzero_bytes": 0,
+        "pi_alignment_bytes": 4,
+        "alignment_hex": "a5a5a5a5",
+        "sha256_including_alignment": "49cbb3b4a62d12ee8f88cd27784579f1cd54952ddbc8aa96177e472422fa5f0b"
+      }
+    },
+    "scope": "One original IA32 PEIM entry under modeled PI services, before subsequent PEIMs."
+  },
+  "no_board_hob": {
+    "status": "EFI_NOT_FOUND",
+    "published_protocols": [],
+    "service_calls": [
+      "CreateEvent",
+      "CreateEvent",
+      "CloseEvent",
+      "CloseEvent"
+    ]
+  },
+  "early_board_hob": {
+    "status": "EFI_SUCCESS",
+    "published_protocols": [
+      "83e72b1e-6842-407c-96c3-6bdee8255034"
+    ],
+    "service_calls": [
+      "CreateEvent",
+      "CreateEvent",
+      "AllocatePages",
+      "InstallProtocolInterface",
+      "GetMemorySpaceDescriptor"
+    ]
+  },
+  "scope": "Original PEIM and data DXE bytes executed with simulated services. No final board HOB or physical hardware observed."
+}

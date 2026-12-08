@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "x64_pei_handoff_bytes": 4213,
+  "handoff_sha256": "f0996739eca13447a7b0f316060e4dc809ab7427f9d93a031ebe3b26b7223f23",
+  "dxe_observations": [
+    {
+      "case": "no-board-hobs",
+      "factory_loader_guids": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5"
+      ],
+      "returned_errors": [
+        "Not Found"
+      ],
+      "dispatch_returned": true,
+      "protocol_notifications": [],
+      "setup_dependency_mask": [],
+      "setup_forms_registered": false,
+      "ovmf_pcd_size_assert": false,
+      "qmp_pcd_rva": null,
+      "qmp_factory_callers": []
+    },
+    {
+      "case": "stock-data-dxe",
+      "factory_loader_guids": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5"
+      ],
+      "returned_errors": [],
+      "dispatch_returned": true,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_dependency_mask": [
+        "110111111"
+      ],
+      "setup_forms_registered": false,
+      "ovmf_pcd_size_assert": false,
+      "qmp_pcd_rva": null,
+      "qmp_factory_callers": []
+    },
+    {
+      "case": "both-stock-providers",
+      "factory_loader_guids": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146"
+      ],
+      "returned_errors": [],
+      "dispatch_returned": false,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_dependency_mask": [
+        "110111111"
+      ],
+      "setup_forms_registered": false,
+      "ovmf_pcd_size_assert": true,
+      "qmp_pcd_rva": "0x112c",
+      "qmp_factory_callers": [
+        {
+          "image": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+          "verified_return_rvas": [
+            "0x1d43",
+            "0x144e"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "with-stock-setup",
+      "factory_loader_guids": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146"
+      ],
+      "returned_errors": [],
+      "dispatch_returned": false,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_dependency_mask": [
+        "110111111"
+      ],
+      "setup_forms_registered": false,
+      "ovmf_pcd_size_assert": true,
+      "qmp_pcd_rva": "0x112c",
+      "qmp_factory_callers": [
+        {
+          "image": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+          "verified_return_rvas": [
+            "0x1d43",
+            "0x144e"
+          ]
+        }
+      ]
+    },
+    {
+      "case": "with-stock-browser",
+      "factory_loader_guids": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "b1da0adf-4f77-4070-a88e-bffe1c60529a"
+      ],
+      "returned_errors": [],
+      "dispatch_returned": false,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_dependency_mask": [
+        "110111111"
+      ],
+      "setup_forms_registered": false,
+      "ovmf_pcd_size_assert": true,
+      "qmp_pcd_rva": "0x112c",
+      "qmp_factory_callers": [
+        {
+          "image": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+          "verified_return_rvas": [
+            "0x7653",
+            "0x69a6"
+          ]
+        }
+      ]
+    }
+  ],
+  "stock_browser_controls": {
+    "default_samples_in_native_timer": 4,
+    "aligned_samples_in_ovmf_pcd": 4,
+    "samples_per_mapping": 4,
+    "stock_amitse_pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+    "aligned_assertion": {
+      "source": "MdeModulePkg/Universal/PCD/Dxe/Service.c",
+      "line": 413,
+      "condition": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+    },
+    "keyboard_frames_unchanged": true,
+    "preexisting_form_browser2_owner": "OVMF SetupBrowser.efi"
+  },
+  "factory_setup_ui_observed": false,
+  "physical_board_tested": false
+}

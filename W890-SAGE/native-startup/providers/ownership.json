@@ -1,0 +1,133 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "pei_evidence": [
+    {
+      "ffs_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "ffs_cap_offset": "0x3ed6ef8",
+      "image_kind": "PE32",
+      "entry_rva": "0x35d",
+      "image_sha256": "d9793c4596c7b3caef1b8d6929d1b2bab70d6253f30d2433c48f1c0815accc17",
+      "depex": "TRUE",
+      "installs": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+      "install_ppi_rva": "0x165f",
+      "reinstall_ppi_rva": "0x1684"
+    },
+    {
+      "ffs_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "ffs_cap_offset": "0x3b0e310",
+      "image_kind": "TE",
+      "entry_rva": "0x35d",
+      "image_sha256": "e3aa6e81c8893a38fcca723a3ee0b80238a3c12cb7d3703263789215e5b5ed8b",
+      "depex": [
+        "a1eeab87-c859-479d-89b5-1461f4061a3e"
+      ],
+      "installs": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+      "install_ppi_rva": "0x165f",
+      "reinstall_ppi_rva": "0x1684"
+    },
+    {
+      "ffs_guid": "b73f81b9-1dfc-487c-824c-0509ee2b0128",
+      "ffs_cap_offset": "0x3e79050",
+      "image_kind": "PE32",
+      "entry_rva": "0x3b5",
+      "image_sha256": "d5d92ac7d3cac37cc777b82a6fc1a3ac153e9383fec046f361c567a977f9fe39",
+      "depex": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      ],
+      "installs": "999e699c-b013-475e-b17b-f3a8ae5c4875",
+      "install_ppi_rva": "0x508"
+    },
+    {
+      "ffs_guid": "b73f81b9-1dfc-487c-824c-0509ee2b0128",
+      "ffs_cap_offset": "0x3b0b150",
+      "image_kind": "TE",
+      "entry_rva": "0x3b5",
+      "image_sha256": "92b165ffff27958a5ede49135d4b5ef0581aa72323cea5de95ab5cd207af4692",
+      "depex": [
+        "a1eeab87-c859-479d-89b5-1461f4061a3e"
+      ],
+      "installs": "999e699c-b013-475e-b17b-f3a8ae5c4875",
+      "install_ppi_rva": "0x41c"
+    },
+    {
+      "ffs_guid": "c2f9ae46-3437-4fef-9cb1-9a568b282fee",
+      "ffs_cap_offset": "0x3b01a10",
+      "image_kind": "TE",
+      "entry_rva": "0x3a3",
+      "image_sha256": "2906a35e8dce4ca41be7d0a34b5c2799f4a03238e53cc2921b5c26ae90862810",
+      "depex": "SEC",
+      "sec_handoff_ppi": "a1eeab87-c859-479d-89b5-1461f4061a3e",
+      "ppi_list_argument_rva": "0x6a2"
+    },
+    {
+      "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "ffs_cap_offset": "0x3b12f78",
+      "image_kind": "TE",
+      "entry_rva": "0x359",
+      "image_sha256": "42f76b5b6fe69453439830fc585fe36d4a1bfb69d6d7453ca4d891bdae57c80a",
+      "depex": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "999e699c-b013-475e-b17b-f3a8ae5c4875"
+      ]
+    },
+    {
+      "ffs_guid": "2c6cacc6-6c3c-4aa7-b2de-384dae2b0352",
+      "ffs_cap_offset": "0x3ea24b0",
+      "image_kind": "PE32",
+      "entry_rva": "0x3d9",
+      "image_sha256": "b5a6c62725fc6e1a31c67d5eb411484c4e221718ce28b18d82452ae1c1828ce1",
+      "depex": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "4dde9cda-8293-4f96-8218-63ea375ad18e"
+      ],
+      "writes_image_address_to_board_data": "0x384..0x38b",
+      "low_high_write_rvas": [
+        "0x417",
+        "0x41d"
+      ],
+      "image_table_rva": "0x2a60"
+    }
+  ],
+  "board_peim": {
+    "guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+    "pe_sha256": "b7bf3681d12372b50dc7462c638651cfa9fe874364b25b8f0c07037a43d6c067",
+    "depex": [
+      "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+    ],
+    "create_hob_rva": "0x8a9",
+    "added_marker": "4dde9cda-8293-4f96-8218-63ea375ad18e"
+  },
+  "data_dxe": {
+    "pe_sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+    "requires_hob": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+    "installs": "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "install_protocol_interface_rva": "0x1264",
+    "missing_hob_status_rva": "0x128d"
+  },
+  "function_dxe": {
+    "pe_sha256": "08976ac2896c362c4d86203ebdd0bb3fb036c175a0abb092ac76d99cf16e0f57",
+    "locates": "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "locate_protocol_rva": "0x12da",
+    "installs": "fd480a76-b134-4ef7-adfe-b0e054639807",
+    "install_multiple_protocol_interfaces_rva": "0x115e",
+    "function_table_rva": "0x5138",
+    "pcd_abi": "11b34006-d85b-4d0a-a290-d5a571310ef7",
+    "get64_opcode_rva": "0x1d40",
+    "set64_opcode_rva": "0x1d83",
+    "optional_token_0x21_get64_set64_rvas": [
+      "0x1e5b",
+      "0x1e97"
+    ]
+  },
+  "stock_pcd": {
+    "peim_raw_sha256": "3d34827d9e11c55f541f7968a733bce292e2012a62d1df7d04d6909a1056ff24",
+    "dxe_sha256": "796ec13ebd9c1efdc7844c87b19851d832800f909338262786b95b509f0e9df4",
+    "dxe_raw_sha256": "8cc5efef65d5040c377dcbec607818f7f400242ea12417bacd2a032d2b56f9a9",
+    "get64_table_offset": "0x20",
+    "set64_table_offset": "0x90",
+    "get64_set64_rvas": [
+      "0x12b4",
+      "0x1454"
+    ]
+  }
+}

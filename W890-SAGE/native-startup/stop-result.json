@@ -1,0 +1,97 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "run": {
+    "timer_relocated": true,
+    "efi_sha256": "7e8bd663b7f4efec4d06d205d35e729ec34ff6714f58b80b015c2ad06d946ed7",
+    "emulated_pci_and_io": {
+      "lpc": 689471622,
+      "pcd_token_20_size": 4,
+      "pm_before": 1537,
+      "control": 128,
+      "608_before_a": 13084606,
+      "608_before_b": 13088980,
+      "508_before_a": 4294967295,
+      "508_before_b": 4294967295,
+      "pm_after": 1281,
+      "608_after_a": 4294967295,
+      "608_after_b": 4294967295,
+      "508_after_a": 13107015,
+      "508_after_b": 13111141
+    },
+    "stock_amitse_loaded": true,
+    "dispatch_returned": false,
+    "exception_type": null,
+    "exception_amitse_rva": null,
+    "ovmf_pcd_assertion": {
+      "source": "MdeModulePkg/Universal/PCD/Dxe/Service.c",
+      "line": 413,
+      "condition": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+    },
+    "form_browser2_installed_before_stock_dispatch_by": "OVMF SetupBrowser.efi",
+    "protocol_76c8dfce_seen_installed": true,
+    "frames_unchanged_across_keyboard": true,
+    "samples": [
+      {
+        "phase": "before_keys",
+        "pc_in_amitse_rva": null,
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "interrupt_flag": true,
+        "verified_call_return_rvas_found_on_stack": [
+          "0x7653",
+          "0x69a6"
+        ],
+        "pc_in_original_timer_wait": false,
+        "frame_sha256": "c000d77d1e14b4ca4e8e3023a411c3e4b95e241e9798d949c9a59874dd273545",
+        "serial_bytes": 842,
+        "native_serial_labels": []
+      },
+      {
+        "phase": "second_sample",
+        "pc_in_amitse_rva": null,
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "interrupt_flag": true,
+        "verified_call_return_rvas_found_on_stack": [
+          "0x7653",
+          "0x69a6"
+        ],
+        "pc_in_original_timer_wait": false,
+        "frame_sha256": "c000d77d1e14b4ca4e8e3023a411c3e4b95e241e9798d949c9a59874dd273545",
+        "serial_bytes": 842,
+        "native_serial_labels": []
+      },
+      {
+        "phase": "after_F2",
+        "pc_in_amitse_rva": null,
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "interrupt_flag": true,
+        "verified_call_return_rvas_found_on_stack": [
+          "0x7653",
+          "0x69a6"
+        ],
+        "pc_in_original_timer_wait": false,
+        "frame_sha256": "c000d77d1e14b4ca4e8e3023a411c3e4b95e241e9798d949c9a59874dd273545",
+        "serial_bytes": 842,
+        "native_serial_labels": []
+      },
+      {
+        "phase": "after_Down",
+        "pc_in_amitse_rva": null,
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "interrupt_flag": true,
+        "verified_call_return_rvas_found_on_stack": [
+          "0x7653",
+          "0x69a6"
+        ],
+        "pc_in_original_timer_wait": false,
+        "frame_sha256": "c000d77d1e14b4ca4e8e3023a411c3e4b95e241e9798d949c9a59874dd273545",
+        "serial_bytes": 842,
+        "native_serial_labels": []
+      }
+    ]
+  }
+}

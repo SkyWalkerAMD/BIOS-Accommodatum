@@ -1,0 +1,271 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "stock_volume_sha256": "b8287daeefffd8d8f8aa353a53c430e50a20146b3e2b6320ad26b4fafe83eac8",
+  "original_ffs": [
+    {
+      "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "ffs_sha256": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+      "pe_sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+      "depex_sha256": "0022af439073edb110be200c19f758b076f4c818405aa7254cbe64cf48498a99"
+    },
+    {
+      "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "ffs_sha256": "8ee6e2c43ad0440b603d9178880f679d1aa7d7b0d90c6e298ff1fc1ad9aefbba",
+      "pe_sha256": "08976ac2896c362c4d86203ebdd0bb3fb036c175a0abb092ac76d99cf16e0f57",
+      "depex_sha256": "3a995da9c0a2d55b13e38396c9491c4bc5d919f76fe183108592b0a5f9e4e779"
+    },
+    {
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+      "ffs_sha256": "9551e200e52d82d762bb850f546f267a2ab0b0a7cb6064f24ae4ced67024dbac"
+    },
+    {
+      "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "ffs_sha256": "efa6d6480bde082d03b44d561719d886de7858ae2b8312a4fc55b87b24b767bc"
+    },
+    {
+      "guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "ffs_sha256": "4eb9ab4ea0f273dadabb3ca591009bb2eefc35bf141ba97949c72a46c57cf8a4"
+    }
+  ],
+  "startup": {
+    "stock_pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+    "entry_rva": "0x6480",
+    "early_initializer_rva": "0x64bc",
+    "later_driver_initializer_rva": "0x7848",
+    "fallback_timer_port": "0x0508",
+    "fallback_if_missing_guid_hob": "3fca54f6-e1a2-4b20-be76-926b4b48bfaa",
+    "later_early_initializer_call": {
+      "protocol": "11b34006-d85b-4d0a-a290-d5a571310ef7",
+      "method": "Get64",
+      "local_token": "0x20",
+      "requested_bytes": 8,
+      "caller_return_sites": [
+        "0x7653",
+        "0x69a6"
+      ],
+      "uses_dynamic_ex_lookup": false
+    },
+    "image_size": 917504,
+    "stock_ffs_inner_sections": [
+      "PE32",
+      "user interface name"
+    ]
+  },
+  "stock_pei_pcd_databases": [
+    {
+      "ffs_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "ffs_cap_offset": "0x3b0e310",
+      "ffs_sha256": "50d50fdf4093324752af733923872e320952883b2ff861ed5631575f8d357e4e",
+      "raw_bytes": 2044,
+      "raw_sha256": "b24027e1c53891465a10d7ae1d107876ac870f6ea87a83d695776eedd2028dde",
+      "local_token_count": 75,
+      "dynamic_ex_entries_checked": 74,
+      "token_0x20_width": 1,
+      "token_0x20_dynamic_ex": [
+        {
+          "ex_token": "0x101021",
+          "namespace": "9cfc2a92-14aa-45f0-81a6-0fec108d884b"
+        }
+      ]
+    },
+    {
+      "ffs_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "ffs_cap_offset": "0x3ed6ef8",
+      "ffs_sha256": "b2bbbbf36110081374563bf94676a084ad530cea12e7180c8f97a7a8114be4d2",
+      "raw_bytes": 28760,
+      "raw_sha256": "3d34827d9e11c55f541f7968a733bce292e2012a62d1df7d04d6909a1056ff24",
+      "local_token_count": 383,
+      "dynamic_ex_entries_checked": 338,
+      "token_0x20_width": 8,
+      "token_0x20_dynamic_ex": []
+    }
+  ],
+  "runs": [
+    {
+      "timer_relocated": false,
+      "efi_sha256": "4a58018899aafb2d839f2d491e2835100f18a0b1baea1e76455fb73cfa6cda08",
+      "emulated_pci_and_io": {
+        "lpc": 689471622,
+        "pcd_token_20_size": 4,
+        "pm_before": 1537,
+        "control": 128,
+        "608_before_a": 9437526,
+        "608_before_b": 9443423,
+        "508_before_a": 4294967295,
+        "508_before_b": 4294967295,
+        "pm_after": 1537,
+        "608_after_a": 9455156,
+        "608_after_b": 9459309,
+        "508_after_a": 4294967295,
+        "508_after_b": 4294967295
+      },
+      "stock_amitse_loaded": true,
+      "dispatch_returned": false,
+      "exception_type": null,
+      "exception_amitse_rva": null,
+      "ovmf_pcd_assertion": null,
+      "form_browser2_installed_before_stock_dispatch_by": "OVMF SetupBrowser.efi",
+      "protocol_76c8dfce_seen_installed": false,
+      "frames_unchanged_across_keyboard": true,
+      "samples": [
+        {
+          "phase": "before_keys",
+          "pc_in_amitse_rva": "0x1662",
+          "pc_in_ovmf_pcd_rva": null,
+          "interrupt_flag": false,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x662a"
+          ],
+          "pc_in_original_timer_wait": true,
+          "frame_sha256": "70383f205fca33743017da9084984eb701ee6dfd07b1ff554a3c5ba8ec27094f",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "second_sample",
+          "pc_in_amitse_rva": "0x1662",
+          "pc_in_ovmf_pcd_rva": null,
+          "interrupt_flag": false,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x662a"
+          ],
+          "pc_in_original_timer_wait": true,
+          "frame_sha256": "70383f205fca33743017da9084984eb701ee6dfd07b1ff554a3c5ba8ec27094f",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "after_F2",
+          "pc_in_amitse_rva": "0x1662",
+          "pc_in_ovmf_pcd_rva": null,
+          "interrupt_flag": false,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x662a"
+          ],
+          "pc_in_original_timer_wait": true,
+          "frame_sha256": "70383f205fca33743017da9084984eb701ee6dfd07b1ff554a3c5ba8ec27094f",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "after_Down",
+          "pc_in_amitse_rva": "0x1662",
+          "pc_in_ovmf_pcd_rva": null,
+          "interrupt_flag": false,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x662a"
+          ],
+          "pc_in_original_timer_wait": true,
+          "frame_sha256": "70383f205fca33743017da9084984eb701ee6dfd07b1ff554a3c5ba8ec27094f",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        }
+      ]
+    },
+    {
+      "timer_relocated": true,
+      "efi_sha256": "7e8bd663b7f4efec4d06d205d35e729ec34ff6714f58b80b015c2ad06d946ed7",
+      "emulated_pci_and_io": {
+        "lpc": 689471622,
+        "pcd_token_20_size": 4,
+        "pm_before": 1537,
+        "control": 128,
+        "608_before_a": 7825439,
+        "608_before_b": 7829909,
+        "508_before_a": 4294967295,
+        "508_before_b": 4294967295,
+        "pm_after": 1281,
+        "608_after_a": 4294967295,
+        "608_after_b": 4294967295,
+        "508_after_a": 7850269,
+        "508_after_b": 7854594
+      },
+      "stock_amitse_loaded": true,
+      "dispatch_returned": false,
+      "exception_type": null,
+      "exception_amitse_rva": null,
+      "ovmf_pcd_assertion": {
+        "source": "MdeModulePkg/Universal/PCD/Dxe/Service.c",
+        "line": 413,
+        "condition": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+      },
+      "form_browser2_installed_before_stock_dispatch_by": "OVMF SetupBrowser.efi",
+      "protocol_76c8dfce_seen_installed": true,
+      "frames_unchanged_across_keyboard": true,
+      "samples": [
+        {
+          "phase": "before_keys",
+          "pc_in_amitse_rva": null,
+          "pc_in_ovmf_pcd_rva": "0x112c",
+          "interrupt_flag": true,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x7653",
+            "0x69a6"
+          ],
+          "pc_in_original_timer_wait": false,
+          "frame_sha256": "8e3a4ac20b49db59cdd7604b466a0a3df4ffa126a24f3d2201c71d27c3b425a0",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "second_sample",
+          "pc_in_amitse_rva": null,
+          "pc_in_ovmf_pcd_rva": "0x112c",
+          "interrupt_flag": true,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x7653",
+            "0x69a6"
+          ],
+          "pc_in_original_timer_wait": false,
+          "frame_sha256": "8e3a4ac20b49db59cdd7604b466a0a3df4ffa126a24f3d2201c71d27c3b425a0",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "after_F2",
+          "pc_in_amitse_rva": null,
+          "pc_in_ovmf_pcd_rva": "0x112c",
+          "interrupt_flag": true,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x7653",
+            "0x69a6"
+          ],
+          "pc_in_original_timer_wait": false,
+          "frame_sha256": "8e3a4ac20b49db59cdd7604b466a0a3df4ffa126a24f3d2201c71d27c3b425a0",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        },
+        {
+          "phase": "after_Down",
+          "pc_in_amitse_rva": null,
+          "pc_in_ovmf_pcd_rva": "0x112c",
+          "interrupt_flag": true,
+          "verified_call_return_rvas_found_on_stack": [
+            "0x7653",
+            "0x69a6"
+          ],
+          "pc_in_original_timer_wait": false,
+          "frame_sha256": "8e3a4ac20b49db59cdd7604b466a0a3df4ffa126a24f3d2201c71d27c3b425a0",
+          "serial_bytes": 842,
+          "native_serial_labels": []
+        }
+      ]
+    }
+  ],
+  "observed_conditions": {
+    "default_timer_is_at_0x608": true,
+    "default_0x508_is_open_bus": true,
+    "default_wait_in_factory_timer_loop": true,
+    "aligned_timer_is_at_0x508": true,
+    "aligned_0x608_is_open_bus": true,
+    "ovmf_token_declares_four_bytes": true,
+    "aligned_stopped_in_ovmf_pcd": true,
+    "both_key_sequences_leave_their_frames_unchanged": true
+  },
+  "hardware_tested": false
+}

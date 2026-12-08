@@ -1,0 +1,3 @@
+3c5299d1a616a4e77bfdd7caa8539f031b403c98323c1d9f5d0b9472d1518caa  artifacts/W890-HobReader-IA32.efi
+af82a2c0c9cca1b3eebeacba6011781e3be03898f1d1358339b690e8ac5aa7c9  artifacts/W890-InitialHobReplay-X64.efi
+4e88df180fecb79e237def1cd72016652b909978ce2a1a42a809af3194fc1d94  artifacts/W890-Services-X64.efi

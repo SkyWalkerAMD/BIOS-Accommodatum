@@ -1,0 +1,367 @@
+{
+  "evidence": "QEMU TCG, original IA32 PEIM and original X64 DXE files in separate guests",
+  "base_commit": "22d8cb853620367259d5acf8d5f91cfc5b15415b",
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "qemu_version": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "ovmf_sha256": {
+    "ia32": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+    "x64": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "blank_vars": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "x64_fixture": "2340301271e57d5f0630118fa0acd2a0787e7eec2e5e8ddbe992b9c149921c72"
+  },
+  "own_diagnostic_images": {
+    "W890-HobReader-IA32.efi": {
+      "sha256": "3c5299d1a616a4e77bfdd7caa8539f031b403c98323c1d9f5d0b9472d1518caa",
+      "bytes": 4608
+    },
+    "W890-InitialHobReplay-X64.efi": {
+      "sha256": "af82a2c0c9cca1b3eebeacba6011781e3be03898f1d1358339b690e8ac5aa7c9",
+      "bytes": 3584
+    },
+    "W890-Services-X64.efi": {
+      "sha256": "4e88df180fecb79e237def1cd72016652b909978ce2a1a42a809af3194fc1d94",
+      "bytes": 5120
+    }
+  },
+  "ia32": [
+    {
+      "stock_producer_offered": false,
+      "code_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+      "original_peim_named_in_dispatch_log": false,
+      "markers": [
+        "W890_IA32_HOB_ABSENT",
+        "W890_IA32_DONE"
+      ]
+    },
+    {
+      "stock_producer_offered": true,
+      "code_sha256": "9ff383c7d49b1e56218f31a262b9916e82ec2771e1435ecb103d89100e4b3b24",
+      "original_peim_named_in_dispatch_log": true,
+      "markers": [
+        "W890_HOB_INITIAL_CONTENT",
+        "W890_IA32_ZERO_3C15",
+        "W890_IA32_ZERO_7080",
+        "W890_IA32_ZERO_AC45",
+        "W890_IA32_HOB_ONCE",
+        "W890_IA32_DONE"
+      ]
+    }
+  ],
+  "transferred_significant_bytes": 4213,
+  "transfer_sha256": "f0996739eca13447a7b0f316060e4dc809ab7427f9d93a031ebe3b26b7223f23",
+  "stock_ffs": [
+    {
+      "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "ffs_sha256": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+      "pe_sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+      "depex_sha256": "0022af439073edb110be200c19f758b076f4c818405aa7254cbe64cf48498a99"
+    },
+    {
+      "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "ffs_sha256": "8ee6e2c43ad0440b603d9178880f679d1aa7d7b0d90c6e298ff1fc1ad9aefbba",
+      "pe_sha256": "08976ac2896c362c4d86203ebdd0bb3fb036c175a0abb092ac76d99cf16e0f57",
+      "depex_sha256": "3a995da9c0a2d55b13e38396c9491c4bc5d919f76fe183108592b0a5f9e4e779"
+    },
+    {
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+      "ffs_sha256": "9551e200e52d82d762bb850f546f267a2ab0b0a7cb6064f24ae4ced67024dbac"
+    },
+    {
+      "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "ffs_sha256": "efa6d6480bde082d03b44d561719d886de7858ae2b8312a4fc55b87b24b767bc"
+    },
+    {
+      "guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "ffs_sha256": "4eb9ab4ea0f273dadabb3ca591009bb2eefc35bf141ba97949c72a46c57cf8a4"
+    }
+  ],
+  "depex_guid_order": [
+    "6441f818-6362-4e44-b570-7dba31dd2453",
+    "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+    "fd480a76-b134-4ef7-adfe-b0e054639807",
+    "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+    "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+    "ef9fc172-a1b2-4693-b327-6d32fc416042",
+    "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+    "3152bca5-eade-433d-862e-c01cdc291f44"
+  ],
+  "dxe": [
+    {
+      "name": "no-board-hobs",
+      "offered": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146"
+      ],
+      "stock_volume_sha256": "92d89df450cc95746252df793eeb3c152455414bed90d08ddf820b3b59f1599c",
+      "guest_app_sha256": "d4ab1ec753f283e4945c0b7b91b2da460fda55a1be849b5a15aa21797b47a5f1",
+      "driver_loader": [
+        {
+          "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+          "entry_point_reported": true,
+          "returned_error": "Not Found"
+        }
+      ],
+      "events": [
+        "W890_NATIVE_OBSERVER_READY",
+        "W890_BEFORE_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_ACCEPTED",
+        "W890_DISPATCH_OK",
+        "W890_AFTER_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_DONE"
+      ],
+      "dispatch_returned": true,
+      "post_dispatch_locate": [
+        "W890_ABSENT",
+        "W890_ABSENT"
+      ],
+      "protocol_notifications": [],
+      "setup_depex_snapshots": [],
+      "setup_formset_registered_during_observation": false,
+      "observed_76c8dfce_installer": null,
+      "cpu_sample": null,
+      "assertion": null,
+      "exception_type": null,
+      "dispatch_observation_limit_seconds": 25
+    },
+    {
+      "name": "stock-data-dxe",
+      "offered": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5"
+      ],
+      "stock_volume_sha256": "a77c870ff4f546a64104a5fdeb448970b5e139f58854778c8a86c520348690bc",
+      "guest_app_sha256": "5d4c410e0c948e350bdb781524270b50e341e2f36668ee1c81b9e9dfae74af9f",
+      "driver_loader": [
+        {
+          "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+          "entry_point_reported": true,
+          "returned_error": null
+        }
+      ],
+      "events": [
+        "W890_HANDOFF_REPLAYED",
+        "W890_NATIVE_OBSERVER_READY",
+        "W890_BEFORE_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_ACCEPTED",
+        "W890_NATIVE_DATA_LOCATED",
+        "W890_NATIVE_DEPEX_110111111",
+        "W890_DISPATCH_OK",
+        "W890_AFTER_DISPATCH",
+        "W890_PRESENT",
+        "W890_ABSENT",
+        "W890_VOLUME_DONE"
+      ],
+      "dispatch_returned": true,
+      "post_dispatch_locate": [
+        "W890_PRESENT",
+        "W890_ABSENT"
+      ],
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_depex_snapshots": [
+        "110111111"
+      ],
+      "setup_formset_registered_during_observation": false,
+      "observed_76c8dfce_installer": null,
+      "cpu_sample": null,
+      "assertion": null,
+      "exception_type": null,
+      "dispatch_observation_limit_seconds": 25
+    },
+    {
+      "name": "both-stock-providers",
+      "offered": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146"
+      ],
+      "stock_volume_sha256": "92d89df450cc95746252df793eeb3c152455414bed90d08ddf820b3b59f1599c",
+      "guest_app_sha256": "d4ab1ec753f283e4945c0b7b91b2da460fda55a1be849b5a15aa21797b47a5f1",
+      "driver_loader": [
+        {
+          "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+          "entry_point_reported": true,
+          "returned_error": null
+        },
+        {
+          "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+          "entry_point_reported": true,
+          "returned_error": null
+        }
+      ],
+      "events": [
+        "W890_HANDOFF_REPLAYED",
+        "W890_NATIVE_OBSERVER_READY",
+        "W890_BEFORE_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_ACCEPTED",
+        "W890_NATIVE_DATA_LOCATED",
+        "W890_NATIVE_DEPEX_110111111"
+      ],
+      "dispatch_returned": false,
+      "post_dispatch_locate": null,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_depex_snapshots": [
+        "110111111"
+      ],
+      "setup_formset_registered_during_observation": false,
+      "observed_76c8dfce_installer": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "cpu_sample": {
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "factory_return_addresses_on_stack": [
+          {
+            "image": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+            "verified_return_rvas": [
+              "0x1d43",
+              "0x144e"
+            ]
+          }
+        ]
+      },
+      "assertion": {
+        "file": "Service.c",
+        "line": 413,
+        "expression": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+      },
+      "exception_type": null,
+      "dispatch_observation_limit_seconds": 25
+    },
+    {
+      "name": "with-stock-setup",
+      "offered": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+        "fe612b72-203c-47b1-8560-a66d946eb371",
+        "899407d7-99fe-43d8-9a21-79ec328cac21"
+      ],
+      "stock_volume_sha256": "b83c0af152441d910934e18a9c0e37adb21e5ebd9375af0c822f26880a657f5e",
+      "guest_app_sha256": "9f2b752ac79c12e9923dab1f8c1aba107a9a5bf717ea0a0c61a36935b7c7d345",
+      "driver_loader": [
+        {
+          "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+          "entry_point_reported": true,
+          "returned_error": null
+        },
+        {
+          "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+          "entry_point_reported": true,
+          "returned_error": null
+        }
+      ],
+      "events": [
+        "W890_HANDOFF_REPLAYED",
+        "W890_NATIVE_OBSERVER_READY",
+        "W890_BEFORE_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_ACCEPTED",
+        "W890_NATIVE_DATA_LOCATED",
+        "W890_NATIVE_DEPEX_110111111"
+      ],
+      "dispatch_returned": false,
+      "post_dispatch_locate": null,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_depex_snapshots": [
+        "110111111"
+      ],
+      "setup_formset_registered_during_observation": false,
+      "observed_76c8dfce_installer": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "cpu_sample": {
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "factory_return_addresses_on_stack": [
+          {
+            "image": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+            "verified_return_rvas": [
+              "0x1d43",
+              "0x144e"
+            ]
+          }
+        ]
+      },
+      "assertion": {
+        "file": "Service.c",
+        "line": 413,
+        "expression": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+      },
+      "exception_type": null,
+      "dispatch_observation_limit_seconds": 25
+    },
+    {
+      "name": "with-stock-browser",
+      "offered": [
+        "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+        "fe612b72-203c-47b1-8560-a66d946eb371",
+        "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+        "899407d7-99fe-43d8-9a21-79ec328cac21"
+      ],
+      "stock_volume_sha256": "b8287daeefffd8d8f8aa353a53c430e50a20146b3e2b6320ad26b4fafe83eac8",
+      "guest_app_sha256": "7e8bd663b7f4efec4d06d205d35e729ec34ff6714f58b80b015c2ad06d946ed7",
+      "driver_loader": [
+        {
+          "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+          "entry_point_reported": true,
+          "returned_error": null
+        },
+        {
+          "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+          "entry_point_reported": true,
+          "returned_error": null
+        }
+      ],
+      "events": [
+        "W890_HANDOFF_REPLAYED",
+        "W890_NATIVE_OBSERVER_READY",
+        "W890_BEFORE_DISPATCH",
+        "W890_ABSENT",
+        "W890_ABSENT",
+        "W890_VOLUME_ACCEPTED",
+        "W890_NATIVE_DATA_LOCATED",
+        "W890_NATIVE_DEPEX_110111111"
+      ],
+      "dispatch_returned": false,
+      "post_dispatch_locate": null,
+      "protocol_notifications": [
+        "W890_NATIVE_DATA_LOCATED"
+      ],
+      "setup_depex_snapshots": [
+        "110111111"
+      ],
+      "setup_formset_registered_during_observation": false,
+      "observed_76c8dfce_installer": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "cpu_sample": {
+        "pc_in_ovmf_pcd_rva": "0x112c",
+        "factory_return_addresses_on_stack": [
+          {
+            "image": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+            "verified_return_rvas": [
+              "0x7653",
+              "0x69a6"
+            ]
+          }
+        ]
+      },
+      "assertion": {
+        "file": "Service.c",
+        "line": 413,
+        "expression": "(GetSize == DxePcdGetSize (TokenNumber + 1)) || (GetSize == 0)"
+      },
+      "exception_type": null,
+      "dispatch_observation_limit_seconds": 25
+    }
+  ],
+  "tested_with_physical_hardware": false
+}

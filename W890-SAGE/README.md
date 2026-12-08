@@ -1,4 +1,8 @@
-# ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码 VM01
+# ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
+
+原厂菜单启动复查已使 Setup 的九项依赖在 QEMU 中实际满足八项。第一项缺失服务由本板原厂 DXE 注册，第二个 DXE 与 AMITSE 均在读取本地 PCD token `0x20` 时停住。单独以本板 PCD 组件回放时，两个原厂 DXE 均完成注册。Q35 计时器对齐后，F2 与方向键未进入 ASUS Security。原生密码与 F10 待验，原有 VM01 的 37 组回归已从空白变量重新通过。[原厂启动报告、复现命令与诊断产物](native-startup/README.md)
+
+## VM01 测试应用
 
 本次交付包含可交互的 x64 UEFI 虚拟机应用、故障注入测件、构建源码和验收记录。独立口令的登记、改密、清除、重入和 F10 已在 QEMU/OVMF 测试前端实现。ASUS 原生 Setup 的整机集成仍待完成，目前没有本板可刷写的修改版 CAP。
 
