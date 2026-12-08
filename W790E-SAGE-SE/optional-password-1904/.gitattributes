@@ -1,0 +1,3 @@
+* -text
+*.CAP binary
+firmware.patch whitespace=-blank-at-eol

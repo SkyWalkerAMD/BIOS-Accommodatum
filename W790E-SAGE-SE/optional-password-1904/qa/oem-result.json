@@ -1,0 +1,45 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE 1904",
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "stock_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "actual_pe_sha256": {
+    "Provider": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2",
+    "Setup": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e",
+    "AMITSE": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+  },
+  "policy_obj_sha256": "86b54aebeb76c009b4dbda884343b9db4e60615f5d3a2f7cbf5ae94d12ccc7d8",
+  "stock_and_candidate_forms_sha256": "903e562377845097ed9adc842dc66fdb9e31196fe85108d959c5117eb4c2f67e",
+  "scope": "Security 0x271e: Administrator 0x18, Ai Tweaker 0xffe0, Clear 0xffe1 share GRAY_OUT_IF(EQ_ID_VAL(0x06ab,1)); User 0x19 retains its original position outside.",
+  "role_storage": {
+    "question": "0x06ab",
+    "varstore": "0xf000",
+    "name": "SystemAccess",
+    "guid": "e770bb69-bcb4-4d04-9e97-23ff9456feac",
+    "offset": 0,
+    "width": 1,
+    "values": {
+      "0": "Administrator",
+      "1": "User"
+    },
+    "source": "Main 0x2713: suppress User (0x1c) on value 0, suppress Administrator (0x1d) on value 1, both labelled Access Level (0x1b)."
+  },
+  "policy_executed_on": "Windows x64 test DLL linked from the production Provider policy.obj; original Setup HII input, test string IDs.",
+  "original_bytes_restored_after_removing_actions_and_adjusting_two_lengths": true,
+  "malformed_or_inapplicable_inputs_refused_without_output": [
+    "foreign_condition",
+    "changed_role_question",
+    "changed_role_value",
+    "changed_admin_varstore",
+    "missing_admin_qid",
+    "duplicate_admin_qid",
+    "invalid_scope_end",
+    "already_published",
+    "malformed_package_length",
+    "insufficient_destination"
+  ],
+  "ordinary_key_paths": "Static CAP check: native F10 registration, native save dispatch and guard trampoline, native routing / SetVariable branch, Esc PageInput slot and original PageInput / parent-history code windows.",
+  "hardware_pending": [
+    "Administrator/User logins, menu rendering and permissions",
+    "physical F10/Esc and ordinary-setting persistence"
+  ]
+}

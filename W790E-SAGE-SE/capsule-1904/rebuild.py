@@ -113,7 +113,7 @@ def compress_section(original, raw, filters):
     return result
 
 
-def assemble(stock, built, fmt, volume):
+def assemble(stock, built, fmt, volume, *, outer_filter=None):
     start = fmt.SECTION
     old_section = stock[start:start + int.from_bytes(stock[start:start + 3], "little")]
     raw = fw.unpack_lzma(old_section)
@@ -149,7 +149,7 @@ def assemble(stock, built, fmt, volume):
     checksum = -sum(struct.unpack_from(f"<{header // 2}H", inner, 16)) & 65535
     struct.pack_into("<H", inner, 66, checksum)
     volume.valid_fv(inner, 16)
-    body = compress_section(old_section, bytes(inner), fmt.FILTER)
+    body = compress_section(old_section, bytes(inner), outer_filter or fmt.FILTER)
     at = fmt.CONTAINER
     file = fmt.ffs_header(stock[at:at + 24], body) + body
     slot = fmt.align(int.from_bytes(stock[at + 20:at + 23], "little"), 8)

@@ -1,0 +1,685 @@
+--- a/guard/source/gate.c
++++ b/guard/source/gate.c
+@@ -100,9 +100,10 @@
+ static GATE_PROVIDER *provider(void){
+  BS *b=bs();GATE_PROVIDER *p=0;
+  if(!b || !code((void *)b->locate_protocol) || FAILED(b->locate_protocol((GUID *)&provider_guid,0,(void **)&p)) ||
+-    !gate_memory(p,sizeof(*p),0) || p->magic!=PROVIDER_MAGIC || p->revision!=1 || p->size!=sizeof(*p) ||
++    !gate_memory(p,sizeof(*p),0) || p->magic!=PROVIDER_MAGIC || p->revision!=3 || p->size!=sizeof(*p) ||
+     !code((void *)p->begin) || !code((void *)p->end) || !code((void *)p->query) ||
+-    !code((void *)p->request) || !code((void *)p->manage))return 0;
++    !code((void *)p->request) || !code((void *)p->manage) || !code((void *)p->leave_page) ||
++    !code((void *)p->visit))return 0;
+  return p;
+ }
+ static uint32_t state(GATE_PROVIDER *p){
+@@ -215,10 +216,11 @@
+   * is complete. This missing-safe-page branch is NOT acceptance-complete. */
+  return 0;
+ }
+-ES EA gate_render(void *p){if(page_protected(p)!=0&&!allow(0)){gate_redirect();return 0;}return ((ES(EA *)(void *))(gate_base()+0x16a90))(p);}
+-ES EA gate_page_input(void *p,void *key){if(page_protected(p)!=0&&!allow(0)){gate_redirect();return 0;}return ((ES(EA *)(void *,void *))(gate_base()+0x16c20))(p,key);}
++#include "visit.inc"
++ES EA gate_render(void *p){if(!may_use_page(p))return 0;return ((ES(EA *)(void *))(gate_base()+0x16a90))(p);}
++ES EA gate_page_input(void *p,void *key){if(!may_use_page(p))return 0;return ((ES(EA *)(void *,void *))(gate_base()+0x16c20))(p,key);}
+ ES EA gate_app_input(void *a,void *key){
+- if(!gate_memory(a,0x60,0) || (page_protected(page_at(a,d((uint8_t *)a+0x28)))!=0&&!allow(0))){gate_redirect();return 0;}
++ if(!selected_page(a,1))return 0;
+  /* Native F5 scan0x0f reaches330e0 ->5abc(defaults hook0xffff001d), including
+   * OEM callbacks that can change OC cached state from unrelated visible pages.
+   * Its native handler is inert at application index0; preserve that behavior. */
+@@ -246,15 +248,25 @@
+ }
+ ES EA gate_navigation(GUID *old,uint16_t *of,GUID *next,uint16_t *nf){
+  if(!gate_memory(old,16,0)||!gate_memory(of,2,0)||!gate_memory(next,16,0)||!gate_memory(nf,2,0))return ERR(15);
+- if(!memcmp(next,&setup_formset,16)&&form(*nf)&&!allow(1))return ERR(15);
+- return ((ES(EA *)(GUID *,uint16_t *,GUID *,uint16_t *))(gate_base()+0x11fbc))(old,of,next,nf);
++ GATE_FRAME *frame=visit_frame();
++ uint32_t target=!memcmp(next,&setup_formset,16)&&form(*nf)?visit_domain(*nf):0;
++ /* A distinct explicit menu activation may retry a previously denied target.
++  * An immediately following poll of the same rejected proposal may not. */
++ if(frame&&frame->pending_status==VISIT_DENIED)discard_pending(frame);
++ if(target&&!prepare_visit(frame,target,1))return ERR(15);
++ ES result=((ES(EA *)(GUID *,uint16_t *,GUID *,uint16_t *))(gate_base()+0x11fbc))(old,of,next,nf);
++ if(FAILED(result)&&frame){
++  discard_pending(frame);
++  if(target){frame->pending_domain=target;frame->pending_status=VISIT_DENIED;}
++ }
++ return result;
+ }
+ void EA gate_poll(void){
+  uint8_t *b=gate_base(),*a=app();
+- if(b&&gate_memory(b+0x83468,8,0)&&q(b+0x83468)==5){
+-  if(!gate_memory(a,0x60,0) || (page_protected(page_at(a,d(a+0x28)))!=0&&!allow(1))){if(!gate_redirect())return;}
+- }
++ int active=b&&gate_memory(b+0x83468,8,0)&&q(b+0x83468)==5;
++ if(active&&!probe_page(a,1))return;
+  ((void(EA *)(void))(gate_base()+0x34b2c))();
++ if(active&&app()==a)probe_page(a,1);
+ }
+ uint64_t EA gate_loop(void){
+  /* This native frame exists even when no provider is installed. A provider
+@@ -262,12 +274,12 @@
+   * not claim a new outer session. Its Query also verifies this active chain. */
+  uint8_t *base=gate_base();UN r=gate_binding.context_rva;
+  GATE_FRAME **head=base&&r&&r+8<=gate_binding.image_size?add(base,r):0;
+- GATE_FRAME frame={GATE_FRAME_MAGIC,1,sizeof(frame),0,0,0,1,GATE_FRAME_OPEN};
++ GATE_FRAME frame={GATE_FRAME_MAGIC,3,sizeof(frame),0,0,0,1,GATE_FRAME_OPEN,0,0,0,0,0,0};
+  int linked=head&&gate_memory(head,8,1);
+  if(linked){
+   frame.previous=*head;
+   if(frame.previous){
+-   if(!gate_memory(frame.previous,sizeof(frame),0)||frame.previous->magic!=GATE_FRAME_MAGIC||frame.previous->revision!=1||
++   if(!gate_memory(frame.previous,sizeof(frame),0)||frame.previous->magic!=GATE_FRAME_MAGIC||frame.previous->revision!=3||
+       frame.previous->size!=sizeof(frame)||frame.previous->flags!=GATE_FRAME_OPEN||!frame.previous->depth||frame.previous->depth>=64)linked=0;
+    else frame.depth=frame.previous->depth+1;
+   }
+--- a/guard/source/gate.h
++++ b/guard/source/gate.h
+@@ -10,6 +10,10 @@
+ #define PROVIDER_BUSY 16u
+ #define PROVIDER_FAULT 32u
+ #define PROVIDER_ENDED 64u
++#define GATE_VISIT_PREPARE 1u
++#define GATE_VISIT_CHECK 2u
++#define GATE_VISIT_ACCEPT 3u
++#define GATE_VISIT_CANCEL 4u
+ typedef struct {
+  uint64_t magic;
+  uint32_t revision,kind,self_rva,image_size;
+@@ -27,6 +31,8 @@
+  uint32_t (EA *query)(GATE_PROVIDER *);
+  ES (EA *request)(GATE_PROVIDER *);
+  ES (EA *manage)(GATE_PROVIDER *,int);
++ void (EA *leave_page)(GATE_PROVIDER *);
++ ES (EA *visit)(GATE_PROVIDER *,uint32_t,uint32_t);
+ };
+ #define GATE_FRAME_MAGIC 0x343039314d524647ULL
+ #define GATE_FRAME_OPEN 1u
+@@ -35,6 +41,9 @@
+  uint64_t magic;uint32_t revision,size;
+  GATE_FRAME *previous;GATE_PROVIDER *provider;uint64_t token;
+  uint32_t depth,flags;
++ void *last_app,*last_page;
++ uint32_t last_index,domain;
++ uint32_t pending_domain,pending_status;
+ };
+ extern const volatile GATE_BINDING gate_binding;
+ int gate_memory(const void *,UN,int);
+@@ -58,5 +67,5 @@
+ int memcmp(const void *,const void *,size_t);
+ OFF(GATE_PROVIDER,begin,16);OFF(GATE_PROVIDER,query,32);
+ _Static_assert(sizeof(GATE_BINDING)==72,"binding layout");
+-_Static_assert(sizeof(GATE_FRAME)==48,"frame layout");
++_Static_assert(sizeof(GATE_FRAME)==80,"frame layout");
+ #endif
+--- /dev/null
++++ b/guard/source/visit.inc
+@@ -0,0 +1,143 @@
++/* The browser owns one frame for each SendForm loop, including nested loops. */
++static GATE_FRAME *visit_frame(void) {
++ uint8_t *base=gate_base();
++ UN r=gate_binding.context_rva;
++ if(!base||!r||r>gate_binding.image_size-sizeof(void *)||!gate_memory(base+r,sizeof(void *),0))return 0;
++ GATE_FRAME *f=ptr(base+r);
++ return f&&gate_memory(f,sizeof(*f),1)&&f->magic==GATE_FRAME_MAGIC&&
++        f->revision==3&&f->size==sizeof(*f)&&f->flags==GATE_FRAME_OPEN?f:0;
++}
++
++/* Child forms belong to the same Ai Tweaker visit. Favorites and ASUS User
++ * Profile can expose protected controls, but each is a separate destination. */
++static uint32_t visit_domain(uint16_t id) {
++ return form(id)&&id!=0x2712&&id!=0x272c?0x2714:0x10000u+id;
++}
++
++#define VISIT_PREPARED 1u
++#define VISIT_DENIED 2u
++#define VISIT_OBSERVED 3u
++static void discard_pending(GATE_FRAME *frame){
++ if(!frame||!frame->pending_status)return;
++ if(frame->pending_status==VISIT_PREPARED){
++  GATE_PROVIDER *p=provider();
++  if(p)p->visit(p,GATE_VISIT_CANCEL,frame->pending_domain);
++ }
++ frame->pending_domain=0;frame->pending_status=0;
++}
++
++/* Native dispatch and the poll callback precede BrowserLoop's own veto.
++ * Verification here must neither revoke the source nor grant the destination. */
++static int prepare_visit(GATE_FRAME *frame,uint32_t domain,int prompt){
++ if(!domain)return 1;
++ GATE_PROVIDER *p=provider();uint32_t s=state(p);
++ if(s&PROVIDER_DISABLED)return 1;
++ if(!frame||!(s&PROVIDER_OWNED))return 0;
++ if(frame->domain==domain&&(s&PROVIDER_GRANTED))return 1;
++ if(frame->pending_domain==domain){
++  if(frame->pending_status==VISIT_DENIED)return 0;
++  if(frame->pending_status==VISIT_PREPARED&&!FAILED(p->visit(p,GATE_VISIT_CHECK,domain)))return 1;
++ }
++ discard_pending(frame);
++ if(!prompt)return 0;
++ /* A grant from a standalone defaults operation on an ordinary page cannot
++  * stand in for a prior authenticated page visit. */
++ if(!frame->domain&&(s&PROVIDER_GRANTED))p->leave_page(p);
++ frame->pending_domain=domain;frame->pending_status=VISIT_DENIED;
++ if(FAILED(p->visit(p,GATE_VISIT_PREPARE,domain)))return 0;
++ frame->pending_status=VISIT_PREPARED;
++ return 1;
++}
++
++static int commit_visit(GATE_FRAME *frame,uint32_t domain){
++ GATE_PROVIDER *p=provider();uint32_t s=state(p);
++ if(!domain){
++  if(frame){
++   if(p&&(frame->domain||(s&PROVIDER_GRANTED)))p->leave_page(p);
++   discard_pending(frame);frame->domain=0;
++  }
++  return 1;
++ }
++ if(!(s&PROVIDER_DISABLED)){
++  if(!frame||!(s&PROVIDER_OWNED))return 0;
++  if(frame->domain!=domain||!(s&PROVIDER_GRANTED)){
++   if(frame->pending_status!=VISIT_PREPARED||frame->pending_domain!=domain||
++      FAILED(p->visit(p,GATE_VISIT_ACCEPT,domain)))return 0;
++  }
++ }
++ if(frame){discard_pending(frame);frame->domain=domain;}
++ return 1;
++}
++
++/* Native 10220 appends a new page after the current history tail. When the
++ * browser rejects that page, drop entries after the previous accepted page.
++ * Keep the existing native history prefix and its parent identities. */
++static void restore_history(uint8_t *page){
++ uint8_t *base=gate_base();
++ if(!base||!gate_memory(base+0x83594,0x28,0)||!gate_memory(base+0x835b8,4,1))return;
++ uint32_t cap=d(base+0x83598),used=d(base+0x835b8);
++ uint8_t *entries=ptr(base+0x835a0);
++ if(!cap||cap>8212||!used||used>cap||!gate_memory(entries,(UN)used*32,0))return;
++ HANDLE hii=ptr(page+0x20);uint32_t id=w(page+0x2a);
++ for(uint32_t i=0;i<used;i++){
++  if(ptr(entries+(UN)i*32)==hii&&d(entries+(UN)i*32+8)==id){
++   uint32_t keep=i+1;
++   if(keep<used)memcpy(base+0x835b8,&keep,sizeof(keep));
++   return;
++  }
++ }
++}
++
++static int inspect_page(uint8_t *application,int prompt,int commit) {
++ if(!gate_memory(application,0x60,0))return 0;
++ uint32_t index=d(application+0x28);
++ uint8_t *page=page_at(application,index);
++ uint16_t id=0;
++ GATE_FRAME *frame=visit_frame();
++ int protected=page_protected(page);
++ int classified=page&&protected>=0&&page_form(page,&id);
++ if(!classified){
++  GATE_PROVIDER *p=provider();
++  if(state(p)&PROVIDER_DISABLED)return 1;
++ }else{
++  uint32_t domain=protected?visit_domain(id):0;
++  if(prepare_visit(frame,domain,prompt)){
++   if(!commit){
++    if(frame&&frame->last_app==application&&frame->last_index!=index&&
++       (!frame->pending_status||frame->pending_domain!=domain)){
++     discard_pending(frame);frame->pending_domain=domain;frame->pending_status=VISIT_OBSERVED;
++    }
++    return 1;
++   }
++   int stayed=frame&&frame->pending_status&&
++              frame->last_app==application&&frame->last_index==index&&frame->last_page==page;
++   if(commit_visit(frame,domain)){
++    if(stayed)restore_history(page);
++    if(frame){frame->last_app=application;frame->last_page=page;frame->last_index=index;}
++    return 1;
++   }
++  }
++ }
++ /* Native BrowserLoop uses the previous app.current when it rejects a page.
++  * Restore that selection before drawing or forwarding input. */
++ if(frame&&frame->last_app==application&&frame->last_index!=index&&
++    page_at(application,frame->last_index)==frame->last_page&&
++    gate_memory(application+0x28,4,1)&&gate_memory(application+0x58,1,1)){
++  restore_history(frame->last_page);
++  memcpy(application+0x28,&frame->last_index,4);
++  application[0x58]=1;
++ }else{
++  gate_redirect();
++ }
++ return 0;
++}
++
++static int probe_page(uint8_t *application,int prompt){return inspect_page(application,prompt,0);}
++static int selected_page(uint8_t *application,int prompt){return inspect_page(application,prompt,1);}
++
++static int may_use_page(uint8_t *page) {
++ uint8_t *application=app();
++ if(gate_memory(application,0x60,0)&&page_at(application,d(application+0x28))==page)
++  return selected_page(application,1);
++ return page_protected(page)==0||(state(provider())&PROVIDER_DISABLED);
++}
+--- a/provider/source/entry.c
++++ b/provider/source/entry.c
+@@ -12,7 +12,11 @@
+ static void EA discover(EVENT event,void *context){
+  (void)event;(void)context;if(boot_services_ended)return;
+  int installed=install_management();
+- if(!boot_services_ended&&installed&&timer_event)system_table->bs->set_timer(timer_event,0,0);
++ if(!boot_services_ended&&timer_event&&(installed<0||(installed>0&&refresh_management_status())))
++  system_table->bs->set_timer(timer_event,0,0);
++}
++void retry_management_status(void){
++ if(!boot_services_ended&&timer_event)system_table->bs->set_timer(timer_event,1,1000000);
+ }
+ ES EA efi_main(HANDLE image,ST *st){
+  if(!st||!st->bs||!st->rt||!st->bs->create_event||!st->bs->locate_protocol||!st->bs->install_protocol||!st->bs->handle_protocol||!st->bs->set_timer)return ERR(2);
+--- a/provider/source/hii.c
++++ b/provider/source/hii.c
+@@ -9,17 +9,40 @@
+ HANDLE setup_hii;
+ static int manager_state,installing;
+ static int idle(void){return !boot_services_ended&&native_browser_state()==1;}
+-static uint16_t add_string(STRINGS *strings,HANDLE handle,C16 *text){
+- UN n=0;uint16_t id=0;if(!idle())return 0;
++static int language_is(const char *got,const char *want) {
++ while(*got&&*want){
++  char c=*got++;if(c>='A'&&c<='Z')c=(char)(c+('a'-'A'));
++  if(c!=*want++)return 0;
++ }
++ return *got==0&&*want==0;
++}
++
++static C16 *management_text(const char *language,C16 *fallback,int kind) {
++ int hans=language_is(language,"zh-chs")||language_is(language,"zh-cn")||language_is(language,"zh-hans");
++ int hant=language_is(language,"zh-cht")||language_is(language,"zh-tw")||language_is(language,"zh-hant");
++ if(kind==2)return hans?U("清除 Ai Tweaker 密码"):hant?U("清除 Ai Tweaker 密碼"):fallback;
++ if(kind!=1)return fallback;
++ if(password_core.mode==AP_MODE_ENABLED)
++  return hans?U("Ai Tweaker 密码 [已设置]"):hant?U("Ai Tweaker 密碼 [已設定]"):U("Ai Tweaker Password [Set]");
++ if(password_core.mode==AP_MODE_DISABLED||password_core.mode==AP_MODE_UNCONFIGURED)
++  return hans?U("Ai Tweaker 密码 [未设置]"):hant?U("Ai Tweaker 密碼 [未設定]"):U("Ai Tweaker Password [Not Set]");
++ return hans?U("Ai Tweaker 密码 [状态未知]"):hant?U("Ai Tweaker 密碼 [狀態未知]"):U("Ai Tweaker Password [Unavailable]");
++}
++static STRINGS *installed_strings;
++static uint16_t title_id;
++static int displayed_mode=-1,updating_title;
++static uint16_t write_string(STRINGS *strings,HANDLE handle,C16 *text,int kind,uint16_t existing){
++ UN n=0;uint16_t id=existing;if(boot_services_ended||(!existing&&!idle()))return 0;
+  ES s=strings->languages(strings,handle,0,&n);if(boot_services_ended||s!=ERR(5)||!n||n>4096)return 0;
+  UN capacity=n;char *languages=alloc(n);if(!languages)return 0;
+  s=strings->languages(strings,handle,languages,&n);
+  if(boot_services_ended||FAILED(s)||!n||n>capacity||languages[n-1]){release(languages);return 0;}
+  for(UN i=0;i<n;){
+-  if(!idle()){id=0;break;}
++  if(boot_services_ended||(!existing&&!idle())){id=0;break;}
+   char *language=languages+i;UN j=i;while(j<n&&languages[j]&&languages[j]!=';')j++;
+   if(j==i||j==n){id=0;break;}char end=languages[j];languages[j]=0;
+-  s=id?strings->set_string(strings,handle,id,language,text,0):strings->new_string(strings,handle,&id,language,0,text,0);
++  C16 *value=management_text(language,text,kind);
++  s=id?strings->set_string(strings,handle,id,language,value,0):strings->new_string(strings,handle,&id,language,0,value,0);
+   if(boot_services_ended||FAILED(s)){id=0;break;}if(!end)break;i=j+1;
+  }release(languages);return boot_services_ended?0:id;
+ }
+@@ -55,10 +78,10 @@
+   chosen=handles[i];cfg=current;
+  }
+  if(!chosen||!idle())goto done;
+- uint16_t a=add_string(strings,chosen,U("Ai Tweaker Password"));
+- uint16_t b=add_string(strings,chosen,U("Set or change the independent Ai Tweaker password. Current password is required to change it."));
+- uint16_t c=add_string(strings,chosen,U("Clear Ai Tweaker Password"));
+- uint16_t d=add_string(strings,chosen,U("Authenticate the current password to explicitly disable Ai Tweaker protection."));
++ uint16_t a=write_string(strings,chosen,0,1,0);
++ uint16_t b=write_string(strings,chosen,U("Set or change the independent Ai Tweaker password. Current password is required to change it."),0,0);
++ uint16_t c=write_string(strings,chosen,U("Clear Ai Tweaker Password"),2,0);
++ uint16_t d=write_string(strings,chosen,U("Authenticate the current password to disable Ai Tweaker protection."),0,0);
+  if(!a||!b||!c||!d){manager_state=-1;provider_fault();goto done;}
+  UN size=0,written=0;uint8_t *original=export(db,chosen,&size);uint8_t *changed=original?alloc(size+30):0;
+  if(!original||!changed||!policy_ifr_insert(original,size,a,b,c,d,changed,size+30,&written)){
+@@ -67,7 +90,8 @@
+  if(!idle()){release(changed);release(original);manager_state=-1;provider_fault();goto done;}
+  ES updated=db->update_list(db,chosen,changed);
+  if(!boot_services_ended&&!FAILED(updated)&&exact_package(db,chosen,changed,written)&&idle()&&cfg->callback==(CALLBACK)(setup+SETUP_CALLBACK_RVA)&&cfg->route==(ROUTE)(setup+SETUP_ROUTE_RVA)){
+-  setup_hii=chosen;manager_state=result=1;audit(31,written);
++  setup_hii=chosen;installed_strings=strings;title_id=a;displayed_mode=(int)password_core.mode;
++  manager_state=result=1;audit(31,written);
+  }else{
+   /* Best-effort bounded restoration is checked independently. Never report
+    * installation success merely because UpdatePackageList returned success. */
+@@ -79,3 +103,20 @@
+ done:
+  release(handles);installing=0;return boot_services_ended?-1:(manager_state?manager_state:result);
+ }
++
++int refresh_management_status(void) {
++ int mode=(int)password_core.mode;
++ if(boot_services_ended||manager_state!=1||!title_id||updating_title)return 0;
++ if(mode==displayed_mode)return 1;
++ if(!platform_session_owned()&&!idle())return 0;
++ updating_title=1;
++ /* A failed SetString can leave different languages at different versions. */
++ displayed_mode=-1;
++ uint16_t updated=write_string(installed_strings,setup_hii,0,1,title_id);
++ if(updated==title_id&&!boot_services_ended&&(int)password_core.mode==mode){
++  displayed_mode=mode;
++  request_management_redraw();
++ }
++ updating_title=0;
++ return !boot_services_ended&&displayed_mode==(int)password_core.mode;
++}
+--- a/provider/source/owner.c
++++ b/provider/source/owner.c
+@@ -4,9 +4,9 @@
+ #include "provider.h"
+ #include "guard_binding.h"
+ typedef struct FRAME FRAME;
+-struct FRAME{uint64_t magic;uint32_t revision,size;FRAME *previous;GATE_PROVIDER *provider;uint64_t token;uint32_t depth,flags;};
++struct FRAME{uint64_t magic;uint32_t revision,size;FRAME *previous;GATE_PROVIDER *provider;uint64_t token;uint32_t depth,flags;void *last_app,*last_page;uint32_t last_index,domain,pending_domain,pending_status;};
+ OFF(FRAME,previous,16);OFF(FRAME,provider,24);OFF(FRAME,token,32);OFF(FRAME,depth,40);
+-_Static_assert(sizeof(FRAME)==48,"Frozen native frame v1");
++_Static_assert(sizeof(FRAME)==80,"Page-scoped native frame");
+ static GUID loaded_guid={0x5b1b31a1,0x9562,0x11d2,{0x8e,0x3f,0,0xa0,0xc9,0x69,0x72,0x3b}};
+ static GUID tse_guid={0xb1da0adf,0x4f77,0x4070,{0xa8,0x8e,0xbf,0xfe,0x1c,0x60,0x52,0x9a}};
+ static GUID setup_guid={0x899407d7,0x99fe,0x43d8,{0x9a,0x21,0x79,0xec,0x32,0x8c,0xac,0x21}};
+@@ -67,9 +67,17 @@
+ /* 1 = verified idle, 0 = active (including an ownerless wrapper), -1 = unknown.
+  * A missing/invalid module must never be conflated with a NULL head slot. */
+ int native_browser_state(void){FRAME *f=0;return read_head(&f)?(f?0:1):-1;}
++void request_management_redraw(void){
++ uint8_t *application=0;
++ if(!platform_session_owned()||!tse_base||AMITSE_IMAGE_BYTES<0x83590||
++    !memory_present(tse_base+0x83588,sizeof(application),0))return;
++ memcpy(&application,tse_base+0x83588,sizeof(application));
++ if(application&&memory_present(application,0x60,0)&&memory_present(application+0x58,1,1))
++  application[0x58]=1;
++}
+ static FRAME *head(void){FRAME *f=0;return read_head(&f)?f:0;}
+ static int valid_frame(FRAME *f,uint32_t depth){
+- return f&&memory_present(f,sizeof(*f),0)&&f->magic==0x343039314d524647ULL&&f->revision==1&&f->size==sizeof(*f)&&
++ return f&&memory_present(f,sizeof(*f),0)&&f->magic==0x343039314d524647ULL&&f->revision==3&&f->size==sizeof(*f)&&
+    f->depth==depth&&f->flags==1&&f->provider==&native_provider;
+ }
+ static int chain(FRAME *f,uint64_t token,uint32_t depth){
+--- a/provider/source/password_core.c
++++ b/provider/source/password_core.c
+@@ -39,7 +39,8 @@
+ }
+ AP_API void ap_session_end(AP_CORE *c){if(c){c->active=0;c->unlocked=0;}}
+ AP_API int ap_can_enter(const AP_CORE *c){
+-    return c&&c->active&&!c->busy&&(c->mode==AP_MODE_DISABLED||(c->mode==AP_MODE_ENABLED&&c->unlocked));
++    return c&&c->active&&!c->busy&&(c->mode==AP_MODE_UNCONFIGURED||c->mode==AP_MODE_DISABLED||
++                                   (c->mode==AP_MODE_ENABLED&&c->unlocked));
+ }
+ static AP_STATUS session(AP_CORE *c,uint64_t token){
+     if(!c)return AP_BAD_ARGUMENT;
+@@ -73,8 +74,7 @@
+ }
+ AP_API AP_STATUS ap_unlock(AP_CORE *c,uint64_t token,const uint8_t *pw,size_t len){
+     AP_STATUS s=enter(c,token);if(s)return s;
+-    if(c->mode==AP_MODE_UNCONFIGURED)s=AP_UNCONFIGURED;
+-    else if(c->mode==AP_MODE_DISABLED||c->unlocked)s=AP_OK;
++    if(c->mode==AP_MODE_UNCONFIGURED||c->mode==AP_MODE_DISABLED||c->unlocked)s=AP_OK;
+     else{s=authenticate(c,token,pw,len,1);if(s==AP_OK)c->unlocked=1;}
+     c->busy=0;return s;
+ }
+--- a/provider/source/password_core.h
++++ b/provider/source/password_core.h
+@@ -68,8 +68,8 @@
+     uint8_t clock_valid;
+ } AP_CORE;
+ 
+-/* Initialize once per resident driver instance. Missing storage denies access
+- * until explicit enrollment. Clear writes DISABLED; it never deletes storage.
++/* An absent credential leaves native menu access in effect. Malformed or
++ * unreadable storage faults. Authenticated clear writes an explicit DISABLED record.
+  * Initial enrollment authority is a responsibility of the BIOS management UI.
+  */
+ AP_API AP_STATUS ap_init(AP_CORE *, const AP_ENV *);
+--- a/provider/source/policy.c
++++ b/provider/source/policy.c
+@@ -28,7 +28,16 @@
+ int policy_ifr_insert(const uint8_t *src,UN n,uint16_t set_prompt,uint16_t set_help,
+  uint16_t clear_prompt,uint16_t clear_help,uint8_t *dst,UN capacity,UN *written) {
+  static const uint8_t setup_formset[16]={0x4a,0x10,0x59,0x7b,0x0d,0xc0,0x58,0x41,0x87,0xff,0xf0,0x4d,0x63,0x96,0xa9,0x15};
+- UN insert=0,form_package=0,found=0,package_end=0;
++ /* This is the 1904 Administrator Password group. Keep its native gray-out
++  * condition around the new actions as well as the existing password. */
++ static const uint8_t administrator_group[]={
++  0x19,0x82,                         /* GRAY_OUT_IF */
++  0x12,0x06,0xab,0x06,0x01,0x00,     /* EQ_ID_VAL(0x06ab, 1) */
++  0x08,0x91,0x4b,0x00,0x4c,0x00,0x18,0x00,0x13,0xf0,0x28,0x00,0x00,0x03,0x00,0x14,0x00,
++  0x29,0x02,                         /* END PASSWORD 0x0018 */
++  0x29,0x02                          /* END GRAY_OUT_IF */
++ };
++ UN insert=0,form_package=0,found=0,package_end=0,admin_questions=0;
+  if(written)*written=0;
+  if(!src || !dst || !written || n<24 || n>4*1024*1024 || capacity<n+30 || get32(src+16)!=n || src==dst)return 0;
+  if(!set_prompt || !set_help || !clear_prompt || !clear_help)return 0;
+@@ -46,6 +55,14 @@
+     if(question_op(op)) {
+      if(size<13)return 0;
+      if(get16(src+q+6)==LOCK_QID || get16(src+q+6)==LOCK_CLEAR_QID)return 0;
++     if(target_form>=0 && get16(src+q+6)==0x18)admin_questions++;
++    }
++    if(op==0x19 && target_form>=0 && depth==(unsigned)target_form+1 &&
++       p+length-q>=sizeof(administrator_group) &&
++       !memcmp(src+q,administrator_group,sizeof(administrator_group))) {
++     if(insert)return 0;
++     insert=q+sizeof(administrator_group)-2;
++     form_package=p;
+     }
+     if(op==0x0e) {
+      if(size<23 || !scope || target_set>=0)return 0;
+@@ -60,7 +77,7 @@
+      depth--;
+      if((int)depth==target_form) {
+       if(stack[depth]!=1)return 0;
+-      insert=q;form_package=p;found++;target_form=-1;
++      found++;target_form=-1;
+      }
+      if((int)depth==target_set) {if(stack[depth]!=0x0e)return 0;target_set=-1;}
+     } else if(scope) {if(depth>=sizeof(stack))return 0;stack[depth++]=op;}
+@@ -70,7 +87,7 @@
+   }
+   p+=length;
+  }
+- if(!package_end || found!=1 || !insert || !form_package)return 0;
++ if(!package_end || found!=1 || admin_questions!=1 || !insert || !form_package)return 0;
+  memcpy(dst,src,(size_t)insert);action(dst+insert,set_prompt,set_help,LOCK_QID);
+  action(dst+insert+15,clear_prompt,clear_help,LOCK_CLEAR_QID);
+  memcpy(dst+insert+30,src+insert,(size_t)(n-insert));
+--- a/provider/source/provider.c
++++ b/provider/source/provider.c
+@@ -1,4 +1,4 @@
+-/* Resident optional credential/session provider for static gate ABI v1.
++/* Resident optional credential/session provider for the static native guard.
+  * No AMITSE/Setup pointer replacement and no RuntimeServices interposition.
+  * The platform adapter binds Begin/End to reviewed native guard CALL sites.
+  */
+@@ -9,10 +9,24 @@
+ static uint64_t owned_token;
+ static uint32_t depth;
+ static int initialized,ready,call_busy;
+-GATE_PROVIDER native_provider={PROVIDER_MAGIC,1,sizeof(GATE_PROVIDER),provider_begin,provider_end,provider_query,provider_request,provider_manage};
++static struct {
++ uint64_t token,generation;
++ uint32_t depth,domain;
++} visit_ticket;
++static int probing,probe_revoked;
++GATE_PROVIDER native_provider={PROVIDER_MAGIC,3,sizeof(GATE_PROVIDER),provider_begin,provider_end,provider_query,provider_request,provider_manage,provider_leave_page,provider_visit};
+ 
+ static int valid(GATE_PROVIDER *p){return p==&native_provider;}
+-static void revoke(void){depth=0;owned_token=0;ap_session_end(&password_core);}
++static void cancel_visit(void){
++ ap_secure_zero(&visit_ticket,sizeof(visit_ticket));
++ if(probing)probe_revoked=1;
++}
++static uint64_t credential_generation(void){
++ uint64_t generation=0;
++ for(unsigned i=0;i<8;i++)generation|=(uint64_t)password_core.record[24+i]<<(8*i);
++ return generation;
++}
++static void revoke(void){cancel_visit();depth=0;owned_token=0;ap_session_end(&password_core);}
+ void provider_fault(void){revoke();ap_fault(&password_core);}
+ void provider_end_boot(void){
+  boot_services_ended=1;ready=0;revoke();ap_secure_zero(password_core.record,sizeof(password_core.record));
+@@ -39,8 +53,10 @@
+  if(!valid(p)||!ready||boot_services_ended||!token||!host.writable(token,sizeof(*token)))return ERR(15);
+  *token=0;
+  if(call_busy||password_core.busy||password_core.mode==AP_MODE_FAULT||!host.application_tpl()||!host.owner_caller(caller,depth?3:1,token,owned_token,depth)||boot_services_ended||!ready)return ERR(15);
++ cancel_visit();
+  if(depth){
+   if(!state_owned()||depth==PROVIDER_MAX_DEPTH){provider_fault();return ERR(15);}
++  password_core.unlocked=0;
+   depth++;
+  }else{
+   if(password_core.active||owned_token){provider_fault();return ERR(15);}
+@@ -57,6 +73,7 @@
+  if(!depth||!token||token!=owned_token||token!=password_core.session_token){provider_fault();return ERR(15);}
+  /* End is allowed to revoke during a callback. The operation verifies its
+   * saved token again on return and cannot grant after the owner exits. */
++ cancel_visit();password_core.unlocked=0;
+  if(--depth==0)revoke();return 0;
+ }
+ uint32_t EA provider_query(GATE_PROVIDER *p){
+@@ -67,11 +84,9 @@
+  if(call_busy||password_core.busy)s|=PROVIDER_BUSY;
+  if(platform_session_owned()){
+   s|=PROVIDER_OWNED;
+-  if(ap_can_enter(&password_core))s|=PROVIDER_GRANTED;
++  if(password_core.mode==AP_MODE_ENABLED&&ap_can_enter(&password_core))s|=PROVIDER_GRANTED;
+  }
+- /* Only the checksummed, explicitly cleared persistent record selects this.
+-  * Absence is UNCONFIGURED and exposes neither DISABLED nor GRANTED. */
+- if(password_core.mode==AP_MODE_DISABLED)s|=PROVIDER_DISABLED;
++ if(password_core.mode==AP_MODE_UNCONFIGURED||password_core.mode==AP_MODE_DISABLED)s|=PROVIDER_DISABLED;
+  return s;
+ }
+ static ES interact(GATE_PROVIDER *p,int operation){
+@@ -86,4 +101,47 @@
+  return operation<0&&!platform_can_enter()?ERR(15):0;
+ }
+ ES EA provider_request(GATE_PROVIDER *p){return interact(p,-1);}
+-ES EA provider_manage(GATE_PROVIDER *p,int clear){return clear==0||clear==1?interact(p,clear):ERR(2);}
++void EA provider_leave_page(GATE_PROVIDER *p){
++ if(valid(p)&&platform_session_owned()){cancel_visit();password_core.unlocked=0;}
++}
++ES EA provider_manage(GATE_PROVIDER *p,int clear){
++ if(clear!=0&&clear!=1)return ERR(2);
++ ES result=interact(p,clear);
++ if(!FAILED(result))cancel_visit();
++ return result;
++}
++
++/* A preflight verifies the target without transferring the active page grant.
++ * Keep the existing rate-limit counters, including failures on another page.
++ * Only ACCEPT can consume the one ticket after the native browser chooses the
++ * destination. Re-entry, owner exit or a credential change invalidates it. */
++ES EA provider_visit(GATE_PROVIDER *p,uint32_t operation,uint32_t domain){
++ if(!valid(p)||!ready||boot_services_ended||call_busy||password_core.busy||
++    !platform_session_owned()||!host.application_tpl())return ERR(15);
++ if(operation==GATE_VISIT_CANCEL){cancel_visit();return 0;}
++ if(!domain||password_core.mode!=AP_MODE_ENABLED)return ERR(15);
++ uint64_t generation=credential_generation();
++ if(operation==GATE_VISIT_CHECK||operation==GATE_VISIT_ACCEPT){
++  if(visit_ticket.domain!=domain||visit_ticket.token!=owned_token||
++     visit_ticket.depth!=depth||visit_ticket.generation!=generation)return ERR(15);
++  if(operation==GATE_VISIT_ACCEPT){cancel_visit();password_core.unlocked=1;}
++  return 0;
++ }
++ if(operation!=GATE_VISIT_PREPARE)return ERR(2);
++ cancel_visit();
++ uint64_t token=owned_token;
++ uint32_t entry_depth=depth;
++ uint8_t old_grant=password_core.unlocked;
++ password_core.unlocked=0;probing=1;probe_revoked=0;
++ ES result=interact(p,-1);
++ probing=0;
++ if(probe_revoked||!platform_session_owned()||owned_token!=token||depth!=entry_depth||
++    password_core.mode!=AP_MODE_ENABLED||credential_generation()!=generation){
++  password_core.unlocked=0;return ERR(15);
++ }
++ password_core.unlocked=old_grant;
++ if(FAILED(result))return result;
++ visit_ticket.token=token;visit_ticket.depth=entry_depth;
++ visit_ticket.domain=domain;visit_ticket.generation=generation;
++ return 0;
++}
+--- a/provider/source/provider.h
++++ b/provider/source/provider.h
+@@ -10,6 +10,10 @@
+ #define PROVIDER_BUSY 16u
+ #define PROVIDER_FAULT 32u
+ #define PROVIDER_ENDED 64u
++#define GATE_VISIT_PREPARE 1u
++#define GATE_VISIT_CHECK 2u
++#define GATE_VISIT_ACCEPT 3u
++#define GATE_VISIT_CANCEL 4u
+ #define PROVIDER_MAX_DEPTH 32u
+ #define LOCK_QID 0xffe0u
+ #define LOCK_CLEAR_QID 0xffe1u
+@@ -21,10 +25,14 @@
+  uint32_t(EA *query)(GATE_PROVIDER *);
+  ES(EA *request)(GATE_PROVIDER *);
+  ES(EA *manage)(GATE_PROVIDER *,int);
++ void(EA *leave_page)(GATE_PROVIDER *);
++ ES(EA *visit)(GATE_PROVIDER *,uint32_t,uint32_t);
+ };
+ OFF(GATE_PROVIDER,begin,16);OFF(GATE_PROVIDER,end,24);OFF(GATE_PROVIDER,query,32);
+ OFF(GATE_PROVIDER,request,40);OFF(GATE_PROVIDER,manage,48);
+-_Static_assert(sizeof(GATE_PROVIDER)==56,"Frozen provider ABI v1");
++OFF(GATE_PROVIDER,leave_page,56);
++OFF(GATE_PROVIDER,visit,64);
++_Static_assert(sizeof(GATE_PROVIDER)==72,"Page-scoped provider ABI");
+ /* Operations1/2/3 are outer Begin, End and nested Begin. The adapter verifies the exact static guard
+  * call sites; it never derives ownership from late HII notification state. */
+ typedef struct {
+@@ -47,6 +55,11 @@
+ uint32_t EA provider_query(GATE_PROVIDER *);
+ ES EA provider_request(GATE_PROVIDER *);
+ ES EA provider_manage(GATE_PROVIDER *,int);
++void EA provider_leave_page(GATE_PROVIDER *);
++ES EA provider_visit(GATE_PROVIDER *,uint32_t,uint32_t);
++int refresh_management_status(void);
++void request_management_redraw(void);
++void retry_management_status(void);
+ int platform_session_owned(void);
+ int platform_can_enter(void);
+ void *memcpy(void *,const void *,size_t);
+--- a/provider/source/services.c
++++ b/provider/source/services.c
+@@ -95,7 +95,10 @@
+ static int EA prompt(int operation){
+  TEXTOUT *o=system_table->out;INPUT *i=system_table->in;
+  if(boot_services_ended||!o||!i||!i->read||!o->out||!o->attribute||!o->clear||!o->enable_cursor||!o->cursor)return 0;
+- return operation<0?ensure_unlocked():manage_password(operation);
++ if(operation<0)return ensure_unlocked();
++ int result=manage_password(operation);
++ if(!boot_services_ended&&!refresh_management_status())retry_management_status();
++ return result;
+ }
+ int initialize_native_services(ST *st){
+  if(!st||!st->bs||!st->rt||!st->rt->get_variable||!st->rt->set_variable||!st->bs->raise_tpl||!st->bs->restore_tpl||!st->bs->allocate_pool||!st->bs->free_pool||!st->bs->locate_protocol||!st->bs->stall)return 0;
+--- a/provider/source/ui.c
++++ b/provider/source/ui.c
+@@ -66,9 +66,9 @@
+ static void status_message(AP_STATUS s) {
+  if(s==AP_OK)print(U("\r\nDone.\r\n"));
+  else if(s==AP_RATE_LIMITED)print(U("\r\nPlease wait at least 5 seconds before retrying.\r\n"));
+- else if(s==AP_UNCONFIGURED)print(U("\r\nSet an independent password under Security first.\r\n"));
++ else if(s==AP_UNCONFIGURED)print(U("\r\nNo independent Ai Tweaker password is set.\r\n"));
+  else if(s==AP_STORAGE_FAILED || s==AP_CREDENTIAL_ERROR || s==AP_ENTROPY_FAILED || s==AP_CLOCK_FAILED)
+-  print(U("\r\nPassword storage or platform service failed. Access remains locked.\r\n"));
++  print(U("\r\nPassword storage or platform service failed.\r\n"));
+  else print(U("\r\nPassword was not accepted. No change was authorized.\r\n"));
+ }
+ static void acknowledge(void) {KEY k;print(U("\r\nPress any key to return.\r\n"));key(&k);}
+@@ -77,7 +77,7 @@
+  if(platform_can_enter())return 1;
+  if(ui_busy || password_core.busy || !platform_session_owned() || !system_table->out || !system_table->in)return 0;
+  ui_busy=1;uint64_t token=password_core.session_token;save_screen(&screen);
+- print(U("Ai Tweaker - independent password\r\n\r\nESC cancels. Unlock lasts only for this BIOS session.\r\n\r\n"));
++ print(U("Ai Tweaker - independent password\r\n\r\nESC cancels. Leaving Ai Tweaker locks it again.\r\n\r\n"));
+  if(password_core.mode==AP_MODE_UNCONFIGURED) {s=AP_UNCONFIGURED;status_message(s);acknowledge();}
+  else if(password_core.mode==AP_MODE_FAULT) {s=AP_CREDENTIAL_ERROR;status_message(s);acknowledge();}
+  else {

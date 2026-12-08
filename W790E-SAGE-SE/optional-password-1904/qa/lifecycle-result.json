@@ -1,0 +1,150 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "result": "PASS",
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "components_from_final_CAP": {
+    "Setup": {
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  },
+  "patch_sha256": "c26e0758ae7ab3c0770acb3830449422c8118edce2f8efbe8696b62b0a25b0cd",
+  "production_objects_linked_into_test_application": {
+    "provider.obj": "200379bc02ddf1d6c12f3397bb5eb9d9742880209e4a5be06b3fe37fc8479769",
+    "password_core.obj": "18d46671c94b7599caf51b6e5c5a4e3d9ca4ba1cffe6616ecb1b6a40d97fe134",
+    "password_crypto.obj": "c1e61f5c0571068e50bb1faf5cf63b6c69b6c69b0304babb03b5ec6d01d112c3",
+    "cpu_entropy.obj": "09b4456af5dac7d16307f1bfdb8279b6078d5f925f2f35ce9bff72af45a2bae2",
+    "ui.obj": "c40238b3026ea463d1f9889e34cc9c446bc58c8cb7d1c65093b5dd0e0d7f93e5"
+  },
+  "production_guard_sources": {
+    "gate.c": "2c11b73a084e5fabc622e626ffc7565597dca7621be0f5d17e31ff9d9dcef0ee",
+    "visit.inc": "2817f56d0cb939a10996c1554e43d90b183d876277ffa233feddb7a2b19c2098",
+    "gate.h": "a6fe59633da8c8fda7b449a0379ed91c736a3bc8ed85ba8191225d00f37ac722",
+    "policy_data.h": "f81b44cb040e09c1c291d40f416901bf7e7156faa567a200d7024ff1740538b0"
+  },
+  "guest_generated_inputs": {
+    "fixture.h": "19fb856e34ef45fd31769355f054f37b36f1b2b469f32e8d07525609616f22df",
+    "fixture_io.inc": "2e3d4c2f3f0ffe56976afe8dbf03df7dba2d3f79cd3fb744a967c6549b354a79",
+    "qa_gate_access.inc": "1f172d93c55e8636ff52a3af0b2276f2cdf7dbc091b222843cb7b289d30b3c7e",
+    "qa_gate_navigation.inc": "f67930a54c9daf994b5cb6cff173448ecb44806945a4b60460a12d0080db000b",
+    "qa_gate_callback.inc": "fe915fa81ea56101e3fac1b9ef17774bd62de5555732b7aa74c8202cc57a72c7"
+  },
+  "previous_guest_io_source_sha256": "09f84763975abe0f2b30c6d0ee12600edb25afb70f4cfe36d66ad77853d396d3",
+  "qmp_transport_source_sha256": "61740f2ffddbc24e5e443731a4ee61bacc510301f2539d8f07303cd2963ad5ad",
+  "test_application_sha256": "f44eb485dc9afebdb9781eb2b77c378e0899d4cb2f5470e830bc8c26d2116b2a",
+  "test_boot_image_sha256": "e92a114ee16ddd6ed8e34cedbd7d77bc71fb83d67eb333f37d7e9820bec8cbc2",
+  "guest_source_sha256": {
+    "flow.c": "6d53af72e7133b1b56faaf57e4d622bb4669c3601aa7615fa4e0206f4275075e",
+    "navigation.c": "d27fd67c51aaca1bd97f81966ef89167fc75cfd6dbad738fe80729386a55824f",
+    "navigation.h": "310702704f382261f2a8fc687c135d2bf31edddadc889b0e3463bcff79242d40"
+  },
+  "runner_sha256": "7bf09ea582eaebe7264efc338653ee29276d99a4acbaa82abd7f17cdb0d151d1",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "ovmf_blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "previous_firmware_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "previous_vars_sha256": "f852f3f2034546eb7e9fbc856d48873f4050c3676e9d9c30224f32a941ac50aa",
+  "upgraded_record_byte_identical": true,
+  "executed_qemu_processes": 4,
+  "total_checks": 360,
+  "boots": [
+    {
+      "boot": 1,
+      "checks": 218,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 9,
+      "keyboard_steps": [
+        "enroll_mismatch",
+        "enroll_cancel",
+        "enroll_A",
+        "menu_wrong_B",
+        "menu_accept_A",
+        "tab_wrong_B",
+        "tab_accept_A",
+        "favorites_accept_A",
+        "favorites_reject_B",
+        "change_wrong_old",
+        "after_wrong_A",
+        "change_mismatch",
+        "after_mismatch_A",
+        "change_cancel",
+        "after_cancel_A",
+        "change_refused",
+        "after_refused_A",
+        "change_A_to_B",
+        "session_reject_A",
+        "session_accept_B"
+      ],
+      "guest_log": "boot1.log",
+      "guest_log_sha256": "9813c43bca9317621aa4a788cde43fcbda289f08ec29329e72bb4268b2f72850",
+      "initial_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "final_vars_sha256": "07fe263a6fb69f6ee55c1166f6b845705ef71b3164b7a0702e04f80f349d10e7",
+      "final_record_state": "enabled",
+      "final_generation": 2,
+      "var_store": "shared fresh copy"
+    },
+    {
+      "boot": 2,
+      "checks": 66,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 1,
+      "keyboard_steps": [
+        "cold_reject_A",
+        "cold_accept_B",
+        "clear_wrong_A",
+        "clear_B"
+      ],
+      "guest_log": "boot2.log",
+      "guest_log_sha256": "49879c654ae297e23b8b25e73fc7fd7e4064fe998dca4659a04cf3f0287ab6db",
+      "initial_vars_sha256": "07fe263a6fb69f6ee55c1166f6b845705ef71b3164b7a0702e04f80f349d10e7",
+      "final_vars_sha256": "49df60f1fb73ef3556c71cc7aa2f4ca20161675c40518c5fc0cb026daafa014c",
+      "final_record_state": "cleared",
+      "final_generation": 3,
+      "var_store": "shared fresh copy"
+    },
+    {
+      "boot": 4,
+      "checks": 34,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 9,
+      "keyboard_steps": [],
+      "guest_log": "boot4.log",
+      "guest_log_sha256": "7f428b26b3e500b0f0d5a924a0b4b24f06e567a20435f941d66c2c8cdc2b147d",
+      "initial_vars_sha256": "49df60f1fb73ef3556c71cc7aa2f4ca20161675c40518c5fc0cb026daafa014c",
+      "final_vars_sha256": "87cc66e39e55acbfee690b7fd830dc1623630a5083cbc195a5c65736cda330fc",
+      "final_record_state": "cleared",
+      "final_generation": 3,
+      "var_store": "shared fresh copy"
+    },
+    {
+      "boot": 3,
+      "checks": 42,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 1,
+      "keyboard_steps": [
+        "upgrade_reject_A",
+        "upgrade_accept_B"
+      ],
+      "guest_log": "boot3.log",
+      "guest_log_sha256": "b4f3bd432cce7fd980d6dcc356f9d1fa8f7dc115ecab0a2c63cb54523e35ff70",
+      "initial_vars_sha256": "f852f3f2034546eb7e9fbc856d48873f4050c3676e9d9c30224f32a941ac50aa",
+      "final_vars_sha256": "7baac55b335fa8f529795f3ccd351b8d2d93c28a9a572cece00e3aaff6122548",
+      "final_record_state": "enabled",
+      "final_generation": 2,
+      "var_store": "separate legacy copy"
+    }
+  ],
+  "actor": "QMP sends keys to a test application in OVMF. Actual ASUS keyboard operation is pending hardware.",
+  "provider_from_CAP": "Each boot loads the exact DXE and verifies its protocol, cold state and unowned rejection.",
+  "navigation_and_storage": "Test-owned page/session adapters exercise production access, visit, navigation and ConfigAccess password-action dispatch for 0xffe0 and 0xffe1. Only the original ASUS navigation callback is replaced inside the navigation function. The separately linked production objects use UEFI console input and real OVMF variable services.",
+  "hardware_tested": false,
+  "native_ASUS_browser_password_transaction": false
+}

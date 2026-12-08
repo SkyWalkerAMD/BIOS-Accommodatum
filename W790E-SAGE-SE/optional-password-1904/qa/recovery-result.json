@@ -1,0 +1,53 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "candidate_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "factory_filename": "Pro-WS-W790E-SAGE-SE-ASUS-1904.CAP",
+  "exact_factory_archive_matches": 1,
+  "separate_recovery_byte_equal_to_factory": true,
+  "recovery_bytes": 67112960,
+  "recovery_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "public_comparison_cap_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "whole_CAP_outside_two_ranges_equal_to_stock": true,
+  "provider_slot_erased_in_stock": true,
+  "container_tail_erased_padding": true,
+  "nested_file_count": 413,
+  "other_nested_files_byte_equal_to_stock": 411,
+  "new_or_changed_modules": [
+    "Setup",
+    "AMITSE",
+    "Provider"
+  ],
+  "all_non_PE_module_sections_equal_to_public_baseline": true,
+  "distinct_new_markers_relative_to_public_inputs": {
+    "Setup": {
+      "absolute_host_paths": 0,
+      "mac_text": 0,
+      "uuid_text": 0,
+      "private_key_markers": 0,
+      "known_test_inputs": 0,
+      "credential_bearing_urls": 0,
+      "decodable_der_private_keys": 0
+    },
+    "AMITSE": {
+      "absolute_host_paths": 0,
+      "mac_text": 0,
+      "uuid_text": 0,
+      "private_key_markers": 0,
+      "known_test_inputs": 0,
+      "credential_bearing_urls": 0,
+      "decodable_der_private_keys": 0
+    },
+    "Provider": {
+      "absolute_host_paths": 0,
+      "mac_text": 0,
+      "uuid_text": 0,
+      "private_key_markers": 0,
+      "known_test_inputs": 0,
+      "credential_bearing_urls": 0,
+      "decodable_der_private_keys": 0
+    }
+  },
+  "checksummed_password_records_in_CAP_or_changed_PEs": 0,
+  "scope": "Compared vendor and previously public firmware, recognized markers and checksummed 1904 credential records. Unidentified opaque strings have no assigned identity."
+}

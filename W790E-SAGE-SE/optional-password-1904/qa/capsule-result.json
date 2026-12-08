@@ -1,0 +1,55 @@
+{
+  "result": "PASS",
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "file": "PWW790SG.CAP",
+  "bytes": 67112960,
+  "sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "body_bytes": 67108864,
+  "body_sha256": "0595d003a54087002c1bee2dcd2c9a4244010b82b392f9d07641b1c8875ff630",
+  "recovery_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "fid_cap_offset": "0x3ed5464",
+  "factory_fid_and_header_equal": true,
+  "rom_area_count": 22,
+  "rom_map_covers_entire_body": true,
+  "changed_rom_areas": [
+    13
+  ],
+  "changed_area_body_offset": "0x3180000",
+  "changed_area_bytes": 5894144,
+  "signature_scheme": "RSA-2048/PSS, SHA-256, MGF1-SHA-256, 8-byte salt",
+  "signatures": {
+    "stock": {
+      "firmware_signature": true,
+      "certificate_signature": true
+    },
+    "candidate": {
+      "firmware_signature": false,
+      "certificate_signature": true
+    }
+  },
+  "extractor_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0",
+  "components": {
+    "Setup": {
+      "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    },
+    "AMITSE": {
+      "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "ffs_guid": "8b4e0d52-28b5-4d1f-b4bc-750e9d9d1904",
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  },
+  "menu_resources": {
+    "Setup_HII": "1f0a31e8582dbeabd4a2cc39500d2843e4b7cee0ed5b8b086bdbf5bd348f0cae",
+    "AMITSESetupData": "8280691057a1f6c1f88aefb2ebed936a60b092b83e89549b5994c48f77b5e7ce"
+  },
+  "flashback_acceptance": "not tested",
+  "hardware_boot": "not tested"
+}

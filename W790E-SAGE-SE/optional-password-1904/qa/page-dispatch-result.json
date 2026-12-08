@@ -1,0 +1,165 @@
+{
+  "actor": "Windows source-linked guard and Provider fixture",
+  "hardware": false,
+  "stock_order": "AMITSE BrowserLoop 0xe1b8 ignores the initial 0x626c notification result, polls 0x34b2c, checks the proposed index and 0x32264 veto, then dispatches rendering and input.",
+  "boundaries": "Application indices, OEM vetoes, session ownership, and password-dialog outcomes are fixtures. The compiled access-control code handles preparation, acceptance, cancellation, and grants.",
+  "inputs": {
+    "guard/gate.c": "2c11b73a084e5fabc622e626ffc7565597dca7621be0f5d17e31ff9d9dcef0ee",
+    "guard/gate.h": "a6fe59633da8c8fda7b449a0379ed91c736a3bc8ed85ba8191225d00f37ac722",
+    "guard/visit.inc": "2817f56d0cb939a10996c1554e43d90b183d876277ffa233feddb7a2b19c2098",
+    "provider/provider.c": "030ea4f6ca1efb9f757d192f6bf98aa699abe27f14c947bde3136c61b7dd46ff",
+    "provider/provider.h": "9080ab95ee64b3eb81b995aed5a63cba95559a40df772e5a7236035e67ac9d6d",
+    "provider/password_core.c": "1ca2b89c37a11f0c6d178d1a83496e17fe1e9f2d6dc99f4af2aefeff14be6617",
+    "provider/password_crypto.c": "2f020028d76e09f93fdfc23de24441a3e1359e9d8908d429b2daa5208934affb"
+  },
+  "results": [
+    {
+      "case": "blank_regular_entry_repaint",
+      "expected_prompts": 0,
+      "observed_prompts": 0,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": false,
+      "observed_grant": false,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "protected_regular_entry_repaint",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "wrong_password_direct_tab_keeps_origin",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 1,
+      "observed_page": 1,
+      "expected_grant": false,
+      "observed_grant": false,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "original_exit_veto_preserves_existing_visit",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "ignored_initial_denial_prompts_once",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 1,
+      "observed_page": 1,
+      "expected_grant": false,
+      "observed_grant": false,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "accepted_exit_requires_fresh_authentication",
+      "expected_prompts": 2,
+      "observed_prompts": 2,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "protected_child_in_same_domain",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 3,
+      "observed_page": 3,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "original_entry_veto_discards_target_approval",
+      "expected_prompts": 2,
+      "observed_prompts": 2,
+      "expected_page": 1,
+      "observed_page": 1,
+      "expected_grant": false,
+      "observed_grant": false,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "protected_cross_domain_veto_preserves_origin",
+      "expected_prompts": 3,
+      "observed_prompts": 3,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "wrong_password_for_tab_selected_inside_poll",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 1,
+      "observed_page": 1,
+      "expected_grant": false,
+      "observed_grant": false,
+      "forwarded_last_render": true,
+      "passed": true
+    },
+    {
+      "case": "vetoed_new_ordinary_page_preserves_history",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "expected_history_records": 2,
+      "observed_history_records": 2,
+      "original_prefix_unchanged": true,
+      "passed": true
+    },
+    {
+      "case": "vetoed_new_protected_child_preserves_history",
+      "expected_prompts": 1,
+      "observed_prompts": 1,
+      "expected_page": 2,
+      "observed_page": 2,
+      "expected_grant": true,
+      "observed_grant": true,
+      "forwarded_last_render": true,
+      "expected_history_records": 2,
+      "observed_history_records": 2,
+      "original_prefix_unchanged": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "candidate": {
+    "sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+    "bytes": 67112960,
+    "build_and_uefiextract_components": {
+      "Setup": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e",
+      "AMITSE": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891",
+      "Provider": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  }
+}

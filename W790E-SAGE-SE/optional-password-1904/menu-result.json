@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "tested_cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "body_sha256": "0595d003a54087002c1bee2dcd2c9a4244010b82b392f9d07641b1c8875ff630",
+  "components": {
+    "Setup": {
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  },
+  "menu_resources": {
+    "Setup_HII": "1f0a31e8582dbeabd4a2cc39500d2843e4b7cee0ed5b8b086bdbf5bd348f0cae",
+    "AMITSESetupData": "8280691057a1f6c1f88aefb2ebed936a60b092b83e89549b5994c48f77b5e7ce"
+  },
+  "initiator": "A QEMU UEFI test application called the original Setup HII installer before BDS.",
+  "firmware_execution": "Resident Setup published Security 0x271e. The resident Provider added 0xffe0 and 0xffe1 on that same handle. The test read both prompts using EFI_HII_STRING_PROTOCOL.",
+  "permissions": "Both ACTIONs follow the factory Administrator PASSWORD inside its GRAY_OUT_IF (question 0x06ab equals 1). The factory User PASSWORD remains directly under Security. All other IFR opcode bytes match the initial package.",
+  "status_prompts": {
+    "en-US": [
+      "Ai Tweaker Password [Not Set]",
+      "Ai Tweaker Password [Set]"
+    ],
+    "zh-chs": [
+      "Ai Tweaker \u5bc6\u7801 [\u672a\u8bbe\u7f6e]",
+      "Ai Tweaker \u5bc6\u7801 [\u5df2\u8bbe\u7f6e]"
+    ],
+    "zh-cht": [
+      "Ai Tweaker \u5bc6\u78bc [\u672a\u8a2d\u5b9a]",
+      "Ai Tweaker \u5bc6\u78bc [\u5df2\u8a2d\u5b9a]"
+    ]
+  },
+  "clear_prompts": {
+    "en-US": "Clear Ai Tweaker Password",
+    "zh-chs": "\u6e05\u9664 Ai Tweaker \u5bc6\u7801",
+    "zh-cht": "\u6e05\u9664 Ai Tweaker \u5bc6\u78bc"
+  },
+  "credential_sources": "The absent case boots a pristine template. The enabled case boots a private copy of an existing OVMF VARS snapshot. Each VM has separate writable pflash.",
+  "physical_browser_and_cold_power_acceptance": "Assigned to the board operator.",
+  "cases": {
+    "absent": {
+      "initial_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "initial_credential": {
+        "state": "absent",
+        "generation": null
+      },
+      "post_boot_credential_matches_input": true,
+      "observer_efi_sha256": "d7e497d58df110daf56c3419a649c572b51193e25445d48d894bb0fa5fc65b40",
+      "provider_abi": {
+        "revision": 3,
+        "bytes": 72
+      },
+      "events": {
+        "MANAGEMENT_ACTIONS_IN_SECURITY": [
+          0,
+          3
+        ],
+        "SAME_HANDLE_ADD_PACK": [
+          1
+        ],
+        "PROVIDER_COMMITTED_SAME_HANDLE": [
+          1
+        ],
+        "SAME_CONFIG_ACCESS": [
+          1
+        ],
+        "ORIGINAL_PASSWORD_QUESTIONS": [
+          2
+        ],
+        "ONLY_ADDED_IFR_BYTES": [
+          30
+        ],
+        "BOTH_ACTIONS_IN_FACTORY_ADMIN_SCOPE": [
+          1
+        ],
+        "FACTORY_USER_PASSWORD_TOP_LEVEL": [
+          1
+        ],
+        "LANGUAGES_WITH_BOTH_ACTION_TITLES": [
+          10
+        ],
+        "EN_US_ZH_CHS_ZH_CHT_TITLES": [
+          7
+        ],
+        "DISPLAYED_PASSWORD_SET": [
+          0
+        ],
+        "UNOWNED_ACTIONS_DENIED": [
+          2
+        ],
+        "NATIVE_MENU_VERIFIED": [
+          1
+        ]
+      }
+    },
+    "enabled": {
+      "initial_vars_sha256": "f852f3f2034546eb7e9fbc856d48873f4050c3676e9d9c30224f32a941ac50aa",
+      "initial_credential": {
+        "state": "enabled",
+        "generation": 2
+      },
+      "post_boot_credential_matches_input": true,
+      "observer_efi_sha256": "6b2a75519e5c7f643a3738cbe51ca66427825734be02a83afd3ef25a63a8ae39",
+      "provider_abi": {
+        "revision": 3,
+        "bytes": 72
+      },
+      "events": {
+        "MANAGEMENT_ACTIONS_IN_SECURITY": [
+          0,
+          3
+        ],
+        "SAME_HANDLE_ADD_PACK": [
+          1
+        ],
+        "PROVIDER_COMMITTED_SAME_HANDLE": [
+          1
+        ],
+        "SAME_CONFIG_ACCESS": [
+          1
+        ],
+        "ORIGINAL_PASSWORD_QUESTIONS": [
+          2
+        ],
+        "ONLY_ADDED_IFR_BYTES": [
+          30
+        ],
+        "BOTH_ACTIONS_IN_FACTORY_ADMIN_SCOPE": [
+          1
+        ],
+        "FACTORY_USER_PASSWORD_TOP_LEVEL": [
+          1
+        ],
+        "LANGUAGES_WITH_BOTH_ACTION_TITLES": [
+          10
+        ],
+        "EN_US_ZH_CHS_ZH_CHT_TITLES": [
+          7
+        ],
+        "DISPLAYED_PASSWORD_SET": [
+          1
+        ],
+        "UNOWNED_ACTIONS_DENIED": [
+          2
+        ],
+        "NATIVE_MENU_VERIFIED": [
+          1
+        ]
+      },
+      "matches_Native12_regression": {
+        "record": "capsule-1904/regression/vars.json",
+        "after_boot": 1
+      }
+    }
+  }
+}

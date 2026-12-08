@@ -1,0 +1,73 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "firmware": "1904 optional Ai Tweaker password",
+  "result": "PASS",
+  "source": "factory 1904 from required-build-baselines.zip plus board-specific source patch",
+  "stock_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "firmware_patch_sha256": "c26e0758ae7ab3c0770acb3830449422c8118edce2f8efbe8696b62b0a25b0cd",
+  "stage": "final evidence for the frozen candidate",
+  "independent_work_directory": true,
+  "identical_all_capsule_bytes": true,
+  "capsule_bytes": 67112960,
+  "capsule_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "body_bytes": 67108864,
+  "body_sha256": "0595d003a54087002c1bee2dcd2c9a4244010b82b392f9d07641b1c8875ff630",
+  "complete_dossier_matches": true,
+  "PE_modules_byte_equal": {
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    },
+    "Setup": {
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    }
+  },
+  "independent_extraction": "UEFIExtract NE A75",
+  "factory_compression": {
+    "lc": 3,
+    "lp": 0,
+    "pb": 2,
+    "dictionary_bytes": 16777216,
+    "guided_section_bytes": 3537355,
+    "expanded_stream_bytes": 18632720,
+    "expanded_sha256": "88067e05d84ed3157eb34964217a5baaba094ed2c1d7d67ab76583bee9a77a9b"
+  },
+  "candidate_compression": {
+    "lc": 3,
+    "lp": 0,
+    "pb": 0,
+    "dictionary_bytes": 16777216,
+    "guided_section_bytes": 3527176,
+    "expanded_stream_bytes": 18661392,
+    "expanded_sha256": "995f3c46e8de613c6dc06f8799d109f09fb01eb93a48edd6739ecfe19b0c883c"
+  },
+  "container_offset": "0x3181078",
+  "original_allocated_bytes": 3537384,
+  "candidate_ffs_bytes": 3527200,
+  "remaining_padding_ffs_bytes": 10184,
+  "first_following_factory_ffs_offset": "0x34e0a60",
+  "untouched_outer_files_at_original_offsets": 7,
+  "unchanged_nested_files": 411,
+  "changed_nested_file_names": [
+    "Setup",
+    "AMITSE"
+  ],
+  "provider_inserted_in_erased_space": true,
+  "bytes_equal_outside_container_and_provider": true,
+  "signatures": {
+    "stock": {
+      "firmware_signature": true,
+      "certificate_signature": true
+    },
+    "candidate": {
+      "firmware_signature": false,
+      "certificate_signature": true
+    }
+  },
+  "reproduce_from_project_root": "python -B local/tracks/W790E-SAGE-SE/optional-password-1904/build.py --work .tmp-codex/W790E-SAGE-SE/optional-repro/work --out .tmp-codex/W790E-SAGE-SE/optional-repro/out/candidate"
+}

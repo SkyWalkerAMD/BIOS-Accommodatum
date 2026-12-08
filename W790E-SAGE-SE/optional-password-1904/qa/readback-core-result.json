@@ -1,0 +1,100 @@
+{
+  "result": "PASS",
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "provider_sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2",
+  "relinked_map_sha256": "44fb8ac22ed085799a558ddaa9948faeb16dfa30059524a4094560e22a911861",
+  "provider_rvas": {
+    "ap_init": "0x1f60",
+    "ap_session_begin": "0x20c0",
+    "ap_session_end": "0x2120",
+    "ap_can_enter": "0x2130",
+    "ap_unlock": "0x2170",
+    "ap_set_password": "0x2430",
+    "ap_clear_password": "0x28b0",
+    "ap_cancel": "0x2a10"
+  },
+  "guest_source_sha256": "287b7c4ba776f11ba704dae93323a44ad885e2ae15ced8784111cb1e2e29f002",
+  "runner_sha256": "ece86b0ecdde65587dfdfa21ccf1ac4353499a66f8ef7782124f0e468ae034cb",
+  "extractor_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "initial_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "qemu_processes": 3,
+  "boots": [
+    {
+      "boot": 1,
+      "qemu_exit": 33,
+      "checks": [
+        "UEFI LoadImage loaded the extracted Provider",
+        "UEFI StartImage started the extracted Provider",
+        "UEFI returned the loaded Provider extent",
+        "core began a new session",
+        "absent record allows default entry",
+        "OVMF persisted and returned the exact record",
+        "first enrollment of A commits and locks",
+        "ended core session has no entry permission",
+        "new core session requires authentication",
+        "A accepted after reentry",
+        "wrong current password rejected without write",
+        "core cancellation preserved A",
+        "OVMF read current record before refused write",
+        "OVMF refused the attempted attribute change on the private variable",
+        "OVMF returned the same record after refusing the change",
+        "core reported the refused change",
+        "ended core session has no entry permission",
+        "new core session requires authentication",
+        "A still accepted after refused change",
+        "OVMF persisted and returned the exact record",
+        "authorized A to B change commits and locks",
+        "ended core session has no entry permission",
+        "new core session requires authentication",
+        "A denied after change",
+        "B accepted after change"
+      ],
+      "private_vars_before_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "private_vars_after_sha256": "fc8eecf8998c9281c973bbae89ce8d9e6024fd7a8bfd1e842c6bc0726fdcf3cd",
+      "record_generation": 2,
+      "enabled": true
+    },
+    {
+      "boot": 2,
+      "qemu_exit": 33,
+      "checks": [
+        "UEFI LoadImage loaded the extracted Provider",
+        "UEFI StartImage started the extracted Provider",
+        "UEFI returned the loaded Provider extent",
+        "core began a new session",
+        "fresh process reloads enabled credential locked",
+        "A denied after change",
+        "B accepted after change",
+        "OVMF persisted and returned the exact record",
+        "authorized clear by B restores entry"
+      ],
+      "private_vars_before_sha256": "fc8eecf8998c9281c973bbae89ce8d9e6024fd7a8bfd1e842c6bc0726fdcf3cd",
+      "private_vars_after_sha256": "724df8d4ca02381431a2dfb4361ed652ab0e5dbbb021a819a74c39ab96a5a151",
+      "record_generation": 3,
+      "enabled": false
+    },
+    {
+      "boot": 3,
+      "qemu_exit": 33,
+      "checks": [
+        "UEFI LoadImage loaded the extracted Provider",
+        "UEFI StartImage started the extracted Provider",
+        "UEFI returned the loaded Provider extent",
+        "core began a new session",
+        "fresh process reloads cleared credential and allows entry"
+      ],
+      "private_vars_before_sha256": "724df8d4ca02381431a2dfb4361ed652ab0e5dbbb021a819a74c39ab96a5a151",
+      "private_vars_after_sha256": "10b67dac7820555b276e6cbe4961bee309a79105861f3bc80b5e494df854818d",
+      "record_generation": 3,
+      "enabled": false
+    }
+  ],
+  "initiator": "Isolated QEMU guest application, programmatic calls on its own AP_CORE via the normal UEFI-loaded CAP Provider.",
+  "provider_execution": "UEFI driver entry and the listed credential core functions, including the original credential KDF, session, authorization and commit decisions.",
+  "fixture": "Private variable GUID and callbacks for OVMF write/readback, host-generated disposable A/B and salts, and simulated monotonic time. Host checked the active pflash record against A and B after the change.",
+  "asus_native_browser": "Not exercised by this fixture. Password confirmation, physical key input, tab routing and OEM administrator context require separate evidence.",
+  "hardware_tested": false
+}

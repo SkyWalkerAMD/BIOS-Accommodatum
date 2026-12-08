@@ -1,0 +1,62 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "base_commit": "95829ced1b596fbe9c35aa63bd7ae3cc775f69af",
+  "file": "PWW790SG.CAP",
+  "bytes": 67112960,
+  "sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "body_bytes": 67108864,
+  "status": "FlashBack \u5b9e\u677f\u6d4b\u8bd5\u5019\u9009\uff0c\u53d7\u7406\u5f85\u6d4b",
+  "body_sha256": "0595d003a54087002c1bee2dcd2c9a4244010b82b392f9d07641b1c8875ff630",
+  "stock_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "header_equal_to_stock": true,
+  "changed_rom_areas": [
+    13
+  ],
+  "signatures": {
+    "stock": {
+      "firmware_signature": true,
+      "certificate_signature": true
+    },
+    "candidate": {
+      "firmware_signature": false,
+      "certificate_signature": true
+    }
+  },
+  "components": {
+    "Setup": {
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  },
+  "menu_resources": {
+    "Setup_HII": "1f0a31e8582dbeabd4a2cc39500d2843e4b7cee0ed5b8b086bdbf5bd348f0cae",
+    "AMITSESetupData": "8280691057a1f6c1f88aefb2ebed936a60b092b83e89549b5994c48f77b5e7ce"
+  },
+  "setup_callback_rva": "0x1a78a6",
+  "setup_route_rva": "0x1a7d52",
+  "provider_symbols": {
+    "setup_hii": "0xc650",
+    "manager_state": "0xc648"
+  },
+  "firmware_patch_sha256": "c26e0758ae7ab3c0770acb3830449422c8118edce2f8efbe8696b62b0a25b0cd",
+  "hardware_tested": false,
+  "independent_extraction": {
+    "tool": "UEFIExtract NE A75",
+    "exe_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0",
+    "PE_equal_to_build": [
+      "Setup",
+      "AMITSE",
+      "Provider"
+    ],
+    "AMITSESetupData_equal_to_stock": true
+  }
+}

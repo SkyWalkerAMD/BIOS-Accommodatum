@@ -1,0 +1,133 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "cases_passed": 6,
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "provider_pe_sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2",
+  "production_objects_sha256": {
+    "provider.obj": "200379bc02ddf1d6c12f3397bb5eb9d9742880209e4a5be06b3fe37fc8479769",
+    "password_core.obj": "18d46671c94b7599caf51b6e5c5a4e3d9ca4ba1cffe6616ecb1b6a40d97fe134",
+    "password_crypto.obj": "c1e61f5c0571068e50bb1faf5cf63b6c69b6c69b0304babb03b5ec6d01d112c3"
+  },
+  "services_source_sha256": "4f705db27c4dc8d490adc0aad67ea9124630a6765f0114f769b461ccc51d9ed6",
+  "actor": "host fixture invoking production ap_set_password and ap_unlock",
+  "execution": "Original Provider, password core and crypto COFF objects linked with read_record and persist_record extracted from the matching production services.c.",
+  "fixtures": "Separate process with empty in-memory variable storage for each case. Runtime variable services, clock, entropy, ownership and TPL callbacks supplied by the fixture. Initial A uses production enrollment.",
+  "hardware_scope": "ASUS browser, ordinary F10 settings save, physical flash and power-cycle persistence pending hardware.",
+  "results": [
+    {
+      "fixture": "success_confirmed_by_exact_readback",
+      "passed": true,
+      "A_to_B": "AP_OK",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "enabled_locked",
+      "modeled_backing_record_bytes_after_operation": "B",
+      "active_core_record_bytes_after_operation": "B",
+      "credential_attempts_after_operation": {
+        "A": "denied",
+        "B": "accepted"
+      }
+    },
+    {
+      "fixture": "EFI_WRITE_PROTECTED_old_bytes_confirmed",
+      "passed": true,
+      "A_to_B": "AP_STORAGE_FAILED",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "enabled_locked",
+      "modeled_backing_record_bytes_after_operation": "A",
+      "active_core_record_bytes_after_operation": "A",
+      "credential_attempts_after_operation": {
+        "A": "accepted",
+        "B": "denied"
+      }
+    },
+    {
+      "fixture": "success_reported_but_old_bytes_returned",
+      "passed": true,
+      "A_to_B": "AP_STORAGE_FAILED",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "fault_session_revoked",
+      "modeled_backing_record_bytes_after_operation": "A",
+      "active_core_record_bytes_after_operation": "neither",
+      "credential_attempts_after_operation": {
+        "A": "session_revoked",
+        "B": "session_revoked"
+      }
+    },
+    {
+      "fixture": "success_reported_but_readback_differs",
+      "passed": true,
+      "A_to_B": "AP_STORAGE_FAILED",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "fault_session_revoked",
+      "modeled_backing_record_bytes_after_operation": "B",
+      "active_core_record_bytes_after_operation": "neither",
+      "credential_attempts_after_operation": {
+        "A": "session_revoked",
+        "B": "session_revoked"
+      }
+    },
+    {
+      "fixture": "success_reported_but_readback_failed",
+      "passed": true,
+      "A_to_B": "AP_STORAGE_FAILED",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "fault_session_revoked",
+      "modeled_backing_record_bytes_after_operation": "B",
+      "active_core_record_bytes_after_operation": "neither",
+      "credential_attempts_after_operation": {
+        "A": "session_revoked",
+        "B": "session_revoked"
+      }
+    },
+    {
+      "fixture": "error_reported_after_new_bytes_written",
+      "passed": true,
+      "A_to_B": "AP_STORAGE_FAILED",
+      "uefi_calls": [
+        "GetVariable",
+        "SetVariable",
+        "GetVariable"
+      ],
+      "prior_core_record_through_readback": true,
+      "matching_SetVariable_status_audited_after_readback": true,
+      "mode_after_operation": "fault_session_revoked",
+      "modeled_backing_record_bytes_after_operation": "B",
+      "active_core_record_bytes_after_operation": "neither",
+      "credential_attempts_after_operation": {
+        "A": "session_revoked",
+        "B": "session_revoked"
+      }
+    }
+  ]
+}

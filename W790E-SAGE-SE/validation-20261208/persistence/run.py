@@ -235,7 +235,11 @@ def wait_marker(process, log, marker):
         time.sleep(.1)
 
 
-def qemu_boot(phase, args, vars_file, disk, run, env):
+def qemu_boot(phase, args, vars_file, disk, run, env, *, steps=None, expected_flags=None):
+    if steps is None:
+        steps = STEPS[phase]
+    if expected_flags is None:
+        expected_flags = 9 if phase == 3 else 1
     stderr = run / f"boot{phase}-stderr.txt"
     log = run / f"boot{phase}-raw.log"
     # QEMU key/value options escape literal commas as a double comma.
@@ -254,7 +258,7 @@ def qemu_boot(phase, args, vars_file, disk, run, env):
                               env=env, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as process:
             try:
                 qmp = QMP(process)
-                for name, keys in STEPS[phase]:
+                for name, keys in steps:
                     wait_marker(process, log, "STEP " + name)
                     print(f"boot {phase}  {name}", flush=True)
                     time.sleep(.5)
@@ -272,14 +276,13 @@ def qemu_boot(phase, args, vars_file, disk, run, env):
     require(selected.count(f"PHASE {phase}") == 1 and selected[-2:] == [f"CHECKS {count}", "SAGE_CYCLE_PASS"] and
             not any(line.startswith("FAIL ") for line in selected), "inconsistent guest result")
     for tag in ("STEP ", "DONE "):
-        require([l[len(tag):] for l in selected if l.startswith(tag)] == [k for k, _ in STEPS[phase]],
+        require([l[len(tag):] for l in selected if l.startswith(tag)] == [k for k, _ in steps],
                 "unexpected console operations")
-    expected_flags = 9 if phase == 3 else 1
     require(selected.count(f"FROZEN_PROVIDER_FLAGS {expected_flags}") == 1, "unexpected frozen-provider flags")
     name = f"boot{phase}.log"
     (run / name).write_bytes(("\n".join(selected) + "\n").encode("ascii"))
     return {"boot": phase, "checks": count, "qemu_exit": 33, "cold_frozen_provider_flags": expected_flags,
-            "keyboard_steps": [s for s, _ in STEPS[phase]], "guest_log": name, "guest_log_sha256": file_hash(run / name)}
+            "keyboard_steps": [s for s, _ in steps], "guest_log": name, "guest_log_sha256": file_hash(run / name)}
 
 
 def main():

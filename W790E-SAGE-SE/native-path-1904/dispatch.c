@@ -2,6 +2,11 @@
 #include "efi.h"
 #include "inputs.h"
 
+#ifndef EXPECTED_PROVIDER_REVISION
+#define EXPECTED_PROVIDER_REVISION 1
+#define EXPECTED_PROVIDER_SIZE 56
+#endif
+
 typedef struct File File;
 struct File {
     uint64_t revision;
@@ -175,7 +180,8 @@ static void hii_state(void) {
 static void observe(void) {
     check_depex(); loaded_images(); hii_state();
     Provider *p=0; ES s=table->bs->locate_protocol(&gate_guid,0,(void **)&p);
-    if (!s) { need(p && p->magic==0x3430393152504741ULL && p->rev==1 && p->size==56,"Provider ABI"); event("PROVIDER_FLAGS",p->query(p)); }
+    if (!s) { need(p && p->magic==0x3430393152504741ULL && p->rev==EXPECTED_PROVIDER_REVISION &&
+                   p->size==EXPECTED_PROVIDER_SIZE,"Provider ABI"); event("PROVIDER_FLAGS",p->query(p)); }
     else { need(s==ERR(14),"look up Provider"); event("PROVIDER_ABSENT",s); }
     uint8_t record[128]; UN size=sizeof(record); uint32_t attrs=0;
     s=table->rt->get_variable(L"AiTweakerPassword1904",&credential_guid,&attrs,&size,record);

@@ -1,0 +1,87 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "stock_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "candidate_components": {
+    "Setup": {
+      "bytes": 1743424,
+      "sha256": "6ceca4ff74699a5265b36223f03aa6a02abd69bd9a2337057acf6325e37ffd1e"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "a93f053fa4b07fba1c47f9ca45c06beca9d1279685df68724a3bf3d49650b891"
+    },
+    "Provider": {
+      "bytes": 43520,
+      "sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2"
+    }
+  },
+  "environment": {
+    "machine": "Q35 TCG, mixed OVMF/1904 --setup",
+    "cpu": "max",
+    "vcpus": 1,
+    "memory_mib": 512,
+    "initial_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "initial_credential": "absent",
+    "private_writable_vars": true
+  },
+  "operator": "UEFI observer invokes the stock BDS architectural entry. QMP sends F2 only.",
+  "keyboard_f2_sent": true,
+  "original_bds_entry": [
+    1
+  ],
+  "real_setup_config_access": [
+    1
+  ],
+  "security_form_0x271e_published": [
+    1
+  ],
+  "management_actions_at_initial_publication": [
+    0
+  ],
+  "qmp_setup_installer_readback": {
+    "config_owner_handle_nonzero": true,
+    "hii_package_handle_nonzero": true,
+    "installer_success_flag": 1,
+    "callback_points_to_native12": true,
+    "route_points_to_native12": true
+  },
+  "candidate_setup_callback_rva": "0x1a78a6",
+  "candidate_setup_route_rva": "0x1a7d52",
+  "setup_translated_rvas": {
+    "0x13d2": true,
+    "0x1078": true,
+    "0x11fd": true,
+    "0xc34": true,
+    "0xdaf": true,
+    "0xdd7": true,
+    "0x9fac": true,
+    "0x9fc4": true,
+    "0x36aa": true,
+    "0x36ec": true,
+    "0x1a78a6": false
+  },
+  "rapl_power_unit_msr_0x606": [
+    0
+  ],
+  "factory_identical_setup_code": {
+    "rva_start": "0x36a5",
+    "rva_end_exclusive": "0x36ef",
+    "sha256": "ae2e0427f3886fa74d35bcb5eab30e5d16dba07a4a4a303533de631f299a4dba"
+  },
+  "stop": "UEFI exception",
+  "exception": {
+    "type": "00(#DE - Divide Error)",
+    "image_rva": [
+      [
+        "Setup",
+        "0x36ec"
+      ]
+    ]
+  },
+  "frozen_mixed_max_report_sha256": "d7bf506b6e60c99e401b10f45a1edc662bbe78517728261bc2a0ad527b72bdd2",
+  "matches_frozen_rapl_boundary": true,
+  "native_keyboard_password_flow": "unexercised",
+  "physical_flashback_and_boot": "untested"
+}

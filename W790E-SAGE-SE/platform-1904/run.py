@@ -94,10 +94,21 @@ def prepare(args,work):
     pcd = build_platform.make_test_firmware(args.code,args.stock,'1904',VALIDATION,work/'test-code.fd')
     original = assess.load_stock(args.stock,'1904')
     catalog = inventory(assess,original)
-    review = fw.read_image(args.review)
+    record = getattr(args,'candidate_record',None)
+    if record:
+        review = args.review.read_bytes()
+        fw.require(record['board']=='ASUS Pro WS W790E-SAGE SE' and record['version']=='1904' and
+                   record['stock_sha256']==fw.STOCK and len(review)==record['bytes']==67112960 and
+                   fw.sha(review)==record['sha256'] and fw.sha(review[4096:])==record['body_sha256'],
+                   '1904 candidate CAP and body match the component readback')
+    else:
+        review = fw.read_image(args.review)
+    source = '1904 optional password' if record else 'NATIVE12'
     files = probe.source_files(fw,review)
     for name,data in files.items():
-        fw.require(fw.sha(pe_bytes(data))==fw.MODULE_HASHES[name],name+' NATIVE12 readback')
+        pe = pe_bytes(data)
+        expected = record['components'][name] if record else {'sha256':fw.MODULE_HASHES[name],'bytes':len(pe)}
+        fw.require(fw.sha(pe)==expected['sha256'] and len(pe)==expected['bytes'],name+' '+source+' readback')
     ids = {**fw.GUIDS, 'StockAMITSE':fw.GUIDS['AMITSE'],'Bds':BDS,**INVENTORY,'MenuData':'fe612b72-203c-47b1-8560-a66d946eb371',
            **{n:v[0] for n,v in DRIVERS.items()}}
     for name in ('StockAMITSE','Bds',*DRIVERS,*INVENTORY):
@@ -106,15 +117,20 @@ def prepare(args,work):
     manifests = {}
     for name,data in files.items():
         pe=pe_bytes(data)
-        manifests[name]={'source':'NATIVE12' if name in fw.GUIDS else 'stock 1904',
+        manifests[name]={'source':source if name in fw.GUIDS else 'stock 1904',
                          'guid':ids[name],'ffs_sha256':fw.sha(data),'pe_sha256':fw.sha(pe)}
     reviewed=inventory(assess,review)
     menu,=[f for f in reviewed if f.guid==ids['MenuData']]
     stock_menu,=[f for f in catalog if f.guid==menu.guid]
     subtype,=menu.sections(0x18)
     fw.require(subtype[:16]==UUID(menu.guid).bytes_le and b'$SPF' in subtype,'1904 AMITSESetupData subtype')
+    if record:
+        hii=fw.resources(pe_bytes(files['Setup']))[0]
+        fw.require(fw.sha(hii)==record['menu_resources']['Setup_HII'] and
+                   fw.sha(menu.ffs)==record['menu_resources']['AMITSESetupData'],
+                   'candidate original Setup HII and AMITSESetupData readback')
     files['MenuData']=menu.ffs
-    manifests['MenuData']={'source':'NATIVE12','guid':menu.guid,'fv_guid':menu.volume,'ffs_sha256':fw.sha(menu.ffs),
+    manifests['MenuData']={'source':source,'guid':menu.guid,'fv_guid':menu.volume,'ffs_sha256':fw.sha(menu.ffs),
                            'stock_ffs_sha256':fw.sha(stock_menu.ffs),'freeform_section_body_sha256':fw.sha(subtype)}
     # Both executables must use the same original Get64 and store sequence.
     for name in ('AMITSE','StockAMITSE'):
@@ -131,7 +147,30 @@ def prepare(args,work):
                       'components':manifests,'review_image_sha256':fw.sha(review)}
 
 def build_guest(directory,phases,files,ids,args,env):
-    if directory.name=='mixed-menu-update':
+    record=getattr(args,'candidate_record',None)
+    if record:
+        setup=pe_bytes(files['Setup'])
+        image_base=fw.u64(setup,fw.u32(setup,60)+48)
+        for slot,name in ((0x2bde0,'setup_callback_rva'),(0x2bdd8,'setup_route_rva')):
+            rva=int(record[name],16)
+            fw.map_rva(setup,rva,1)
+            fw.require(fw.u64(setup,fw.map_rva(setup,slot,8))==image_base+rva,'candidate Setup '+name)
+        provider=pe_bytes(files['Provider'])
+        image_size=fw.u32(provider,fw.u32(provider,60)+80)
+        tables=[]
+        for revision,length in ((2,64),(3,72)):
+            prefix=struct.pack('<QII',0x3430393152504741,revision,length)
+            if provider.count(prefix)==1:
+                table_at=provider.index(prefix)
+                base=fw.u64(provider,fw.u32(provider,60)+48)
+                fw.map_rva(provider,fw.u64(provider,table_at+32)-base,1)
+                tables.append((revision,length))
+        fw.require(len(tables)==1,'unique supported Provider ABI and mapped Query method')
+        provider_revision,provider_size=tables[0]
+        for name,width in (('setup_hii',8),('manager_state',4)):
+            address=int(record['provider_symbols'][name],16)
+            fw.require(0<address<=image_size-width and address%width==0,'candidate Provider '+name)
+    elif directory.name=='mixed-menu-update':
         provider=pe_bytes(files['Provider'])
         for start,encoding,following,target in (
                 (0x78cd,'488905',0x78d4,0xb620), (0x78d4,'c705',0x78de,0xb618)):
@@ -165,6 +204,15 @@ def build_guest(directory,phases,files,ids,args,env):
             f'#define RESTORE_TIMER {int(directory.name in ("mixed-bds-restore","mixed-bds-inventory","mixed-bds-setup"))}',
             f'#define REMAP_ON_CONNECT {int(directory.name=="mixed-bds-setup")}',
             f'#define PHASE_COUNT {len(volumes)}',f'#define TIMER_PHASE {timer}']
+    if record:
+        header.extend(('#define OPTIONAL_PASSWORD_MENU 1',
+                       f'#define EXPECTED_PROVIDER_REVISION {provider_revision}',
+                       f'#define EXPECTED_PROVIDER_SIZE {provider_size}',
+                       '#define SETUP_CALLBACK_RVA '+hex(int(record['setup_callback_rva'],16)),
+                       '#define SETUP_ROUTE_RVA '+hex(int(record['setup_route_rva'],16)),
+                       '#define PROVIDER_HANDLE_RVA '+hex(int(record['provider_symbols']['setup_hii'],16)),
+                       '#define PROVIDER_STATE_RVA '+hex(int(record['provider_symbols']['manager_state'],16)),
+                       '#define OPTIONAL_EXPECT_SET '+str(int(bool(args.legacy_vars)))))
     (directory/'inputs.h').write_text('\n'.join(header)+'\n',encoding='ascii')
     obj=directory/'observe.obj'
     app=boot/'BOOTX64.EFI'
@@ -176,8 +224,11 @@ def build_guest(directory,phases,files,ids,args,env):
     subprocess.run([args.zig,'lld-link','/entry:efi_main','/subsystem:efi_application','/nodefaultlib','/machine:x64',
                     '/dynamicbase','/fixed:no','/nxcompat','/timestamp:0','/opt:ref',f'/out:{app}',obj],
                    check=True,env=env,cwd=directory)
-    return {'observer_efi_sha256':fw.sha(app.read_bytes()),'phase_contents':phases,
+    result={'observer_efi_sha256':fw.sha(app.read_bytes()),'phase_contents':phases,
             'ram_fv_sha256':[fw.sha(v) for v in volumes]}
+    if record:
+        result['provider_abi']={'revision':provider_revision,'bytes':provider_size}
+    return result
 
 def read_qword(monitor,addr):
     reply=monitor.command('human-monitor-command',**{'command-line':f'xp /1gx {addr:#x}'})
@@ -187,6 +238,9 @@ def read_qword(monitor,addr):
 
 def boot_case(directory,phases,files,ids,args,env,code):
     summary=build_guest(directory,phases,files,ids,args,env)
+    record=getattr(args,'candidate_record',None)
+    callback_rva=int(record['setup_callback_rva'],16) if record else 0x1a75f8
+    route_rva=int(record['setup_route_rva'],16) if record else 0x1a7aa4
     vars_file=directory/'vars.fd'
     shutil.copyfile(args.vars,vars_file)
     debug=directory/'debug.log'
@@ -243,8 +297,8 @@ def boot_case(directory,phases,files,ids,args,env,code):
                     setup_read={'config_owner_handle_nonzero':bool(read_qword(monitor,sb+0x2bde8)),
                                 'hii_package_handle_nonzero':bool(read_qword(monitor,sb+0x2bdf0)),
                                 'installer_success_flag':read_qword(monitor,sb+0x43421)&255,
-                                'callback_points_to_native12':read_qword(monitor,sb+0x2bde0)==sb+0x1a75f8,
-                                'route_points_to_native12':read_qword(monitor,sb+0x2bdd8)==sb+0x1a7aa4}
+                                'callback_points_to_native12':read_qword(monitor,sb+0x2bde0)==sb+callback_rva,
+                                'route_points_to_native12':read_qword(monitor,sb+0x2bdd8)==sb+route_rva}
                 registers=monitor.command('human-monitor-command',**{'command-line':'info registers'})
                 match=re.search(r'\bRIP=([0-9a-fA-F]+)',registers)
                 sampled_pc=int(match[1],16) if match else None
@@ -288,11 +342,12 @@ def boot_case(directory,phases,files,ids,args,env,code):
         details=re.split(r'Loading driver [0-9A-F]{8}-|^NP DXE_RETURN',details,maxsplit=1,flags=re.M)[0]
         failure=re.search(r'Error: Image at [0-9A-Fa-f]+ start failed: ([^\r\n]+)',details)
         installs=re.findall(r'InstallProtocolInterface: ([A-F0-9-]{36})',details)
+        pivots=PIVOTS['Setup'][:-1]+(callback_rva,) if name=='Setup' and record else PIVOTS.get(name,())
         loads[name]={'loaded':True,'load_evidence':evidence,'resident_after_dispatch':name in resident,
                      'entry_rva':hex(entry),'entry_seen':entry in hits,
                      'start_failure':failure[1] if failure else None,
                      'watched_installs_during_start':[g.lower() for g in installs if g.lower() in [v[1] for v in DRIVERS.values()]],
-                     'observed_rvas':{hex(i):i in hits for i in PIVOTS.get(name,())}}
+                     'observed_rvas':{hex(i):i in hits for i in pivots}}
     assertions=[re.sub(r'.*?(?:MdeModulePkg[/\\])','MdeModulePkg/',s).replace('\\','/') for s in rows if 'ASSERT ' in s]
     serial=(directory/'serial.log').read_text(encoding='ascii',errors='replace')
     exception=re.search(r'Exception Type\s*-\s*([^\r\n]*?)\s+CPU Apic',serial)

@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "bios_version": "1904",
+  "initiator": "Windows host test, with private console, variable service, HII token and session",
+  "execution": "Compiled production prompt, manage_password, password core and crypto, persist_record, write_string, refresh_management_status and discover timer callback. The fixture supplies the session ownership decision, redraw request receiver, timers and firmware protocols.",
+  "native_asus_browser_or_keyboard_observed": false,
+  "physical_power_cycle_observed": false,
+  "credential_values_logged": false,
+  "cap_sha256": "681044b2aa68e9c7e03669aa77349f1031296d0fe38889a85fb46a46abd1b988",
+  "extracted_provider_sha256": "0e1e91697664e5f55cef4939461d5a26a2d089e9fa63543d4967e0deb5276ea2",
+  "fixture_c_sha256": "7957730ad22fe9b097a8ead4ef29aad7ee2aebb5f09c3daffa0266dd86ea87c9",
+  "fixture_py_sha256": "f487c5b085cf4c2e4423961fbdf4c4616af4116d9f38ca4936fa6207a7695d0d",
+  "matched_provider_source_sha256": {
+    "cpu_entropy.c": "bd5d375deb2db9589e24de440a1ab18a43e9874d6041370fef98d220cf735ff6",
+    "efi.h": "90f8e4e202777cc6fe2250bb919853779819cc5a7b4190b1714efa65fab0026d",
+    "entry.c": "39dbf044ce3ead8a84230cf083463817b229b5ee1eb85881ec94bfea5a11801b",
+    "guard_binding.h": "1d7c6c312e898e4dd5155c1d41cd60d47472b61684645e3d35c95fbd50afbf1d",
+    "hii.c": "0e38d7a3a9714c7f9637a3674f3de1cce981ac6c276883462abea8f984181b6e",
+    "owner.c": "4d06cd409f4e0e31f21bb7c16792a74248bcfd48dcd68db224467a54c883b662",
+    "password_core.c": "1ca2b89c37a11f0c6d178d1a83496e17fe1e9f2d6dc99f4af2aefeff14be6617",
+    "password_core.h": "dab306cf2828839ddc7630da17cc9742f109ec8d9fd66064cc8c2ca2c13d3ee9",
+    "password_crypto.c": "2f020028d76e09f93fdfc23de24441a3e1359e9d8908d429b2daa5208934affb",
+    "policy.c": "a366f84390fb66cfe2fabd09173aaa4d83325631714cb3943adcf505f8133dfa",
+    "policy_data.h": "f81b44cb040e09c1c291d40f416901bf7e7156faa567a200d7024ff1740538b0",
+    "provider.c": "030ea4f6ca1efb9f757d192f6bf98aa699abe27f14c947bde3136c61b7dd46ff",
+    "provider.h": "9080ab95ee64b3eb81b995aed5a63cba95559a40df772e5a7236035e67ac9d6d",
+    "services.c": "4f705db27c4dc8d490adc0aad67ea9124630a6765f0114f769b461ccc51d9ed6",
+    "ui.c": "dd37ff189ca378e2de8ce3be719436dd26de1bb3922bce4c5611bb7d3da07ffd"
+  },
+  "language_order": [
+    "en-US",
+    "zh-chs",
+    "zh-cht"
+  ],
+  "strings": {
+    "unset": [
+      "Ai Tweaker Password [Not Set]",
+      "Ai Tweaker 密码 [未设置]",
+      "Ai Tweaker 密碼 [未設定]"
+    ],
+    "set": [
+      "Ai Tweaker Password [Set]",
+      "Ai Tweaker 密码 [已设置]",
+      "Ai Tweaker 密碼 [已設定]"
+    ],
+    "unavailable": [
+      "Ai Tweaker Password [Unavailable]",
+      "Ai Tweaker 密码 [状态未知]",
+      "Ai Tweaker 密碼 [狀態未知]"
+    ]
+  },
+  "passed": 23,
+  "cases": [
+    "blank variable, three unset titles, no write or registration, open policy",
+    "first registration, A/B mismatch keeps unset",
+    "first registration, Esc at confirmation keeps unset",
+    "first registration, explicit write refusal shows mode-neutral storage error and keeps unset and open",
+    "first registration, A confirmed and written then read back before three set titles",
+    "change, wrong current B leaves A and three set titles",
+    "change, mismatched B/A confirmation leaves A and three set titles",
+    "change, Esc during new confirmation leaves A and three set titles",
+    "change, explicit variable write refusal leaves A and three set titles",
+    "change from A to B, read back, no redundant title write, reject A and accept B",
+    "clear with superseded A denied, B remains valid, three titles remain set",
+    "clear with B returns to open policy and three unset titles after write and readback",
+    "SetString refused at zh-chs, retained credential, partial title and pending retry",
+    "owned test session, real timer callback retries all three strings, disarms, A remains valid",
+    "clear A after protocol recovery",
+    "second partial multilingual refresh, verified enrollment A",
+    "clear A before pending retry restores all three titles even when mode returns to prior disabled value",
+    "pending timer disarms with all titles unset after reversed credential transition",
+    "redraw requested after each full title transition, never from a partially updated title",
+    "variable accepted, readback failed, operation reports storage failure without success or access",
+    "idle retry labels access failure as unavailable in all languages",
+    "no title preceded its verified credential, no other variable written, test pool released",
+    "test used its own session and never entered native DXE initialization or owner recovery"
+  ]
+}

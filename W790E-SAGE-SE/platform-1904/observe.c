@@ -4,6 +4,13 @@
 #include "dispatch.c"
 #undef efi_main
 
+#ifndef SETUP_CALLBACK_RVA
+#define SETUP_CALLBACK_RVA 0x1a75f8
+#define SETUP_ROUTE_RVA 0x1a7aa4
+#define PROVIDER_HANDLE_RVA 0xb620
+#define PROVIDER_STATE_RVA 0xb618
+#endif
+
 static GUID hob_table_guid={0x7739f24c,0x93d7,0x11d4,{0x9a,0x3a,0,0x90,0x27,0x3f,0xc1,0x4d}};
 static GUID pcd_protocol={0x13a3f0f6,0x264a,0x3ef0,{0xf2,0xe0,0xde,0xc5,0x12,0x34,0x2f,0x34}};
 static GUID pcd_namespace={0x914aebe7,0x4635,0x459b,{0xaa,0x1c,0x11,0xe2,0x19,0xb0,0x3a,0x10}};
@@ -56,8 +63,8 @@ static void EA notification(EVENT event_handle,void *context) {
             for (UN i=0;i<count;++i) {
                 CONFIG *access=0;
                 if (!table->bs->handle_protocol(owners[i],&config_guid,(void **)&access) && access &&
-                    (uintptr_t)access->callback==setup_base+0x1a75f8 &&
-                    (uintptr_t)access->route==setup_base+0x1a7aa4) {
+                    (uintptr_t)access->callback==setup_base+SETUP_CALLBACK_RVA &&
+                    (uintptr_t)access->route==setup_base+SETUP_ROUTE_RVA) {
                     event("REAL_SETUP_CONFIG_ACCESS",1);
 #if TRACE_MENU_UPDATE
                     need(!original_setup_owner || original_setup_owner==owners[i],"unique native Setup owner");
