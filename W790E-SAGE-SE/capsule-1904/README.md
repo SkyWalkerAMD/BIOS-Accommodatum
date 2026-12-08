@@ -40,6 +40,8 @@
 
 ## 四次冷启动与实板验收
 
+管理员从原生 Security 将 A 改为 B 的代码核对、已执行用例及逐步实板记录见[改密专项验收表](password-change-ab.md)。
+
 本次重新启动四个独立 QEMU 进程，沿用同一份 OVMF VARS。每次都加载来自完整审查镜像的 Provider。密码输入、授权旧密、更改、清除、取消和重进由链接冻结 NATIVE12 源码的测试程序执行，实际读写使用 OVMF 的变量服务。[四轮 238 项](regression/result.json) · [四个关机快照读回](regression/vars.json)
 
 | 冷启动 | 通过项 | 客体动作与关机状态 |
