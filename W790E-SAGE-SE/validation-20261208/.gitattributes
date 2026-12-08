@@ -1,0 +1,5 @@
+# Preserve the exact bytes referenced by the validation reports and SHA-256 manifest.
+* -text
+# These two reviewed archive members include literal carriage returns at line ends.
+native-menu/efi.h -whitespace
+native-menu/policy_ifr.inc -whitespace

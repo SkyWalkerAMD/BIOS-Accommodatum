@@ -1,0 +1,174 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "scope": "stock capsule static port assessment",
+  "stock_2003": {
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "bytes": 67112960,
+    "integration": {
+      "outer_fv": {
+        "name_guid": "4f1c52d3-d824-4d2a-a2f0-ec40c23c5916",
+        "bytes": 5894144,
+        "ffs_including_pad": 8,
+        "erased_tail_bytes": 1441456,
+        "cap_offset": "0x3181000"
+      },
+      "volume_image_ffs": "9e21fd93-9c72-4c15-8c4b-e77f1db2d792",
+      "nested_fv": {
+        "name_guid": "5c60f367-a505-419a-859e-2a4ff6ca6fe5",
+        "bytes": 18653184,
+        "ffs_including_pad": 413,
+        "erased_tail_bytes": 256
+      },
+      "stock_contains_native12_provider_in_reviewed_volumes": false,
+      "modules": {
+        "Setup": {
+          "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+          "pe_bytes": 1727776,
+          "pe_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+          "text_sha256": "1ae00c052e4274e04c0aca13a7013e1c46777c6b9e0862054027fd82b0d323a6",
+          "depex": {
+            "sha256": "fca4c8e6ec82068637c6ca1251b60a921ed82b564db8b5debaed78a649f756b9",
+            "protocols_required_by_and": 10,
+            "identified_protocols": [
+              "Variable Architectural",
+              "Variable Write Architectural",
+              "HII Database",
+              "HII String",
+              "HII Config Routing"
+            ]
+          }
+        },
+        "AMITSE": {
+          "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+          "pe_bytes": 664896,
+          "pe_sha256": "9ac97088dbbec397a73a198154f3a02e57b2587a9116b7e5c651df67dd4511c6",
+          "text_sha256": "66e14bcbdeb6f55d3b0cbd60560be68c0ed779a2a9a94ed594824507c1567e59",
+          "depex": null
+        },
+        "PasswordSupport": {
+          "ffs_guid": "af1450c2-70de-44d5-80b1-b90d44277990",
+          "pe_bytes": 7168,
+          "pe_sha256": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4",
+          "text_sha256": "2ed77c2e55ee2ac85c0b9009b8761295f2bb5cd9b0aa58d60f3d74b9d7bb0456",
+          "depex": {
+            "sha256": "c1c16545519ad78e97163e6d7ad9f1df2482ee9381b01ef10e1e8fe28bc24332",
+            "protocols_required_by_and": 3,
+            "identified_protocols": [
+              "HII String"
+            ]
+          }
+        }
+      }
+    },
+    "hii": {
+      "forms_package_sha256": "903e562377845097ed9adc842dc66fdb9e31196fe85108d959c5117eb4c2f67e",
+      "formset_guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "form_count": 87,
+      "ifr_opcodes": 32074,
+      "security_form": "0x271e",
+      "ai_tweaker_form": "0x2714",
+      "security_entries": [
+        {
+          "opcode": "ACTION",
+          "prompt": "Administrator Password",
+          "question_id": "0x271f",
+          "varstore_id": "0x0"
+        },
+        {
+          "opcode": "ACTION",
+          "prompt": "User Password",
+          "question_id": "0x2720",
+          "varstore_id": "0x0"
+        },
+        {
+          "opcode": "PASSWORD",
+          "prompt": "Administrator Password",
+          "question_id": "0x18",
+          "varstore_id": "0xf013"
+        },
+        {
+          "opcode": "PASSWORD",
+          "prompt": "User Password",
+          "question_id": "0x19",
+          "varstore_id": "0xf013"
+        }
+      ],
+      "management_ids_free_in_setup_ifr": [
+        "0xffe0",
+        "0xffe1"
+      ],
+      "local_ref_forms_including_root": 26,
+      "reachable_question_descriptors": 1986,
+      "reachable_password_opcodes": 0,
+      "reachable_descriptors_by_store": {
+        "0x0": 30,
+        "0x1d": 1953,
+        "0x21": 3
+      },
+      "incoming_local_refs": [
+        {
+          "from_form": "0x2710",
+          "to_form": "0x2714",
+          "prompt": "Ai Tweaker"
+        }
+      ],
+      "amitse_prompt_token": "0x45"
+    },
+    "storage": {
+      "factory_record_sha256": "c88fa7d3486fd6ef04d5eccf3962051158f98730b5193d505c4e905f4b05f24f",
+      "named_factory_defaults": 33,
+      "external_defaults_record_matches": true,
+      "ifr_stores_matched_by_name_guid_size": {
+        "Setup": {
+          "ifr_id": "0xf101",
+          "guid": "ec87d643-eba4-4bb5-a1e5-3f3e36b20da9",
+          "bytes": 604
+        },
+        "AMITSESetup": {
+          "ifr_id": "0xf013",
+          "guid": "c811fa38-42c8-4579-a9bb-60e94eddfb34",
+          "bytes": 81
+        },
+        "VARSTORE_OCMR_SETTINGS_NAME": {
+          "ifr_id": "0x1d",
+          "guid": "a3a3b874-7636-4182-ba1e-f52c584494e3",
+          "bytes": 26681
+        },
+        "SocketMemoryConfig": {
+          "ifr_id": "0x21",
+          "guid": "98cf19ed-4109-4681-b79d-9196757c7824",
+          "bytes": 1392
+        }
+      },
+      "independent_AiTweakerPassword_prefixed_factory_defaults": []
+    }
+  },
+  "comparison_with_same_board_stock_1904": {
+    "stock_1904_cap_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+    "modules": {
+      "Setup": {
+        "stock_1904_pe_sha256": "719bad779e9ae60340187c7aae6c12ab9dff3ee398c58a9fca2a4e027a33f21d",
+        "pe_identical": false,
+        "text_identical": false
+      },
+      "AMITSE": {
+        "stock_1904_pe_sha256": "531ed4993b27252df7bc9c2104e0b752857868e3e40691707e4e490b362de3b1",
+        "pe_identical": false,
+        "text_identical": false
+      },
+      "PasswordSupport": {
+        "stock_1904_pe_sha256": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4",
+        "pe_identical": true,
+        "text_identical": true
+      }
+    },
+    "stock_1904_forms_package_sha256": "903e562377845097ed9adc842dc66fdb9e31196fe85108d959c5117eb4c2f67e",
+    "forms_package_identical": true,
+    "same_security_and_ai_tweaker_form_ids": true,
+    "stock_1904_local_ref_forms": 26,
+    "stock_1904_reachable_question_descriptors": 1986,
+    "selected_factory_store_layouts_identical": true
+  },
+  "tested_2003_runtime": false,
+  "built_2003_password_image": false
+}

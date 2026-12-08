@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "kind": "independent replay from the isolated release checkout",
+  "reference_persistence_report_sha256": "9c18d0f88064e77dc97231112f98100803be5ea41b51d2e887f74c528829b7b8",
+  "replayed_persistence_report_sha256": "a9a6cc102ebbff042e5b69036ad4a7675c4e75fa0acf377d8fd94fc98a0b2a10",
+  "total_checks": 238,
+  "fixture_efi_sha256": "188390073060d44fe292f73381411dfb1b03559b4deb5c83ee8f7ed6c42e9a06",
+  "readonly_boot_media_sha256": "780a9d5a930f9c8b081a844d9492632049e21ccf6166cd12fb8cc87b50eece66",
+  "same_guest_log_bytes_all_four_boots": true,
+  "replayed_boots": [
+    {
+      "boot": 1,
+      "checks": 40,
+      "qemu_exit": 33,
+      "guest_log_sha256": "c1cfb6853c6b0d9863fad346b00c793f1f9282fbf220d3ff004b14713f7e35d6",
+      "vars_before_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "vars_after_sha256": "5f1d81afe34997c6cb7b571e68427f9b55f3e5643f8059765987ec5cce201c31"
+    },
+    {
+      "boot": 2,
+      "checks": 102,
+      "qemu_exit": 33,
+      "guest_log_sha256": "f20506b9bab66905f41f645897073ff7018a3981abfcdaee2365af7a3e4816f1",
+      "vars_before_sha256": "5f1d81afe34997c6cb7b571e68427f9b55f3e5643f8059765987ec5cce201c31",
+      "vars_after_sha256": "257f1ca70e0ffb950f20af0c41bef6bd0dc46c1f8d026b5c05d719513919726a"
+    },
+    {
+      "boot": 3,
+      "checks": 42,
+      "qemu_exit": 33,
+      "guest_log_sha256": "c8215812a579d22a7ef3f478798f8de1349386f9c1490161ba3c207391e6d195",
+      "vars_before_sha256": "257f1ca70e0ffb950f20af0c41bef6bd0dc46c1f8d026b5c05d719513919726a",
+      "vars_after_sha256": "00f9a6d5cf16d8d208d438c7b35be898ee4b89412e44709d296617dba4bbbaaf"
+    },
+    {
+      "boot": 4,
+      "checks": 54,
+      "qemu_exit": 33,
+      "guest_log_sha256": "67b0aa56dc6400ef3156d410c833ab5531ae500c0083aa07f099e3b5364b9682",
+      "vars_before_sha256": "00f9a6d5cf16d8d208d438c7b35be898ee4b89412e44709d296617dba4bbbaaf",
+      "vars_after_sha256": "76e3bb2e8473f49b90e32837329fdf9101f29d36953fe2b66c73f5530f567837"
+    }
+  ],
+  "byte_identical_reports_sha256": {
+    "native-menu/result.json": "cd867ba3c789108d9e5d74664a80502815861ef5ab28f96bab33c99258e71f6b",
+    "stock-2003/assessment.json": "2756b2f2b58470299dc58b3162b103d6c0b101156e37b9f0d923033192ee8a4e",
+    "storage/result.json": "8fc234b6da25ecd879f951a6c2bd0dabcd910e0b21191fb38dafb179b64bec65"
+  },
+  "replayed_post_exit_vars": {
+    "status": "PASS",
+    "initial_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "initial_state": "absent",
+    "snapshots": [
+      {
+        "after_boot": 1,
+        "vars_sha256": "5f1d81afe34997c6cb7b571e68427f9b55f3e5643f8059765987ec5cce201c31",
+        "state": "enabled",
+        "generation": 2
+      },
+      {
+        "after_boot": 2,
+        "vars_sha256": "257f1ca70e0ffb950f20af0c41bef6bd0dc46c1f8d026b5c05d719513919726a",
+        "state": "cleared",
+        "generation": 3,
+        "credential_fields_zero": true
+      },
+      {
+        "after_boot": 3,
+        "vars_sha256": "00f9a6d5cf16d8d208d438c7b35be898ee4b89412e44709d296617dba4bbbaaf",
+        "state": "enabled",
+        "generation": 4
+      },
+      {
+        "after_boot": 4,
+        "vars_sha256": "76e3bb2e8473f49b90e32837329fdf9101f29d36953fe2b66c73f5530f567837",
+        "state": "enabled",
+        "generation": 4
+      }
+    ],
+    "re_enrolled_record_identical_after_boots_3_and_4": true
+  }
+}

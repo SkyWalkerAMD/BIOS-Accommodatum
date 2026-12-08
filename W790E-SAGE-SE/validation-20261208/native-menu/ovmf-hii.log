@@ -1,0 +1,63 @@
+MENU BEGIN
+MENU PASS locate real OVMF HII database
+MENU PASS locate real OVMF HII strings
+MENU PASS independent inert ConfigAccess handle
+MENU PASS register full OEM IFR and ten string packages under test GUID
+MENU PASS resolve registered owner through HII and Boot Services
+MENU PASS OVMF exported the reviewed full IFR byte-for-byte
+MENU PASS original Security form title
+MENU PASS original Ai Tweaker form title
+MENU PASS extra policy form titles My Favorites and ASUS User Profile
+MENU PASS original Administrator Password prompt
+MENU PASS original User Password prompt
+MENU PASS load SHA-bound NATIVE12 provider
+MENU PASS start NATIVE12 through standard UEFI StartImage
+MENU PASS resolve actual provider ABI
+MENU PASS independent handle acquires no management or page authorization
+MENU PASS allow multiple provider discovery timer periods
+MENU PASS actual provider left the independent handle byte-identical
+MENU PASS measure real HII languages
+MENU PASS read real HII languages
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS well-formed HII language
+MENU PASS all original language packages registered
+MENU PASS string allocation preserved native IFR
+MENU PASS frozen NATIVE12 pure policy adds two Security actions
+MENU PASS real HII database accepted the independent list update
+MENU PASS full package-list readback equals requested bytes
+MENU PASS single updated forms package
+MENU PASS Security insertion point and exact growth
+MENU PASS all original IFR opcodes survive in place around the two actions
+MENU PASS set/change is a callback-only action with no variable storage
+MENU PASS clear is a callback-only action with no variable storage
+MENU PASS original Security form title
+MENU PASS original Ai Tweaker form title
+MENU PASS extra policy form titles My Favorites and ASUS User Profile
+MENU PASS original Administrator Password prompt
+MENU PASS original User Password prompt
+MENU LANG en-US
+MENU LANG fr-FR
+MENU LANG zh-cht
+MENU LANG zh-chs
+MENU LANG ja-JP
+MENU LANG de-DE
+MENU LANG es-ES
+MENU LANG ru-RU
+MENU LANG ko-KR
+MENU LANG x-UEFI-AMI
+MENU PASS all four management strings resolve in every original language
+MENU PASS inert ConfigAccess owner and routing unchanged
+MENU PASS repeat insertion rejected without emitting a duplicate action
+MENU PASS restore independent package list
+MENU PASS restored package readback equals pre-update list
+MENU PASS remove independent package list
+MENU PASS native provider remains ready without an owner
+MENU COMPLETE

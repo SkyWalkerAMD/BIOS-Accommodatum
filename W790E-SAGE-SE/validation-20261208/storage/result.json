@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "scope": "host x64; in-memory UEFI service; frozen read_record and persist_record",
+  "original_services_c_sha256": "7efc026921ab8456ca350182f16387a506ea8ec8cb7873dd30535765dded1a70",
+  "included_service_source_sha256": "7486bb93f6909c4273214340bdbba6625d3966418d659a2d78756666314b490e",
+  "core_source_zip_sha256": "237427539bfbb4d3883dc56d719b1e341ed9c34adf8aa227b08aec5c29a09d5c",
+  "test_source_sha256": "a5858b9240be17b8d204493eda30090e459a791eb04b39122cf5b944e42de660",
+  "test_dll_sha256": "b7a3160e79a6134ccc2528774137f28765f647422348bfbcc1d65a3b3509c32b",
+  "scenarios": [
+    {
+      "case": "confirmed_write",
+      "status": 0,
+      "mode": 2,
+      "active": 1,
+      "unlocked": 0,
+      "writes": 1,
+      "reads": 2,
+      "original_intact": 0,
+      "old_authenticates": null
+    },
+    {
+      "case": "clean_refusal",
+      "status": 8,
+      "mode": 1,
+      "active": 1,
+      "unlocked": 0,
+      "writes": 1,
+      "reads": 2,
+      "original_intact": 1,
+      "old_authenticates": 1
+    },
+    {
+      "case": "error_after_committing",
+      "status": 8,
+      "mode": 3,
+      "active": 0,
+      "unlocked": 0,
+      "writes": 1,
+      "reads": 2,
+      "original_intact": 0,
+      "old_authenticates": null
+    },
+    {
+      "case": "reported_success_no_commit",
+      "status": 8,
+      "mode": 3,
+      "active": 0,
+      "unlocked": 0,
+      "writes": 1,
+      "reads": 2,
+      "original_intact": 1,
+      "old_authenticates": null
+    },
+    {
+      "case": "unreadable_after_write",
+      "status": 8,
+      "mode": 3,
+      "active": 0,
+      "unlocked": 0,
+      "writes": 1,
+      "reads": 2,
+      "original_intact": 0,
+      "old_authenticates": null
+    },
+    {
+      "case": "prior_read_disagrees",
+      "status": 8,
+      "mode": 3,
+      "active": 0,
+      "unlocked": 0,
+      "writes": 0,
+      "reads": 1,
+      "original_intact": 1,
+      "old_authenticates": null
+    }
+  ]
+}

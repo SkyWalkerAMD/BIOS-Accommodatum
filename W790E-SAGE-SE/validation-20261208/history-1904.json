@@ -1,0 +1,45 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "firmware": "1904 NATIVE12",
+  "kind": "archived two-process OVMF run",
+  "archive_run": "20261103_161528",
+  "rechecked_on": "2026-12-08",
+  "review_image_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "provider_sha256": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "fixture_sha256": "0786c80aa4adbe3da7d611fb9ba4e04b795b720f9fcbae941fcbfccfd150a254",
+  "boots": [
+    {
+      "boot": 1,
+      "passed_checks": 82,
+      "exit_code": 33,
+      "log_sha256": "de2f33aa94dc4d7e8a5c1de4c88456c78fbdef39f4aa7dd28447381d1610afbf",
+      "vars_before_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "vars_after_sha256": "da88e523b968448ca86531336629a559b408b1102c1508195e327e01bac5f685",
+      "keyboard_steps": [
+        "enroll_a",
+        "wrong_a",
+        "unlock_a",
+        "change_to_b"
+      ]
+    },
+    {
+      "boot": 2,
+      "passed_checks": 87,
+      "exit_code": 33,
+      "log_sha256": "ed22dd6dfa6487b57368ce419edabee2071a45bf041c3b08483d3cf3a8542ca1",
+      "vars_before_sha256": "da88e523b968448ca86531336629a559b408b1102c1508195e327e01bac5f685",
+      "vars_after_sha256": "ef12101d451f7a26cb3255ff53f763f66b346d6342dfbf356829f45d802ffb30",
+      "keyboard_steps": [
+        "old_a_rejected",
+        "unlock_b",
+        "cancel_b",
+        "clear_b"
+      ]
+    }
+  ],
+  "shared_vars_continuity": true,
+  "original_final_vars_image_in_migrated_evidence": false,
+  "hardware_acceptance": "pending",
+  "scope": "Frozen provider, console keyboard and OVMF variable services; OEM browser body simulated. Assertion counts belong to the archived run."
+}

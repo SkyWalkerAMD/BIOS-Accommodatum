@@ -1,0 +1,102 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "firmware": "1904 NATIVE12",
+  "result": "PASS",
+  "executed_qemu_processes": 4,
+  "total_checks": 238,
+  "tool_versions": {
+    "zig": "0.14.1",
+    "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)"
+  },
+  "review_zip_sha256": "79bd7108f527288c7033206c46755c25e76ae46ff85ea3042f16f757e5542857",
+  "review_image_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "frozen_provider_sha256": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "initial_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "final_vars_sha256": "737b611422bc69c14549f745d3730e5f2db7f5198f9c5b02e8d6c94e3543bff8",
+  "read_only_boot_media_sha256": "780a9d5a930f9c8b081a844d9492632049e21ccf6166cd12fb8cc87b50eece66",
+  "source_archive_sha256": "237427539bfbb4d3883dc56d719b1e341ed9c34adf8aa227b08aec5c29a09d5c",
+  "frozen_source_members_sha256": {
+    "cpu_entropy.c": "895434c647d615bfa79bb43125080ff9737307f27758b4f98261cb9208d4c90a",
+    "efi.h": "90686241def9828e4bdff5c67f7904c52e86038a47dd865b54c8e8517ced9b25",
+    "password_core.c": "4b138b8bd02b69ec58ab7c67a15dc0599c95ffbe73f2e4d1e9f535ad7e9828bd",
+    "password_core.h": "40c7b0f56bf62266efcf203501bdd7657c6ea70693ddf3816d39279d86c092b6",
+    "password_crypto.c": "7f09cfd7c5bd5b38865e1bd41e5e5abed50b808c3a1f9d282be4e9a2e8cc8533",
+    "provider.h": "60bed4731703958cc6a28cbc7dc22960ca7dafb0c9af0c3b0a022c470c4c34f3",
+    "ui.c": "5109ed21fb415ac05094549534e459fcbd095eae26e104fa3b703a2e06a35430"
+  },
+  "fixture_source_sha256": "09f84763975abe0f2b30c6d0ee12600edb25afb70f4cfe36d66ad77853d396d3",
+  "runner_sha256": "0de2413bfb5c17cd2a82531f6d4aeb1b87289a6aa7225fbfd26075fc8e03d9c5",
+  "fixture_efi_sha256": "188390073060d44fe292f73381411dfb1b03559b4deb5c83ee8f7ed6c42e9a06",
+  "boots": [
+    {
+      "boot": 1,
+      "checks": 40,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 1,
+      "keyboard_steps": [
+        "enroll_a",
+        "unlock_a",
+        "change_to_b"
+      ],
+      "guest_log": "boot1.log",
+      "guest_log_sha256": "c1cfb6853c6b0d9863fad346b00c793f1f9282fbf220d3ff004b14713f7e35d6",
+      "vars_before_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "vars_after_sha256": "7efda5e53b4afcedc117128c5b8ca086744c591cae1baafaee02dee2dd5f63c5"
+    },
+    {
+      "boot": 2,
+      "checks": 102,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 1,
+      "keyboard_steps": [
+        "retired_a",
+        "wrong_old_change",
+        "wrong_old_clear",
+        "cancel_change",
+        "cancel_clear",
+        "failed_change",
+        "failed_clear",
+        "unchanged_b_unlocks",
+        "authorized_clear"
+      ],
+      "guest_log": "boot2.log",
+      "guest_log_sha256": "f20506b9bab66905f41f645897073ff7018a3981abfcdaee2365af7a3e4816f1",
+      "vars_before_sha256": "7efda5e53b4afcedc117128c5b8ca086744c591cae1baafaee02dee2dd5f63c5",
+      "vars_after_sha256": "c864115efb03ee0872891589ba2d80da789066623a68c00490bced24d7196691"
+    },
+    {
+      "boot": 3,
+      "checks": 42,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 9,
+      "keyboard_steps": [
+        "enroll_c"
+      ],
+      "guest_log": "boot3.log",
+      "guest_log_sha256": "c8215812a579d22a7ef3f478798f8de1349386f9c1490161ba3c207391e6d195",
+      "vars_before_sha256": "c864115efb03ee0872891589ba2d80da789066623a68c00490bced24d7196691",
+      "vars_after_sha256": "6392739dddf5d1c43484cbd943a08e4edd56bbd8df0e0fcb04db2c0e0bd3fb13"
+    },
+    {
+      "boot": 4,
+      "checks": 54,
+      "qemu_exit": 33,
+      "cold_frozen_provider_flags": 1,
+      "keyboard_steps": [
+        "retired_a_again",
+        "retired_b_again",
+        "new_c_unlocks"
+      ],
+      "guest_log": "boot4.log",
+      "guest_log_sha256": "67b0aa56dc6400ef3156d410c833ab5531ae500c0083aa07f099e3b5364b9682",
+      "vars_before_sha256": "6392739dddf5d1c43484cbd943a08e4edd56bbd8df0e0fcb04db2c0e0bd3fb13",
+      "vars_after_sha256": "737b611422bc69c14549f745d3730e5f2db7f5198f9c5b02e8d6c94e3543bff8"
+    }
+  ],
+  "binary_provider_scope": "UEFI LoadImage and StartImage, protocol ABI, cold flags and rejection of unowned operations.",
+  "lifecycle_scope": "Separate test application links the seven pinned NATIVE12 source members, drives its console UI through the standard emulated keyboard and writes the same credential variable through real OVMF Runtime Services.",
+  "write_failure": "On an existing variable the test adapter requests an attribute change. OVMF returns EFI_INVALID_PARAMETER and the UI reports AP_STORAGE_FAILED; both change and clear preserve the previous credential.",
+  "hardware_tested": false,
+  "asus_native_browser_executed": false
+}

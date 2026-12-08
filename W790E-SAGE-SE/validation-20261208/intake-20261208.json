@@ -1,0 +1,55 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "offline_check": "PASS",
+  "native12": {
+    "stock_1904_cap_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+    "candidate_cap_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+    "zip_sha256": "79bd7108f527288c7033206c46755c25e76ae46ff85ea3042f16f757e5542857",
+    "cap_bytes": 67112960,
+    "header_bytes_equal": 4096,
+    "differing_ranges_verified": 2,
+    "all_other_bytes_identical": true,
+    "embedded_provider": {
+      "sha256": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305",
+      "bytes": 38912
+    }
+  },
+  "native13_components": {
+    "SageNative13RamTest09.efi": "3a1def1697c50d1a61b20fc205539fca24107d12891d62b2e971dd6ccde7d1b9",
+    "SAGE-N13-RAMTEST09-NOFLASH.iso": "05dccec80c7ae1c831abc39dd5e0633a0d411584dd020a646cd2642195686d3d",
+    "AiTweakerSplitProvider15.UNSIGNED.local.efi": "d15438fde33bf0fada0a33f9f62a9ca8ff72cf21bb924ceaeca0bc75a0b0a5cf"
+  },
+  "stock_2003": {
+    "asus_release_date": "2026-08-10",
+    "vendor_url": "https://www.asus.com/supportonly/pro%20ws%20w790e-sage%20se/helpdesk_bios/",
+    "vendor_zip_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "cap_bytes": 67112960
+  },
+  "previous_ovmf_runs": {
+    "verified_archived_boots": [
+      {
+        "boot": 1,
+        "prior_checks": 82,
+        "log_sha256": "de2f33aa94dc4d7e8a5c1de4c88456c78fbdef39f4aa7dd28447381d1610afbf"
+      },
+      {
+        "boot": 2,
+        "prior_checks": 87,
+        "log_sha256": "ed22dd6dfa6487b57368ce419edabee2071a45bf041c3b08483d3cf3a8542ca1"
+      }
+    ],
+    "source_files_verified": [
+      "password_core.c",
+      "password_crypto.c",
+      "services.c",
+      "provider.c",
+      "hii.c",
+      "owner.c",
+      "persist_ui.c",
+      "run_persist_ui.py"
+    ],
+    "new_qemu_boots": 0,
+    "physical_board_tested_by_this_check": false
+  }
+}
