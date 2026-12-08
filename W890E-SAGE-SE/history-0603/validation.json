@@ -1,0 +1,288 @@
+{
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "board_id": "A5709",
+  "version": "0603",
+  "factory_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "original_amitse_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+  "loader_sha256": "29e4075e2928a4c332feaff14bc081abe571130f11fa3e07d4112074b5287c65",
+  "embedded_pe_offset": 3072,
+  "embedded_pe_bytes": 1073664,
+  "embedded_pe_sha256": "81e5e3d2b340a67a28ce053b4a480eacc8c4840ff350cd4ec9d243829566b5e5",
+  "verified_source_snapshots": 26,
+  "verified_call_sites": [
+    {
+      "caller": "i05_services",
+      "rva": "0xdfeb9",
+      "target": "w890_runtime_bind"
+    },
+    {
+      "caller": "i05_services",
+      "rva": "0xe0011",
+      "target": "mp_bind"
+    },
+    {
+      "caller": "i05_services",
+      "rva": "0xe003a",
+      "target": "install_callback"
+    },
+    {
+      "caller": "mp_native_publish",
+      "rva": "0xea154",
+      "target": "mp_publish"
+    },
+    {
+      "caller": "mp_callback",
+      "rva": "0xea687",
+      "target": "mp_call_provider"
+    },
+    {
+      "caller": "no_management_enter",
+      "rva": "0xe5312",
+      "target": "app_read"
+    },
+    {
+      "caller": "no_management_enter",
+      "rva": "0xe53d1",
+      "target": "management_control"
+    },
+    {
+      "caller": "no_management_valid",
+      "rva": "0xe5648",
+      "target": "app_read"
+    },
+    {
+      "caller": "no_management_valid",
+      "rva": "0xe565f",
+      "target": "page_identity"
+    },
+    {
+      "caller": "w890_console_prompt",
+      "rva": "0xede43",
+      "target": "w890_management_action"
+    },
+    {
+      "caller": "w890_management_action",
+      "rva": "0xf05df",
+      "target": "ap_set_password"
+    },
+    {
+      "caller": "w890_management_action",
+      "rva": "0xf063b",
+      "target": "ap_unlock"
+    },
+    {
+      "caller": "w890_provider_request",
+      "rva": "0xef0a9",
+      "target": "interact"
+    },
+    {
+      "caller": "w890_provider_manage",
+      "rva": "0xef0b9",
+      "target": "interact"
+    },
+    {
+      "caller": "w890_persist_record",
+      "rva": "0xebf43",
+      "target": "w890_read_record"
+    },
+    {
+      "caller": "w890_persist_record",
+      "rva": "0xec04a",
+      "target": "w890_read_record"
+    },
+    {
+      "caller": "n05_check",
+      "rva": "0xf4a4c",
+      "target": "w890_provider_request",
+      "provider_slot": 40
+    }
+  ],
+  "independent_variable": "AiTweakerPasswordW890V1",
+  "independent_variable_guid": "7aa1505b-ef11-4c41-9002-427f826903e6",
+  "stock_login_code_ranges_byte_equal": true,
+  "historical_in_memory_cap_sha256": "ff285c0d10fe75f5909f924c06e7062a9c3356814956fc764f631aa7c54b6c02",
+  "historical_cap_saved_by_build": false,
+  "historical_ovmf_load_unload_checks": 8,
+  "physical_sample": {
+    "origin": "original BIOS Boot Override",
+    "form": "0x2719",
+    "password_writes": 0,
+    "firmware_writes": 0
+  },
+  "verified_native_admin_binding": false,
+  "complete_native_password_menu_observed": false,
+  "executable_menu_readback": {
+    "resource_source": "recovered PE function with stock Forms and six synthetic token IDs",
+    "security_actions": [
+      "0xffd0",
+      "0xffd1",
+      "0xffd2"
+    ],
+    "generated_forms_bytes": 199508,
+    "generated_forms_sha256": "7226b74554c783dc8e631548e399879c0dc40171499397ac416cb0d076e8befd",
+    "native_policy_classification": {
+      "0x2712": 0,
+      "0x2713": 1,
+      "0x271d": 0
+    },
+    "asus_browser_started": false
+  },
+  "loader_replay": {
+    "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "checks": [
+      "actual OVMF LoadImage accepts composed original AMITSE PE",
+      "actual LoadedImage has exact expanded size",
+      "real loaded image satisfies fixed identity validator",
+      "actual functional aggregate unloads before any vendor entry executes",
+      "actual OVMF LoadImage accepts composed original AMITSE PE",
+      "actual LoadedImage has exact expanded size",
+      "real loaded image satisfies fixed identity validator",
+      "actual functional aggregate unloads before any vendor entry executes"
+    ],
+    "loads": 2,
+    "unloads": 2,
+    "aggregate_StartImage_calls": 0,
+    "native_menu_password_operations": 0
+  },
+  "selection_change": {
+    "compiler": "Zig 0.14.1",
+    "archived_source_reproduced": true,
+    "patched_observer_source_lf_sha256": "94433f047d5e738113780b6190ebec4a7a0b299799c619b6b2407476c3dbc9fb",
+    "observer_coff_bytes": 43385,
+    "archived_passes": 7,
+    "patched_passes": 15,
+    "cases": [
+      {
+        "name": "same selection survives repaint",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "other selected question denied at entry",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "ambiguous selection denied at entry",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "changed selected question revokes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "replaced Security page revokes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "replaced application revokes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "page index changed revokes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "ambiguous selection during dialog revokes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "observed loss cannot reactivate old ticket",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "unrelated ticket cannot revoke current ticket",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "inactive browser frame denied",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "unchanged selection writes one record and reads it back",
+        "archived": true,
+        "patched": true
+      },
+      {
+        "name": "selection lost in prewrite read makes zero writes",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "ticket loss persists until matching management leave",
+        "archived": false,
+        "patched": true
+      },
+      {
+        "name": "normal visit after matching leave",
+        "archived": true,
+        "patched": true
+      }
+    ],
+    "native_login_supplied": false,
+    "run_on_board": false
+  },
+  "historical_container_readback": {
+    "bytes": 67112960,
+    "sha256": "ff285c0d10fe75f5909f924c06e7062a9c3356814956fc764f631aa7c54b6c02",
+    "firmware_ids": [
+      {
+        "offset": "0x3e93e5c",
+        "project": "A5709",
+        "version": "0603"
+      }
+    ],
+    "setup_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+    "amitse_sha256": "81e5e3d2b340a67a28ce053b4a480eacc8c4840ff350cd4ec9d243829566b5e5",
+    "stock_signature_valid": false,
+    "firmware_key_certificate_valid": true,
+    "all_other_inner_ffs_preserved": 472,
+    "all_other_outer_ffs_preserved": 7,
+    "old_security_action_count_in_static_setup": 0,
+    "file_written": false,
+    "historical_capsule_matches_record": true
+  },
+  "starting_board_commit": "b7bd02e11177674d5ff7b0194dcb4c20521d1f5b",
+  "component_reruns": {
+    "change_library_sha256": "a4fa486f94aeeb4f6855003cda4574ba2c3b4fc05041b56dfdc0c5a8a4de5566",
+    "menu_flow_library_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+    "host_checks": 131,
+    "host_processes": 11,
+    "ovmf_assertions": 25,
+    "ovmf_boots": 2,
+    "lifecycle_host_assertions": 22,
+    "enroll_change_check_boots": [
+      48,
+      17,
+      13
+    ],
+    "private_writes_on_change_and_following_boot": [
+      1,
+      0
+    ],
+    "principal_and_page_source": "test program",
+    "core_assertions": 1844,
+    "compiled_historical_sources": [
+      "ui_integration08/bridges08.c",
+      "ui_integration08/navigation08.c",
+      "ui_integration08/observer08.c",
+      "observer_generation08/revision02/observer08r2.c",
+      "observer_generation08/revision03/observer08r3.c"
+    ]
+  },
+  "delivery": {
+    "patched_selection_source_compiled": true,
+    "new_change_only_cap": null,
+    "hardware_password_acceptance": "unobserved",
+    "usb_bios_flashback": "unobserved"
+  }
+}

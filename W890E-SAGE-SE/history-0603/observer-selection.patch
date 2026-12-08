@@ -1,0 +1,93 @@
+--- a/integration05/observer05.c
++++ b/integration05/observer05.c
+@@ -294,19 +294,64 @@
+  return control_identity(page,control,op,&length)&&u16((void *)(control+0x34))==27&&u64((void *)control)==s.tse.base+0x95620&&length==15&&op[0]==0x0c&&u16(op+6)==qid;
+ }
++static uintptr_t selected_management_control(uintptr_t page, uint16_t qid)
++{
++    uint32_t count = u32((void *)(page + 0x4c));
++    uintptr_t frames = u64((void *)(page + 0x50));
++    uintptr_t chosen = 0;
++    if (!count || count > 64 || !no_range(frames, 8u * count, NO_READ)) return 0;
++    for (uint32_t i = 0; i < count; ++i) {
++        uintptr_t frame = u64((void *)(frames + 8u * i));
++        if (!no_range(frame, 0x50, NO_READ)) return 0;
++        uint32_t entries = u32((void *)(frame + 0x3c));
++        uint32_t selected = u32((void *)(frame + 0x44));
++        if (entries > 4096) return 0;
++        if (selected >= entries) continue;
++        uintptr_t controls = u64((void *)(frame + 0x48));
++        if (!no_range(controls, 8u * entries, NO_READ)) return 0;
++        uintptr_t control = u64((void *)(controls + 8u * selected));
++        if (management_control(page, control, qid)) {
++            if (chosen) return 0;
++            chosen = control;
++        }
++    }
++    return chosen;
++}
+ int EA no_management_enter(void *unused,void *caller,CONFIG *config,UN action,uint16_t qid,uint8_t type,void *value,UN *request,uint64_t *ticket){
+- (void)unused;if(!s.published||s.manage.active||config!=s.config||action>1||type!=10||qid<0xffd0||qid>0xffd2||(uintptr_t)caller!=s.tse.base+0x3e4f0||!frame_active()||!identity_live(0)||!no_range((uintptr_t)value,2,NO_READ)||!no_range((uintptr_t)request,8,NO_WRITE)||!no_range((uintptr_t)ticket,8,NO_WRITE))return 0;
++ (void)unused;if(!s.published||s.manage.active||s.management_qid||config!=s.config||action>1||type!=10||qid<0xffd0||qid>0xffd2||(uintptr_t)caller!=s.tse.base+0x3e4f0||!frame_active()||!identity_live(0)||!no_range((uintptr_t)value,2,NO_READ)||!no_range((uintptr_t)request,8,NO_WRITE)||!no_range((uintptr_t)ticket,8,NO_WRITE))return 0;
+  if(readg(0xafeb8)!=action||!*((uint8_t *)(s.tse.base+0xafd88))||!*((uint8_t *)(s.tse.base+0xafff8)))return 0;
+  uintptr_t app,page;uint32_t index;if(!app_read(&app,&index,&page)||!page_identity(page,index)||u16((void *)(page+0x2a))!=0x271d)return 0;
+- /* Require the selected real control, not a caller-supplied question ID. */
+- uint32_t nf=u32((void *)(page+0x4c));uintptr_t fa=u64((void *)(page+0x50));unsigned found=0;uintptr_t chosen=0;
+- if(nf>64||!no_range(fa,8u*nf,NO_READ))return 0;
+- for(uint32_t i=0;i<nf;i++){uintptr_t f=u64((void *)(fa+8u*i));if(!no_range(f,0x50,NO_READ))return 0;uint32_t n=u32((void *)(f+0x3c)),sel=u32((void *)(f+0x44));uintptr_t ca=u64((void *)(f+0x48));if(n>4096||sel>=n)continue;if(!no_range(ca,8u*n,NO_READ))return 0;uintptr_t c=u64((void *)(ca+8u*sel));
+-  if(management_control(page,c,qid)){found++;chosen=c;}}
+- if(found!=1)return 0;mint(&s.manage,NO_MANAGE,chosen,(uintptr_t)caller);s.management_qid=qid;*ticket=s.manage.sequence;return 1;
+-}
+-int EA no_management_valid(void *unused,uint64_t ticket){(void)unused;if(!ticket||ticket!=s.manage.sequence||!ticket_valid(&s.manage)||!frame_active()||!identity_live(0))return 0;
+- uintptr_t app,page;uint32_t index;return app_read(&app,&index,&page)&&page_identity(page,index)&&u16((void *)(page+0x2a))==0x271d&&management_control(page,s.manage.object,s.management_qid);
+-}
+-void EA no_management_leave(void *unused,uint64_t ticket){(void)unused;if(ticket==s.manage.sequence)s.manage.active=0;}
++ uintptr_t chosen = selected_management_control(page, qid);
++ if (!chosen) return 0;
++ mint(&s.manage, NO_MANAGE, chosen, (uintptr_t)caller);
++ s.manage.app = app;
++ s.manage.page = page;
++ s.manage.index = index;
++ s.management_qid = qid;
++ *ticket = s.manage.sequence;
++ return 1;
++}
++int EA no_management_valid(void *unused, uint64_t ticket)
++{
++    (void)unused;
++    if (!ticket || ticket != s.manage.sequence) return 0;
++    uintptr_t app, page;
++    uint32_t index;
++    if (ticket_valid(&s.manage) && frame_active() && identity_live(0) &&
++        app_read(&app, &index, &page) && app == s.manage.app && page == s.manage.page &&
++        index == s.manage.index && page_identity(page, index) &&
++        u16((void *)(page + 0x2a)) == 0x271d && s.manage.object &&
++        selected_management_control(page, s.management_qid) == s.manage.object &&
++        ticket == s.manage.sequence && ticket_valid(&s.manage) && frame_active()) return 1;
++    if (ticket == s.manage.sequence) s.manage.active = 0;
++    return 0;
++}
++void EA no_management_leave(void *unused, uint64_t ticket)
++{
++    (void)unused;
++    if (ticket && ticket == s.manage.sequence) {
++        s.manage.active = 0;
++        s.management_qid = 0;
++    }
++}
+ static int EA host_profile(void){return s.initialized&&s.prepared&&!s.fault&&!s.ended;}
+ static int EA host_tpl(void){return tpl_application();}
+@@ -317,5 +362,12 @@
+  return operation==2&&s.pending_end&&(uintptr_t)caller==s.end_caller&&token==top()->token&&depth==s.begin_depth;
+ }
+-static int EA host_active(uint64_t token,uint32_t depth){return token&&token==s.provider_token&&depth==s.loops&&frame_active()&&identity_live(0);}
++static int EA host_active(uint64_t token, uint32_t depth)
++{
++    if (!token || token != s.provider_token || depth != s.loops) return 0;
++    /* Runtime02 uses this predicate after reading the old variable and
++     * immediately before SetVariable. Keep a revoked dialog scoped until leave. */
++    if (s.management_qid) return no_management_valid(0, s.manage.sequence);
++    return frame_active() && identity_live(0);
++}
+ static int EA host_authorize(void *caller,int operation,uint64_t token,uint32_t depth){
+  if(!host_active(token,depth))return 0;if(operation==-1&&callsite((uintptr_t)caller,NO_CALL_REQUEST))return 1;

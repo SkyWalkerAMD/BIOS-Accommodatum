@@ -1,5 +1,7 @@
 # ASUS Pro WS W890E-SAGE SE
 
+[0603 历史 AMITSE 与整包回读、Security 选中项修补及管理员接口缺项](history-0603/README.md)
+
 [0603 原厂 Security 启动注册、管理员认证来源及已有凭据的三次 OVMF 启动验证](owner-0603/README.md)
 
 [0603 Security 中修改已有 Ai Tweaker 密码的接入源码、单动作 HII 与验证结果](native-change-0603/README.md)

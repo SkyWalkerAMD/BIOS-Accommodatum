@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-08",
+  "target": {
+    "project": "A5709",
+    "version": "0603",
+    "board": "ASUS Pro WS W890E-SAGE SE"
+  },
+  "search": {
+    "root": "F:/OpenAI/Codex",
+    "enumerated_paths": 479056,
+    "file_bodies": 12662,
+    "se_extracted_bins": 6050,
+    "unique_containers": 1223,
+    "archive_members": 201267,
+    "bodies_examined": 616,
+    "nested_archive_depth_limit": 12,
+    "git_directories_on_disk": 14,
+    "extra_git_inputs": [
+      "independent full publication clone",
+      "unmapped historical bundle"
+    ],
+    "record_files_with_board_references": 418,
+    "large_distributions_separately_indexed": [
+      {
+        "file": "ghidra_12.2_PUBLIC_20261016.zip",
+        "members": 6823,
+        "matching_names": []
+      },
+      {
+        "file": "rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+        "members": 69,
+        "matching_names": []
+      },
+      {
+        "file": "ghidra-12.1.4.zip",
+        "members": 6695,
+        "matching_names": []
+      }
+    ],
+    "malformed_nested_Go_SDK_test_fixtures": 10,
+    "limits": "Content-directed search in readable local files and reachable remote refs. Excludes the current disposable work area, unrelated moving QA files and corrupt SDK test fixtures. Removed migration paths, missing historical conversation attachments and expired remote objects cannot establish the state of a physical board."
+  },
+  "remote": {
+    "SkyWalkerAMD/BIOS-Accommodatum": {
+      "board_commit": "b7bd02e11177674d5ff7b0194dcb4c20521d1f5b",
+      "searched_main": "7bcbe0b82ced0732c13f7a891b0fe957a9ab8b26",
+      "latest_verified_main_before_publication": "8ce4820ca39083efeb116eff575375eeccc2cd80",
+      "branches": [
+        "main"
+      ],
+      "tags": [],
+      "releases": [],
+      "intervening_change": "A5710 sibling only"
+    },
+    "SkyWalkerAMD/BIOS": {
+      "main": "fa406563c0691ab7157916f6c448d8871d846211",
+      "branches": [
+        "main"
+      ],
+      "release_tag": "local-bios-progress-20261115",
+      "tag_commit": "55c47ed4e4fe004a0347f5ef50abbd559d586684",
+      "assets": 9,
+      "matching_local_assets": [
+        {
+          "name": "W890E-SAGE-SE-latest-local-progress.zip",
+          "sha256": "3cbc2709f8e3869d65b0432fe1eefd97f185f3b9b674e5c5336580afe326128b",
+          "as_local": "local/BIOS-firmware/W890E-SAGE-SE-latest-local-progress.zip"
+        },
+        {
+          "name": "BIOS-latest-test-components.zip",
+          "sha256": "103f8332a8a5fddf9077dad639374b43c4604d842b492b5458d983e51e3dafa5",
+          "as_local": "local/BIOS-firmware/BIOS-latest-test-components.zip"
+        }
+      ]
+    },
+    "SkyWalkerAMD/BIOS-Parametrorum-Praedefinitorum": {
+      "main": "340c572702120decb30e8198423ef4d860664c21",
+      "branches": [
+        "main"
+      ],
+      "tags": [],
+      "releases": []
+    }
+  },
+  "recovered": {
+    "archive": "local/BIOS-private-current-evidence/W890E-SAGE-SE-current-context.zip",
+    "archive_sha256": "dc460c9deb7936632d72c36b23f386d178a0c3b9ba931b8059b00202d77a4e80",
+    "loader_member": "analysis/aitweaker_lock/lock_w890_sage/packaging05/loader_build/W890-PE-Loader.PACKAGING-ONLY.efi",
+    "loader_sha256": "29e4075e2928a4c332feaff14bc081abe571130f11fa3e07d4112074b5287c65",
+    "pe_file_offset": 3072,
+    "pe_bytes": 1073664,
+    "pe_sha256": "81e5e3d2b340a67a28ce053b4a480eacc8c4840ff350cd4ec9d243829566b5e5",
+    "archive_source_prefix": "analysis/aitweaker_lock/lock_w890_sage/",
+    "local_source": "local/BIOS/W890E-SAGE-SE/analysis/aitweaker_lock/lock_w890_sage",
+    "native_build_target": "integration05/build_aggregate.py",
+    "original_packaging_target": "packaging05/compose_aggregate.py",
+    "local_review_file": "local/tracks/W890E-SAGE-SE/review/history-0603/AMITSE.Static05.DEVELOPMENT.pe",
+    "public_binary_uploaded": false
+  },
+  "historical_A5709_0603_compositions": [
+    {
+      "origin": "analysis/aitweaker_lock/lock_w890_sage/packaging05/aggregate_runs/20261108_035330/fv_composition_test.json",
+      "container_sha256": "a34140ebd556665ea8b220ba4e3bde72c909842efe0a6e2fe12a1686759cd718",
+      "replacement_pe_sha256": "a0587135fb6c1296ccd702abd5a62dbacb38928ef989865f0c43d982828f7f45",
+      "saved_by_original_run": false,
+      "full_container_reproduced_this_session": false
+    },
+    {
+      "origin": "analysis/aitweaker_lock/lock_w890_sage/packaging05/aggregate_runs/20261108_035956/fv_composition_test.json",
+      "container_sha256": "2a999f8bc48cd70d6243e1a5694df3097096165f05a93b8f12a2689fc938e67d",
+      "replacement_pe_sha256": "ea2cd204278d60a033a22db4ad6cff1d326a0d94590f192cda085d6be4e4161f",
+      "saved_by_original_run": false,
+      "full_container_reproduced_this_session": false
+    },
+    {
+      "origin": "analysis/aitweaker_lock/lock_w890_sage/packaging05/aggregate_runs/20261108_043300/fv_composition_test.json",
+      "container_sha256": "ff285c0d10fe75f5909f924c06e7062a9c3356814956fc764f631aa7c54b6c02",
+      "replacement_pe_sha256": "81e5e3d2b340a67a28ce053b4a480eacc8c4840ff350cd4ec9d243829566b5e5",
+      "saved_by_original_run": false,
+      "full_container_reproduced_this_session": true
+    },
+    {
+      "origin": "analysis/aitweaker_lock/lock_w890_sage/packaging05/fv_composition_test.json",
+      "container_sha256": "c810dc438401c45da7c980f8daf93fb56a1a6f17b89465b6f9c6dd988914e491",
+      "replacement_pe_sha256": "6919e62d93af6f4a59b24e3cfef3ecdcd2a91dad3d8c0c813eb46470b420b62a",
+      "saved_by_original_run": false,
+      "full_container_reproduced_this_session": false
+    }
+  ],
+  "deduplicated_images": [
+    {
+      "origin_relative_to_F_OpenAI_Codex": "project/BIOS-Accommodatum/local/tracks/W890E-SAGE-SE/recovery/0603/A5709.CAP",
+      "classification": "factory SE CAP",
+      "bytes": 67112960,
+      "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+      "firmware_ids": [
+        {
+          "offset": "0x3e93e5c",
+          "project": "A5709",
+          "version": "0603"
+        }
+      ]
+    },
+    {
+      "origin_relative_to_F_OpenAI_Codex": "project/BIOS-Parametrorum-Praedefinitorum/work/asus-pro-ws-w890e-sage-se/unpacked/w.cap.dump/body.bin",
+      "classification": "exact SPI bytes of factory SE CAP at 0x1000",
+      "bytes": 67108864,
+      "sha256": "3cf839481486bd030e95546418b843d95535f597b06e694199daeb0ba65b2cee",
+      "firmware_ids": [
+        {
+          "offset": "0x3e92e5c",
+          "project": "A5709",
+          "version": "0603"
+        }
+      ]
+    },
+    {
+      "origin_relative_to_F_OpenAI_Codex": "project/BIOS-Parametrorum-Praedefinitorum/work/asus-pro-ws-w890e-sage-se/unpacked/w.cap.dump/0 Intel image/4 BIOS region/body.bin",
+      "classification": "exact BIOS region of factory SE CAP at 0x1001000",
+      "bytes": 50331648,
+      "sha256": "90e8d4720b4939205b3283ea6909f5594d7d689286994f644e34673ccb3e66e1",
+      "firmware_ids": [
+        {
+          "offset": "0x2e92e5c",
+          "project": "A5709",
+          "version": "0603"
+        }
+      ]
+    },
+    {
+      "origin_relative_to_F_OpenAI_Codex": "project/BIOS-Parametrorum-Praedefinitorum/bios_raw/asus-pro-ws-w890-sage/Pro-WS-W890-SAGE-ASUS-0603.CAP",
+      "classification": "factory sibling, internal board A5710",
+      "bytes": 67112960,
+      "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "firmware_ids": [
+        {
+          "offset": "0x3e9908c",
+          "project": "A5710",
+          "version": "0603"
+        }
+      ]
+    }
+  ],
+  "other_trace": {
+    "old_directory": "local/BIOS/W890E-SAGE-SE/analysis/workstation_20261008/W890_SAGE_0603",
+    "remaining_files": [
+      "embedded_server_structures.h",
+      "embedded_setup_structures.h"
+    ],
+    "other_SE_version_trace": "Pro-WS-W890E-SAGE-SE-ASUS-0507.ZIP (catalogue reference only)",
+    "stock_dxe_fragments": [
+      {
+        "sha256": "1ba6822d5c3bc1aec5ad206ff11f641ab1ad563e9a7b2536f2e386e29ef2ca90",
+        "offset_in_original_expanded_dxe_stream": 0
+      },
+      {
+        "sha256": "bc1204e9f305e3848928bd349e1b67d2f3a9660380d9bcf8773e286a922f1ed6",
+        "offset_in_original_expanded_dxe_stream": 16
+      },
+      {
+        "sha256": "bcc4d3cc698d1f7b2a369011549ead3bd52c0844c3721929f04cc04a45d47ca5",
+        "offset_in_original_expanded_dxe_stream": 136
+      }
+    ]
+  }
+}
