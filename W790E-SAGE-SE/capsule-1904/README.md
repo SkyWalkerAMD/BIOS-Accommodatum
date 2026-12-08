@@ -1,6 +1,6 @@
 # ASUS Pro WS W790E-SAGE SE · 1904 NATIVE12
 
-**交付状态为 INTERNAL-UNSIGNED，仅供离线审查和授权签署。** 从原厂 1904 和冻结源码编译、封装的 67,112,960 字节镜像，与基线 `d9b2a1f981331c1825c86e8dde7861cafa2fb940` 的公开审查镜像逐字节一致。本板的可刷写交付仍缺授权签发。两个独立密码动作已在同一个原生 Setup HII 句柄上动态读回。[审查镜像 ZIP](../W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip?raw=true) · [构建与签名结果](build-result.json) · [同句柄观测](../platform-1904/evidence/menu-update.json)
+**原始构建记录的状态为 INTERNAL-UNSIGNED。** 同一完整镜像已按本板文件名导出，交付状态为“FlashBack 实板测试候选，受理待测”。[候选 CAP 与两层验签结果](../flashback-1904/README.md) 从原厂 1904 和冻结源码编译、封装的 67,112,960 字节镜像，与基线 `d9b2a1f981331c1825c86e8dde7861cafa2fb940` 的公开审查镜像逐字节一致。固件内容签名失败，认证头签名通过。两个独立密码动作已在同一个原生 Setup HII 句柄上动态读回。[审查镜像 ZIP](../W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip?raw=true) · [构建与签名结果](build-result.json) · [同句柄观测](../platform-1904/evidence/menu-update.json)
 
 ## 更新入口与授权
 
@@ -51,7 +51,7 @@
 | 3 | 42 | 冷启动读回已清除状态，重新登记 C，启用第 4 代。 |
 | 4 | 54 | A、B 均被拒，C 可通过；有效记录与第 3 次关机后逐字节相同。 |
 
-**密码动作自身拒写**的改密和清除均已测。测试适配器对已存在的变量请求属性变更，OVMF 返回 EFI_INVALID_PARAMETER，原记录逐字节保留。**密码写入成功后普通设置 F10 保存失败**的原生场景仍待实板记录。按既有一页表分别填写动作返回值、F10 提示、普通设置值以及彻底断电后实际接受的口令代号。表头的 `b122…` 标识审查件，实测时另记授权签发的刷写件 SHA-256。[一页实板验收表 PDF](../native-path-1904/1904-board-acceptance.pdf)
+**密码动作自身拒写**的改密和清除均已测。测试适配器对已存在的变量请求属性变更，OVMF 返回 EFI_INVALID_PARAMETER，原记录逐字节保留。**密码写入成功后普通设置 F10 保存失败**的原生场景仍待实板记录。按既有一页表分别填写动作返回值、F10 提示、普通设置值以及彻底断电后实际接受的口令代号。实测时填写实际使用的 CAP 整包 SHA-256。[一页实板验收表 PDF](../native-path-1904/1904-board-acceptance.pdf)
 
 ## 本地复现
 

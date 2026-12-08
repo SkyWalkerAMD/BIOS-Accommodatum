@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BOARD = HERE.parent
 MANIFEST = HERE / "SHA256SUMS.txt"
-FOLDERS = ("platform-1904", "platform-2003", "platform-validation", "capsule-1904")
+FOLDERS = ("platform-1904", "platform-2003", "platform-validation", "capsule-1904", "flashback-1904")
 BASELINE_FILES = {
     "native-path-1904/1904-board-acceptance.pdf",
     "W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip",

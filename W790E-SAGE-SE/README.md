@@ -2,7 +2,7 @@
 
 | 版本 | 交付 | 验证状态 |
 | --- | --- | --- |
-| 1904 NATIVE12 | [完整内部未签名审查镜像](W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip?raw=true) · [构建、签署状态及原生菜单](capsule-1904/README.md) · [一页实板验收表](native-path-1904/1904-board-acceptance.pdf) | 源码重建与公开审查件逐字节一致。原生 Setup 同一 HII 句柄已读回两个密码动作，四次冷启动 238 项通过。固件内容签名失败，可刷写 CAP 待授权签发。 |
+| 1904 NATIVE12 | [PWW790SG.CAP 候选下载](flashback-1904/candidate/PWW790SG.CAP?raw=true) · [FlashBack 核对结果](flashback-1904/README.md) · [完整内部未签名审查镜像](W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip?raw=true) · [构建、签署状态及原生菜单](capsule-1904/README.md) · [一页实板验收表](native-path-1904/1904-board-acceptance.pdf) | 源码重建与公开审查件逐字节一致。原生 Setup 同一 HII 句柄已读回两个密码动作，四次冷启动 238 项通过。固件内容签名失败，认证头签名通过。FlashBack 实板测试候选，受理待测。 |
 | NATIVE13 | [RAMTEST09 EFI、NOFLASH ISO 和 Provider15](W790E-SAGE-SE-NATIVE13-TEST-COMPONENTS.zip?raw=true) | 三项测试组件的 SHA-256 已逐一核对。 |
 | 2003 原厂 | [原厂路径及板级测试](native-path-2003/README.md) · [移植评估](validation-20261208/stock-2003/README.md) | 已核对 Security 所有者、平台密码回调、F10 保存路由，三种 OVMF 环境均有可复现停点。2003 独立 Ai Tweaker 密码仍待移植。 |
 

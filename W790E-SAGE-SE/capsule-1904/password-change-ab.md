@@ -16,7 +16,7 @@ ACE 入口取自 `ace_menu_diagnosis/candidate06-menu/hii.c`，核心取自 `loc
 
 ## 实板记录
 
-由实板操作者使用授权签回的完整 CAP，以原厂 Administrator 身份进入 BIOS。A 表示已登记的独立密码，B 表示另一个有效的新密码。下表按顺序填写。每次验证口令均从已上锁的 Ai Tweaker 入口发起。上一次已获放行时，先退出整个 BIOS 再进入。口令只记 A/B 和结果。
+记录实际使用的 CAP 整包 SHA-256。FlashBack 受理并启动后，由实板操作者以原厂 Administrator 身份进入 BIOS。A 表示已登记的独立密码，B 表示另一个有效的新密码。下表按顺序填写。每次验证口令均从已上锁的 Ai Tweaker 入口发起。上一次已获放行时，先退出整个 BIOS 再进入。口令只记 A/B 和结果。
 
 | 顺序 | 管理员在 ASUS 浏览器中的操作 | 应观察到的结果 | 实板结果 |
 | --- | --- | --- | --- |
@@ -29,4 +29,4 @@ ACE 入口取自 `ace_menu_diagnosis/candidate06-menu/hii.c`，核心取自 `loc
 | 7 | 退出整个 BIOS 会话，重新进入并打开 Ai Tweaker | 要求重新认证。A 被拒，B 有效 | 待验 |
 | 8 | 正常关机、彻底断电后再开机，重新进入 BIOS 和 Ai Tweaker | 再次要求认证。A 被拒，B 有效 | 待验 |
 
-如果第 6 项成功后普通设置的 F10 保存报错，单列“改密成功／F10 保存失败”，再填第 7、8 项的 A/B 结果。尚未取得本板授权签回件。供签发方核对的 64 MiB 正文 SHA-256 为 `5820ff4c3ea10afc3aea68552477e0c2cb15d420959f0dcef21b9f955e93229b`。[正文、组件与两层签名的基线记录](build-result.json) · [原有一页实板验收表](../native-path-1904/1904-board-acceptance.pdf)
+如果第 6 项成功后普通设置的 F10 保存报错，单列“改密成功／F10 保存失败”，再填第 7、8 项的 A/B 结果。本次 [FlashBack 实板测试候选](../flashback-1904/README.md) 的 64 MiB 正文 SHA-256 为 `5820ff4c3ea10afc3aea68552477e0c2cb15d420959f0dcef21b9f955e93229b`。[正文、组件与两层签名的基线记录](build-result.json) · [原有一页实板验收表](../native-path-1904/1904-board-acceptance.pdf)

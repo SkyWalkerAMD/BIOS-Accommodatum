@@ -1,0 +1,75 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904 NATIVE12",
+  "file": "PWW790SG.CAP",
+  "status": "FlashBack 实板测试候选，受理待测",
+  "bytes": 67112960,
+  "sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "identical_to_review": true,
+  "stock_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "header_identical_to_stock": true,
+  "header_bytes": 4096,
+  "body_bytes": 67108864,
+  "body_sha256": "5820ff4c3ea10afc3aea68552477e0c2cb15d420959f0dcef21b9f955e93229b",
+  "rom_areas": 22,
+  "changed_rom_areas": [
+    13
+  ],
+  "PE_from_CAP": {
+    "Setup": {
+      "bytes": 1741760,
+      "sha256": "8639b4369648aaf87e21259a53efa5d2c32bf1dfc4567b4e2b7cb3ec94a2395a"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "620b83adfd75d77f40d7f6e65b1120af733c8fdea56e0b480efaa3feb70ab9df"
+    },
+    "Provider": {
+      "bytes": 38912,
+      "sha256": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305"
+    }
+  },
+  "menu_resources_from_CAP": {
+    "Setup_HII": {
+      "bytes": 1390161,
+      "sha256": "1f0a31e8582dbeabd4a2cc39500d2843e4b7cee0ed5b8b086bdbf5bd348f0cae",
+      "forms_sha256": "903e562377845097ed9adc842dc66fdb9e31196fe85108d959c5117eb4c2f67e",
+      "languages": [
+        "de-DE",
+        "en-US",
+        "es-ES",
+        "fr-FR",
+        "ja-JP",
+        "ko-KR",
+        "ru-RU",
+        "x-UEFI-AMI",
+        "zh-chs",
+        "zh-cht"
+      ]
+    },
+    "AMITSESetupData_FFS": {
+      "bytes": 110728,
+      "sha256": "8280691057a1f6c1f88aefb2ebed936a60b092b83e89549b5994c48f77b5e7ce",
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371"
+    }
+  },
+  "independent_extractor": "UEFIExtract NE A75",
+  "security_form": "0x271e",
+  "runtime_actions": {
+    "set_or_change": "0xffe0",
+    "clear": "0xffe1"
+  },
+  "signatures": {
+    "stock": {
+      "firmware_signature": true,
+      "certificate_signature": true
+    },
+    "candidate": {
+      "firmware_signature": false,
+      "certificate_signature": true
+    }
+  },
+  "flashback_acceptance": "not tested",
+  "board_boot": "not tested",
+  "administrator_change_in_ASUS_browser": "not tested"
+}
