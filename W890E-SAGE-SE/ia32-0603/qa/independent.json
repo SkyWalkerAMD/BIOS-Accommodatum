@@ -1,0 +1,106 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "producer_ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+  "stock_images": {
+    "TE": {
+      "ffs_bytes": 2754,
+      "ffs_sha256": "f5e930c95d339e3c8d1355a5e7cbab45b511c08d01373c19a074e89a2310fdd2",
+      "image_sha256": "42f76b5b6fe69453439830fc585fe36d4a1bfb69d6d7453ca4d891bdae57c80a",
+      "entry_rva": "0x359"
+    },
+    "PE32": {
+      "ffs_bytes": 3394,
+      "ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+      "image_sha256": "184ea776f8221e4267d1eed03a047b2c1ad224e589887e28d30ab79fcb1a2632",
+      "entry_rva": "0x359"
+    }
+  },
+  "base_and_control_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "positive_code_sha256": "9c23292e010c9ab8762703c1fddf20e5f2c5f07c6e7cf82ac0d7c559ab5d3193",
+  "reader_sha256": "617a0a9b3ef63314ad37e88358d074edcc854a0da71caa629bc6916b90237616",
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "reader_source_sha256": "16a521254daddc71f75fe554777e314b7cde30e6d01142a03cea86f9cae840ef",
+  "qemu_options": {
+    "-machine": "q35,accel=tcg",
+    "-cpu": "max",
+    "-m": "512",
+    "-smp": "1",
+    "-nic": "none",
+    "-display": "none",
+    "devices": [
+      "qemu-xhci,id=xhci",
+      "usb-storage,bus=xhci.0,drive=media,bootindex=1"
+    ]
+  },
+  "include_only_original_platform_pe32_ffs": true,
+  "trace_rva_meanings": {
+    "0x359": "PEIM entry",
+    "0x733": "producer entry",
+    "0x748": "target lookup missed",
+    "0x8ac": "CreateHob returned",
+    "0x8b8": "CreateHob success path",
+    "0x75c": "target payload initialization"
+  },
+  "cold_boots": {
+    "calibration": {
+      "load_and_ready_ppi": true,
+      "traced_target_path_rvas": null,
+      "shared_create_returns_before_target_producer": null,
+      "records_through_end": 83,
+      "bytes_through_end": 14880,
+      "target_count": 1,
+      "targets": [
+        {
+          "index": 74,
+          "hob_length": 936,
+          "after_guid_header_bytes": 912,
+          "after_guid_header_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+          "whole_hob_sha256": "a35ac73a7d01fadd4f3982b72f9e67809287c9240b8f49ef6f75bca062673221"
+        }
+      ],
+      "guest_measurements_agree_with_physical_ram": true
+    },
+    "control": {
+      "load_and_ready_ppi": false,
+      "traced_target_path_rvas": [],
+      "shared_create_returns_before_target_producer": 0,
+      "records_through_end": 76,
+      "bytes_through_end": 10000,
+      "target_count": 0,
+      "targets": [],
+      "guest_measurements_agree_with_physical_ram": true
+    },
+    "positive": {
+      "load_and_ready_ppi": true,
+      "traced_target_path_rvas": [
+        "0x359",
+        "0x733",
+        "0x748",
+        "0x8ac",
+        "0x8b8",
+        "0x75c"
+      ],
+      "shared_create_returns_before_target_producer": 5,
+      "records_through_end": 83,
+      "bytes_through_end": 14880,
+      "target_count": 1,
+      "targets": [
+        {
+          "index": 74,
+          "hob_length": 936,
+          "after_guid_header_bytes": 912,
+          "after_guid_header_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+          "whole_hob_sha256": "a35ac73a7d01fadd4f3982b72f9e67809287c9240b8f49ef6f75bca062673221"
+        }
+      ],
+      "guest_measurements_agree_with_physical_ram": true
+    }
+  },
+  "main_comparison": {
+    "sha256": "fdf7b7c9b66f5ac1401ca809abf0763ea7507f9e0744bcc5ae266d3d5b8ab190",
+    "matched_cold_boots": 4
+  }
+}

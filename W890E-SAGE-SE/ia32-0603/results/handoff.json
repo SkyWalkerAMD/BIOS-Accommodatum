@@ -1,0 +1,112 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "mixed_ovmf_package_sha256": "e73d3d1a8799f7f6fc16b73501d913edcdd86237556fbff30693e747e6dc262e",
+  "mixed_ovmf_code_sha256": "b157d97b1f69729514feb7f201d2cbe4957f23ab77920e361fe9f822ba49ca4c",
+  "cores": {
+    "pei_core": {
+      "ffs_guid": "52c05b14-0b98-496c-bc3b-04b50211d680",
+      "coff_machine": "0x14c",
+      "image_sha256": "d5f04f87a2f662d28b897982cae917c843ddca2afc616bca517aaedc659f3494",
+      "fv_offset": "0x80"
+    },
+    "dxe_core": {
+      "ffs_guid": "d6a2cb7f-6a18-4e2f-b43b-9920a733700a",
+      "coff_machine": "0x8664",
+      "image_sha256": "d33cf65ab8499d77ca75e049ea413c6f50c0e7acb869a8e32099e1772345d105",
+      "fv_offset": "0xe0090"
+    }
+  },
+  "stock_platform_peim_ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+  "stock_topology_dxe_ffs_sha256": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+  "topology_ram_fv_sha256": "c508582268e23c9aee038379d48d8587805da6eb29ded652c5428162ed53468d",
+  "observer_efi_sha256": "b4a0ba816c00bed7538c17db335b39f9ae4a8c816df81f53de1d47ed1f1a4b7d",
+  "qemu_exe_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "runs": {
+    "control": {
+      "test_code_sha256": "b157d97b1f69729514feb7f201d2cbe4957f23ab77920e361fe9f822ba49ca4c",
+      "starting_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "qemu_exit": 33,
+      "events": {
+        "before_hobs": "0000000000000000",
+        "before_hob_bytes": "0000000000000000",
+        "before_locate": "800000000000000e",
+        "before_handles": "0000000000000000",
+        "pi_pcd": "0000000000000000",
+        "entry_listener": "0000000000000000",
+        "process_fv": "0000000000000000",
+        "pe_readback": "0000000000000001",
+        "dispatch_status": "0000000000000000",
+        "stock_entry_begin": "0000000000000001",
+        "stock_entry_end": "0000000000000001",
+        "install_notifications": "0000000000000000",
+        "notifications_during_stock_entry": "0000000000000000",
+        "stock_begin_order": "0000000000000001",
+        "install_order": "0000000000000000",
+        "stock_end_order": "0000000000000002",
+        "resident_stock_from_input_fv": "0000000000000000",
+        "after_hobs": "0000000000000000",
+        "after_hob_bytes": "0000000000000000",
+        "after_locate": "800000000000000e",
+        "after_handles": "0000000000000000",
+        "complete": "0000000000000001"
+      },
+      "complete": true,
+      "pei_execution": {
+        "stock_instruction_bundle_matched": false,
+        "executed_checkpoints": []
+      }
+    },
+    "with_producer": {
+      "test_code_sha256": "c0b5413c72083e5633b0a3beb3104471428eb332ba11d3b64d2a544d13c795c5",
+      "starting_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "qemu_exit": 33,
+      "events": {
+        "before_hobs": "0000000000000001",
+        "before_hob_bytes": "0000000000000390",
+        "before_hob_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+        "before_locate": "800000000000000e",
+        "before_handles": "0000000000000000",
+        "pi_pcd": "0000000000000000",
+        "entry_listener": "0000000000000000",
+        "process_fv": "0000000000000000",
+        "pe_readback": "0000000000000001",
+        "dispatch_status": "0000000000000000",
+        "stock_entry_begin": "0000000000000001",
+        "stock_entry_end": "0000000000000001",
+        "install_notifications": "0000000000000001",
+        "notifications_during_stock_entry": "0000000000000001",
+        "stock_begin_order": "0000000000000001",
+        "install_order": "0000000000000002",
+        "stock_end_order": "0000000000000003",
+        "resident_stock_from_input_fv": "0000000000000001",
+        "after_hobs": "0000000000000001",
+        "after_hob_bytes": "0000000000000390",
+        "after_hob_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+        "after_locate": "0000000000000000",
+        "after_handles": "0000000000000001",
+        "separate_storage": "0000000000000001",
+        "compared_bytes": "0000000000000390",
+        "payload_matches": "0000000000000001",
+        "protocol_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3",
+        "complete": "0000000000000001"
+      },
+      "complete": true,
+      "pei_execution": {
+        "stock_instruction_bundle_matched": true,
+        "executed_checkpoints": [
+          "stock_peim_entry",
+          "entry_first_call",
+          "conditional_producer",
+          "call_guid_hob_builder",
+          "create_guid_hob_service",
+          "use_new_hob_header",
+          "returned_to_target_producer",
+          "entry_calls_marker_installer",
+          "install_marker_ppi_service"
+        ]
+      }
+    }
+  }
+}

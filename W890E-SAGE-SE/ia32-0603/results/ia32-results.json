@@ -1,0 +1,192 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "bios_version": "0603",
+  "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "hob_guid": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+  "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "qemu_exe_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "zig": "0.14.1",
+  "machine": "q35,accel=tcg",
+  "cpu": "max",
+  "ram_mib": 512,
+  "vcpus": 1,
+  "source_ia32_code_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "stock_components": {
+    "pe32": {
+      "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "cap_offset": "0x3e9ba38",
+      "ffs_bytes": 3394,
+      "ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+      "image_bytes": 3328,
+      "image_sha256": "184ea776f8221e4267d1eed03a047b2c1ad224e589887e28d30ab79fcb1a2632",
+      "image_format": "PE32",
+      "entry_rva": "0x359",
+      "depex_sha256": "d1608e8848bb9982936f1ab079f94abd03780cf44cb5f7b64b97ba558a45ebc6",
+      "required_ppis": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      ]
+    },
+    "te": {
+      "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "cap_offset": "0x3b12f78",
+      "ffs_bytes": 2754,
+      "ffs_sha256": "f5e930c95d339e3c8d1355a5e7cbab45b511c08d01373c19a074e89a2310fdd2",
+      "image_bytes": 2672,
+      "image_sha256": "42f76b5b6fe69453439830fc585fe36d4a1bfb69d6d7453ca4d891bdae57c80a",
+      "image_format": "TE",
+      "entry_rva": "0x359",
+      "depex_sha256": "b3f29ff02afaa3158dda5016d52a29a607f4422f8d98713c91731442628c6b45",
+      "required_ppis": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "999e699c-b013-475e-b17b-f3a8ae5c4875"
+      ]
+    }
+  },
+  "fixtures": {
+    "control": {
+      "code_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+      "byte_identical_to_original_code": true,
+      "added_ffs_sha256": [],
+      "final_decompressed_pei_ffs_verified": true
+    },
+    "stock": {
+      "code_sha256": "9c23292e010c9ab8762703c1fddf20e5f2c5f07c6e7cf82ac0d7c559ab5d3193",
+      "byte_identical_to_original_code": false,
+      "added_ffs_sha256": [
+        "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435"
+      ],
+      "final_decompressed_pei_ffs_verified": true
+    }
+  },
+  "reader": {
+    "name": "W890E-HobReader-IA32.QEMU_ONLY.efi",
+    "bytes": 6656,
+    "sha256": "617a0a9b3ef63314ad37e88358d074edcc854a0da71caa629bc6916b90237616"
+  },
+  "runs": [
+    {
+      "name": "control-1",
+      "condition": "control",
+      "index": 1,
+      "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "code_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+      "pei": {
+        "producer_ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+        "dependency_ppi_guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "producer_marker_ppi_guid": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "observed_loads": [],
+        "ready_ppi_install_count": 0,
+        "producer_entry_return_status": null
+      },
+      "hob_list": {
+        "through_end": true,
+        "hob_count": 76,
+        "through_end_bytes": 10000,
+        "matches": [],
+        "qmp_readback_agrees": true
+      }
+    },
+    {
+      "name": "stock-1",
+      "condition": "stock",
+      "index": 1,
+      "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "code_sha256": "9c23292e010c9ab8762703c1fddf20e5f2c5f07c6e7cf82ac0d7c559ab5d3193",
+      "pei": {
+        "producer_ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+        "dependency_ppi_guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "producer_marker_ppi_guid": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "observed_loads": [
+          {
+            "load_reported": true,
+            "entry_rva": "0x359",
+            "entry_rva_matches_original": true,
+            "dependency_install_precedes_loader": true,
+            "ready_ppi_installed_after_entry_record_before_next_peim": true,
+            "subsequent_peim_loader_seen": true
+          }
+        ],
+        "ready_ppi_install_count": 1,
+        "producer_entry_return_status": null
+      },
+      "hob_list": {
+        "through_end": true,
+        "hob_count": 83,
+        "through_end_bytes": 14880,
+        "matches": [
+          {
+            "index": 0,
+            "pi_hob_length": 936,
+            "post_header_bytes": 912,
+            "post_header_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3"
+          }
+        ],
+        "qmp_readback_agrees": true
+      }
+    },
+    {
+      "name": "control-2",
+      "condition": "control",
+      "index": 2,
+      "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "code_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+      "pei": {
+        "producer_ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+        "dependency_ppi_guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "producer_marker_ppi_guid": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "observed_loads": [],
+        "ready_ppi_install_count": 0,
+        "producer_entry_return_status": null
+      },
+      "hob_list": {
+        "through_end": true,
+        "hob_count": 76,
+        "through_end_bytes": 10000,
+        "matches": [],
+        "qmp_readback_agrees": true
+      }
+    },
+    {
+      "name": "stock-2",
+      "condition": "stock",
+      "index": 2,
+      "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "code_sha256": "9c23292e010c9ab8762703c1fddf20e5f2c5f07c6e7cf82ac0d7c559ab5d3193",
+      "pei": {
+        "producer_ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+        "dependency_ppi_guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "producer_marker_ppi_guid": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "observed_loads": [
+          {
+            "load_reported": true,
+            "entry_rva": "0x359",
+            "entry_rva_matches_original": true,
+            "dependency_install_precedes_loader": true,
+            "ready_ppi_installed_after_entry_record_before_next_peim": true,
+            "subsequent_peim_loader_seen": true
+          }
+        ],
+        "ready_ppi_install_count": 1,
+        "producer_entry_return_status": null
+      },
+      "hob_list": {
+        "through_end": true,
+        "hob_count": 83,
+        "through_end_bytes": 14880,
+        "matches": [
+          {
+            "index": 0,
+            "pi_hob_length": 936,
+            "post_header_bytes": 912,
+            "post_header_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3"
+          }
+        ],
+        "qmp_readback_agrees": true
+      }
+    }
+  ],
+  "repeated_target_records_identical": true,
+  "control_and_stock_dispatch_witnesses_match": true,
+  "single_repeated_measured_target_available": true
+}

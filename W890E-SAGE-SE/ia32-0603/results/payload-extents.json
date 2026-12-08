@@ -1,0 +1,47 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "bios_version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "hob_guid": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+  "original_pe32_allocation": {
+    "ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+    "image_sha256": "184ea776f8221e4267d1eed03a047b2c1ad224e589887e28d30ab79fcb1a2632",
+    "entry_rva": "0x359",
+    "data_size_operand_rva": "0x749",
+    "guid_hob_header_bytes": 24,
+    "requested_payload_bytes": 912,
+    "requested_hob_bytes": 936
+  },
+  "cold_boots": [
+    {
+      "cold_boot": "control-1",
+      "target_count": 0,
+      "instances": []
+    },
+    {
+      "cold_boot": "stock-1",
+      "target_count": 1,
+      "instances": [
+        {
+          "effective_payload_bytes": 912,
+          "effective_payload_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3"
+        }
+      ]
+    },
+    {
+      "cold_boot": "control-2",
+      "target_count": 0,
+      "instances": []
+    },
+    {
+      "cold_boot": "stock-2",
+      "target_count": 1,
+      "instances": [
+        {
+          "effective_payload_bytes": 912,
+          "effective_payload_sha256": "8e397cc2720dd5dd05d9fe174b94d1d8aed05b11ffb95ae881043886854a4cb3"
+        }
+      ]
+    }
+  ]
+}
