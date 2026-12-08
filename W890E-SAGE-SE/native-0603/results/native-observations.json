@@ -1,0 +1,36 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "topology_hob": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+  "topology_hob_matches": 0,
+  "original_topology_start_image": "0x800000000000000e (EFI_NOT_FOUND)",
+  "setup_depex_present": 7,
+  "setup_depex_total": 9,
+  "setup_missing_protocols": [
+    "fd480a76-b134-4ef7-adfe-b0e054639807",
+    "83e72b1e-6842-407c-96c3-6bdee8255034"
+  ],
+  "original_setup_image_hii_resource_bytes": 1779284,
+  "setup_entry_observed": false,
+  "last_snapshot_native_setup_hii_lists": 0,
+  "last_snapshot_native_setup_callback_owners": 0,
+  "native_send_form_called_by_probe": false,
+  "native_browser_attempts": [
+    {
+      "mode": "browser",
+      "host_deadline_seconds": 45,
+      "samples_in_stock_amitse": 3,
+      "dispatch_return_observed": false,
+      "screen_sha256": "e1f50448bbcf579a3d85ceb38eed17ec9d2b206e9e8053db649b21074b6ccae8"
+    },
+    {
+      "mode": "combined",
+      "host_deadline_seconds": 45,
+      "samples_in_stock_amitse": 3,
+      "dispatch_return_observed": false,
+      "screen_sha256": "e1f50448bbcf579a3d85ceb38eed17ec9d2b206e9e8053db649b21074b6ccae8"
+    }
+  ],
+  "native_menu_acceptance": "not reached"
+}

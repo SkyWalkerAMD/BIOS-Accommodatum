@@ -1,0 +1,124 @@
+{
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "evidence": "static declarations read from hash-verified stock Setup HII forms and en-US strings",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "setup_ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+  "setup_pe_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+  "amitse_ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+  "amitse_pe_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+  "setup_formset_guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "hii_package_list_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+  "forms_sha256": "0111abd4e9914a32b865fc95af15990687a9d05f984df533c30e028e38cbba2f",
+  "forms_opcode_counts": {
+    "REFRESH": 0,
+    "SECURITY": 0,
+    "REFRESH_ID": 0
+  },
+  "native_references": [
+    {
+      "from": "0x2710",
+      "to": "0x2713",
+      "title": "Ai Tweaker",
+      "conditions": [],
+      "question_id": "0x0003",
+      "question_flags": "0x00",
+      "callback": false
+    },
+    {
+      "from": "0x2712",
+      "to": "0x271d",
+      "title": "Security",
+      "conditions": [],
+      "question_id": "0x0012",
+      "question_flags": "0x00",
+      "callback": false
+    }
+  ],
+  "main_access_level_text": [
+    {
+      "label": "User",
+      "title": "Access Level",
+      "conditions": [
+        "SUPPRESS_IF"
+      ]
+    },
+    {
+      "label": "Administrator",
+      "title": "Access Level",
+      "conditions": [
+        "SUPPRESS_IF"
+      ]
+    }
+  ],
+  "security_platform_controls": [
+    {
+      "opcode": "ACTION",
+      "title": "Administrator Password",
+      "conditions": [
+        "SUPPRESS_IF",
+        "SUPPRESS_IF",
+        "SUPPRESS_IF"
+      ],
+      "question_id": "0x271e",
+      "question_flags": "0x04",
+      "callback": true
+    },
+    {
+      "opcode": "ACTION",
+      "title": "User Password",
+      "conditions": [
+        "SUPPRESS_IF",
+        "SUPPRESS_IF"
+      ],
+      "question_id": "0x271f",
+      "question_flags": "0x04",
+      "callback": true
+    },
+    {
+      "opcode": "PASSWORD",
+      "title": "Administrator Password",
+      "conditions": [
+        "GRAY_OUT_IF"
+      ],
+      "question_id": "0x0017",
+      "question_flags": "0x00",
+      "callback": false
+    },
+    {
+      "opcode": "PASSWORD",
+      "title": "User Password",
+      "conditions": [],
+      "question_id": "0x0018",
+      "question_flags": "0x00",
+      "callback": false
+    }
+  ],
+  "ai_tweaker_setting": {
+    "form": "0x2713",
+    "opcode": "ONE_OF",
+    "options": [
+      {
+        "label": "Auto - Lets BIOS Optimize",
+        "value": 0
+      },
+      {
+        "label": "Disabled - Enforce All limits",
+        "value": 1
+      },
+      {
+        "label": "Enabled - Remove All limits",
+        "value": 2
+      },
+      {
+        "label": "Enabled \u2013 Remove All limits (90\u00b0C)",
+        "value": 3
+      }
+    ],
+    "title": "ASUS MultiCore Enhancement",
+    "conditions": [],
+    "question_id": "0x2c28",
+    "question_flags": "0x14",
+    "callback": true
+  }
+}

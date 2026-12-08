@@ -1,0 +1,59 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "bios_region": {
+    "spi_offset": 16777216,
+    "bytes": 50331648,
+    "sha256": "90e8d4720b4939205b3283ea6909f5594d7d689286994f644e34673ccb3e66e1"
+  },
+  "machine": "q35,accel=tcg",
+  "cpu": "max,vendor=GenuineIntel",
+  "vcpus": 1,
+  "qemu": {
+    "micro": 0,
+    "minor": 1,
+    "major": 11
+  },
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "samples": [
+    {
+      "sample": "reset",
+      "linear_pc": "0xfffffff0",
+      "stock_sec_te": false,
+      "stock_bytes_match": true,
+      "branch_to_same_instruction": false
+    },
+    {
+      "sample": "after_resume_1",
+      "linear_pc": "0xffe1ced2",
+      "stock_sec_te": true,
+      "stock_bytes_match": true,
+      "branch_to_same_instruction": true,
+      "qemu_status_before_sampling": "running"
+    },
+    {
+      "sample": "after_resume_2",
+      "linear_pc": "0xffe1ced2",
+      "stock_sec_te": true,
+      "stock_bytes_match": true,
+      "branch_to_same_instruction": true,
+      "qemu_status_before_sampling": "running"
+    },
+    {
+      "sample": "after_resume_3",
+      "linear_pc": "0xffe1ced2",
+      "stock_sec_te": true,
+      "stock_bytes_match": true,
+      "branch_to_same_instruction": true,
+      "qemu_status_before_sampling": "running"
+    }
+  ],
+  "sec_file_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+  "outcome": "BLOCKED_IN_STOCK_SEC",
+  "efi_status": null,
+  "ovmf_used": false,
+  "setup_entry_observed": false,
+  "browser_ui_observed": false,
+  "physical_hardware": false
+}

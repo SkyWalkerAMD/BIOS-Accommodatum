@@ -1,0 +1,145 @@
+{
+  "scope": "compiled menu DLL and test browser caller",
+  "baseline_commit": "d1918d4b5340c6c2a92ad78ef45be4500ef7d583",
+  "dll_sha256": "ffbabda609cfd05d65eb33bd16c631bc014551f7b84bde6438c8ce8b7c748e40",
+  "protected_question": "0x2c28",
+  "fresh_processes": 3,
+  "native_asus_render_observed": false,
+  "native_asus_input_dispatch_observed": false,
+  "visits": [
+    {
+      "case": "cold_unenrolled",
+      "events": [
+        "test.open_attempt",
+        "fixture.notice_acknowledged",
+        "dll.open.denied",
+        "dll.render_check.denied",
+        "test.input_attempt",
+        "dll.callback.denied"
+      ],
+      "test_draws": 0,
+      "test_input_dispatches": 0
+    },
+    {
+      "case": "cold_incorrect",
+      "events": [
+        "test.open_attempt",
+        "fixture.credential_submitted",
+        "dll.open.denied",
+        "dll.render_check.denied",
+        "test.input_attempt",
+        "dll.callback.denied"
+      ],
+      "test_draws": 0,
+      "test_input_dispatches": 0
+    },
+    {
+      "case": "correct",
+      "events": [
+        "test.open_attempt",
+        "fixture.credential_submitted",
+        "dll.open.allowed",
+        "dll.render_check.allowed",
+        "test.first_paint",
+        "test.input_attempt",
+        "test.input_handler",
+        "dll.callback.allowed"
+      ],
+      "test_draws": 1,
+      "test_input_dispatches": 1
+    },
+    {
+      "case": "same_visit_repaint",
+      "events": [
+        "test.same_page_repaint",
+        "dll.render_check.allowed",
+        "test.repaint",
+        "test.input_attempt",
+        "test.input_handler",
+        "dll.callback.allowed"
+      ],
+      "test_draws": 1,
+      "test_input_dispatches": 1
+    },
+    {
+      "case": "after_leaving",
+      "events": [
+        "test.leave_for_main",
+        "dll.main_open.allowed",
+        "dll.render_check.denied",
+        "test.input_attempt",
+        "dll.callback.denied"
+      ],
+      "test_draws": 0,
+      "test_input_dispatches": 0
+    },
+    {
+      "case": "reenter_incorrect",
+      "events": [
+        "test.open_attempt",
+        "fixture.credential_submitted",
+        "dll.open.denied",
+        "dll.render_check.denied",
+        "test.input_attempt",
+        "dll.callback.denied"
+      ],
+      "test_draws": 0,
+      "test_input_dispatches": 0
+    },
+    {
+      "case": "reenter_correct",
+      "events": [
+        "test.open_attempt",
+        "fixture.credential_submitted",
+        "dll.open.allowed",
+        "dll.render_check.allowed",
+        "test.first_paint",
+        "test.input_attempt",
+        "test.input_handler",
+        "dll.callback.allowed"
+      ],
+      "test_draws": 1,
+      "test_input_dispatches": 1
+    },
+    {
+      "case": "previous_visit_after_refresh",
+      "events": [
+        "test.package_refresh",
+        "dll.render_check.denied",
+        "test.input_attempt",
+        "dll.callback.denied"
+      ],
+      "test_draws": 0,
+      "test_input_dispatches": 0
+    },
+    {
+      "case": "refreshed_reentry",
+      "events": [
+        "test.open_attempt",
+        "fixture.credential_submitted",
+        "dll.open.allowed",
+        "dll.render_check.allowed",
+        "test.first_paint",
+        "test.input_attempt",
+        "test.input_handler",
+        "dll.callback.allowed"
+      ],
+      "test_draws": 1,
+      "test_input_dispatches": 1
+    },
+    {
+      "case": "cold_cleared",
+      "events": [
+        "test.open_attempt",
+        "dll.open.allowed",
+        "dll.render_check.allowed",
+        "test.first_paint",
+        "test.input_attempt",
+        "test.input_handler",
+        "dll.callback.allowed"
+      ],
+      "test_draws": 1,
+      "test_input_dispatches": 1
+    }
+  ]
+}

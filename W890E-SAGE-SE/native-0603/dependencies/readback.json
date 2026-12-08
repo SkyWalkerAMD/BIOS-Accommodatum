@@ -1,0 +1,250 @@
+{
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "scope": "readback of original FFS and nested sections",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "files": {
+    "setup": {
+      "guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "type": "DXE_DRIVER",
+      "bytes": 2137810,
+      "sha256": "ed9667b836c6853e22dcc0a9bf26205dba39f2c25f08d3c4f65152f938ae1cae",
+      "sections": [
+        [
+          "DXE_DEPEX"
+        ],
+        [
+          "PE32"
+        ],
+        [
+          "VERSION"
+        ]
+      ],
+      "depex": {
+        "condition": "all_listed_protocols",
+        "required": [
+          {
+            "guid": "6441f818-6362-4e44-b570-7dba31dd2453",
+            "name": "EFI_VARIABLE_WRITE_ARCH_PROTOCOL"
+          },
+          {
+            "guid": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+            "name": "EFI_VARIABLE_ARCH_PROTOCOL"
+          },
+          {
+            "guid": "fd480a76-b134-4ef7-adfe-b0e054639807",
+            "name": "OEM interface fd480a76"
+          },
+          {
+            "guid": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+            "name": "EFI_PCD_PROTOCOL"
+          },
+          {
+            "guid": "83e72b1e-6842-407c-96c3-6bdee8255034",
+            "name": "OEM interface 83e72b1e"
+          },
+          {
+            "guid": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+            "name": "EFI_HII_STRING_PROTOCOL"
+          },
+          {
+            "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+            "name": "EFI_HII_DATABASE_PROTOCOL"
+          },
+          {
+            "guid": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+            "name": "EFI_HII_CONFIG_ROUTING_PROTOCOL"
+          },
+          {
+            "guid": "3152bca5-eade-433d-862e-c01cdc291f44",
+            "name": "EFI_RNG_PROTOCOL"
+          }
+        ],
+        "postfix": [
+          "PUSH 6441f818-6362-4e44-b570-7dba31dd2453",
+          "PUSH 1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "PUSH fd480a76-b134-4ef7-adfe-b0e054639807",
+          "PUSH 13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "PUSH 83e72b1e-6842-407c-96c3-6bdee8255034",
+          "PUSH 0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "PUSH ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "PUSH 587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "PUSH 3152bca5-eade-433d-862e-c01cdc291f44",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "AND",
+          "END"
+        ],
+        "bytes": 162,
+        "sha256": "d12a82a87a03e18907763fa95c2fce2e14849cc40c49b3706eff5e2ac93ab36d"
+      },
+      "pe": {
+        "bytes": 2137600,
+        "sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+        "oem_guid_literals": [
+          "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "fd480a76-b134-4ef7-adfe-b0e054639807"
+        ]
+      }
+    },
+    "amitse": {
+      "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "type": "DXE_DRIVER",
+      "bytes": 313240,
+      "sha256": "63da8234d42a672411081b14a9e898407d0f17f5bd1f135030515629a176a082",
+      "sections": [
+        [
+          "GUID_DEFINED_LZMA"
+        ],
+        [
+          "GUID_DEFINED_LZMA",
+          "PE32"
+        ],
+        [
+          "GUID_DEFINED_LZMA",
+          "USER_INTERFACE"
+        ]
+      ],
+      "pe": {
+        "bytes": 898560,
+        "sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+        "oem_guid_literals": [
+          "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "fd480a76-b134-4ef7-adfe-b0e054639807"
+        ]
+      },
+      "ui_name": "AMITSE",
+      "depex": {
+        "condition": "implicit_all_required_architectural_protocols"
+      }
+    },
+    "setup_data": {
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+      "type": "FREEFORM",
+      "bytes": 99765,
+      "sha256": "e4b9b58170fa2f3a7705c89826846ec4b112cc457a4ab558cefb6704d62c27e2",
+      "sections": [
+        [
+          "GUID_DEFINED_LZMA"
+        ],
+        [
+          "GUID_DEFINED_LZMA",
+          "FREEFORM_SUBTYPE_GUID"
+        ],
+        [
+          "GUID_DEFINED_LZMA",
+          "USER_INTERFACE"
+        ]
+      ],
+      "ui_name": "AMITSESetupData",
+      "depex": {
+        "condition": "not_a_driver"
+      }
+    },
+    "platform_topology": {
+      "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "type": "DXE_DRIVER",
+      "bytes": 3650,
+      "sha256": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+      "sections": [
+        [
+          "DXE_DEPEX"
+        ],
+        [
+          "PE32"
+        ],
+        [
+          "VERSION"
+        ]
+      ],
+      "depex": {
+        "condition": "all_listed_protocols",
+        "required": [
+          {
+            "guid": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+            "name": "EFI_PCD_PROTOCOL"
+          }
+        ],
+        "postfix": [
+          "PUSH 13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "END"
+        ],
+        "bytes": 18,
+        "sha256": "0022af439073edb110be200c19f758b076f4c818405aa7254cbe64cf48498a99"
+      },
+      "pe": {
+        "bytes": 3584,
+        "sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+        "oem_guid_literals": [
+          "83e72b1e-6842-407c-96c3-6bdee8255034"
+        ]
+      },
+      "provider_evidence": {
+        "scope": "static original x64 path",
+        "configuration_table": "7739f24c-93d7-11d4-9a3a-0090273fc14d",
+        "guid_extension_hob": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+        "on_end_without_matching_hob": "EFI_NOT_FOUND",
+        "publication_call": "EFI_BOOT_SERVICES.InstallProtocolInterface",
+        "published_guid_operand": "83e72b1e-6842-407c-96c3-6bdee8255034"
+      }
+    },
+    "platform_registers": {
+      "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "type": "DXE_DRIVER",
+      "bytes": 28242,
+      "sha256": "e2368d2e7d9597d74648251beac5359276bbc4dc30eee38449cadf3a8085696c",
+      "sections": [
+        [
+          "DXE_DEPEX"
+        ],
+        [
+          "PE32"
+        ],
+        [
+          "VERSION"
+        ]
+      ],
+      "depex": {
+        "condition": "all_listed_protocols",
+        "required": [
+          {
+            "guid": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+            "name": "EFI_PCD_PROTOCOL"
+          },
+          {
+            "guid": "83e72b1e-6842-407c-96c3-6bdee8255034",
+            "name": "OEM interface 83e72b1e"
+          }
+        ],
+        "postfix": [
+          "PUSH 13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "PUSH 83e72b1e-6842-407c-96c3-6bdee8255034",
+          "AND",
+          "END"
+        ],
+        "bytes": 36,
+        "sha256": "3a995da9c0a2d55b13e38396c9491c4bc5d919f76fe183108592b0a5f9e4e779"
+      },
+      "pe": {
+        "bytes": 28160,
+        "sha256": "95324979d17d30acd7160f093151d99aae768e348c39e33059ccf09b36e8cd76",
+        "oem_guid_literals": [
+          "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "fd480a76-b134-4ef7-adfe-b0e054639807"
+        ]
+      },
+      "provider_evidence": {
+        "scope": "static original x64 path",
+        "lookup_call": "EFI_BOOT_SERVICES.LocateProtocol",
+        "lookup_guid_operand": "83e72b1e-6842-407c-96c3-6bdee8255034",
+        "publication_call": "EFI_BOOT_SERVICES.InstallMultipleProtocolInterfaces",
+        "published_guid_operand": "fd480a76-b134-4ef7-adfe-b0e054639807"
+      }
+    }
+  }
+}

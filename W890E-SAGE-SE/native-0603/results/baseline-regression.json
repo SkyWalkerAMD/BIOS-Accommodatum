@@ -1,0 +1,47 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "stock_version": "0603",
+  "baseline_commit": "d1918d4b5340c6c2a92ad78ef45be4500ef7d583",
+  "baseline_manifest_sha256": "76caf6b1ce0ef4f01a2363f36563301e31431ae8a19ed9f8c3cd0579b28eb60b",
+  "verified_manifest_entries": 83,
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "result": "PASS",
+  "compiled_x64_objects": 5,
+  "core_assertions": 1844,
+  "management04_publication_cases": 13,
+  "host_assertions": 393,
+  "fresh_host_processes": 20,
+  "ovmf_assertions": 182,
+  "ovmf_cold_boots": [
+    {
+      "phase": "enroll",
+      "checks": 48
+    },
+    {
+      "phase": "old_after_interruption",
+      "checks": 29
+    },
+    {
+      "phase": "new_after_change",
+      "checks": 37
+    },
+    {
+      "phase": "committed_before_readback",
+      "checks": 36
+    },
+    {
+      "phase": "cleared",
+      "checks": 32
+    }
+  ],
+  "ovmf_vars_chain_verified": true,
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "rebuilt_sha256": {
+    "W890MenuFlow0603.lib": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+    "W890MenuFlow.QEMU_ONLY.efi": "03c980909a2440a53561a1c9aa04f14b4c9c3aa90639bab2c4d970c7e6d6d70d"
+  },
+  "native_asus_setup_executed_in_this_regression": false,
+  "platform_authority_and_browser_navigation_in_this_regression": "test fixture"
+}

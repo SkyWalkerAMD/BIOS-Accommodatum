@@ -1,0 +1,2346 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "baseline": "d1918d4",
+  "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "ovmf_blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+  "zig": "0.14.1",
+  "qemu_exe_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "stock_ffs_sha256": {
+    "setup": "ed9667b836c6853e22dcc0a9bf26205dba39f2c25f08d3c4f65152f938ae1cae",
+    "amitse": "63da8234d42a672411081b14a9e898407d0f17f5bd1f135030515629a176a082",
+    "setup_data": "e4b9b58170fa2f3a7705c89826846ec4b112cc457a4ab558cefb6704d62c27e2",
+    "platform_topology": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+    "platform_registers": "e2368d2e7d9597d74648251beac5359276bbc4dc30eee38449cadf3a8085696c"
+  },
+  "stock_section_sha256": {
+    "setup": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+    "amitse": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+    "setup_data": "2a7d89e91b98b266f544e9bffaa5ef3d786e93dd9b6b80985c89c3a114dcab74",
+    "platform_topology": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+    "platform_registers": "95324979d17d30acd7160f093151d99aae768e348c39e33059ccf09b36e8cd76"
+  },
+  "stock_setup_hii_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+  "runs": [
+    {
+      "run": "setup",
+      "volumes": [
+        "base"
+      ],
+      "guest_efi_sha256": "91992b8875f82bcc8e4b52ba52bdb1d39a68fb9df19b77a6687644cb01754120",
+      "exit": "debug-exit",
+      "qemu_debug_exit_code": 33,
+      "guest_exception": null,
+      "exception_instruction_in_observed_stock_image": null,
+      "host_deadline_seconds": null,
+      "passive_cpu_samples": [],
+      "timeout_screen": null,
+      "pi_dispatch_return_status_by_volume": {
+        "base": "0x800000000000000e"
+      },
+      "separate_start_image_return_status_by_driver": {},
+      "pi_reported_start_begin": [],
+      "pi_reported_start_end": [],
+      "last_completed_snapshot": "base",
+      "last_browser_and_hii_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "send_form_called": false,
+      "events": [
+        {
+          "op": "config-table-present",
+          "subject": "PI-HOB-list",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "guid-extension-hob-count",
+          "subject": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-status-code-handler",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "register-status-observer",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "initial",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "base",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image-only",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource-bytes",
+          "subject": "Setup",
+          "value": "0x00000000001b2654"
+        },
+        {
+          "op": "unload-unstarted",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "base",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "base",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "base",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "complete",
+          "subject": "boot",
+          "value": "0x0000000000000001"
+        }
+      ],
+      "artifact": "W890Native0603-setup.QEMU_ONLY.efi"
+    },
+    {
+      "run": "browser",
+      "volumes": [
+        "base",
+        "browser"
+      ],
+      "guest_efi_sha256": "61c097ca0e74d2fc43497f1c7c67d877313410ded676b7760eea8010191174c4",
+      "exit": "host-deadline",
+      "qemu_debug_exit_code": null,
+      "guest_exception": null,
+      "exception_instruction_in_observed_stock_image": null,
+      "host_deadline_seconds": 45,
+      "passive_cpu_samples": [
+        "amitse",
+        "amitse",
+        "amitse"
+      ],
+      "timeout_screen": {
+        "width": 1280,
+        "height": 800,
+        "sha256": "e1f50448bbcf579a3d85ceb38eed17ec9d2b206e9e8053db649b21074b6ccae8",
+        "artifact": "browser-screen.png"
+      },
+      "pi_dispatch_return_status_by_volume": {
+        "base": "0x800000000000000e",
+        "browser": null
+      },
+      "separate_start_image_return_status_by_driver": {},
+      "pi_reported_start_begin": [
+        "amitse"
+      ],
+      "pi_reported_start_end": [],
+      "last_completed_snapshot": "base",
+      "last_browser_and_hii_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "send_form_called": false,
+      "events": [
+        {
+          "op": "config-table-present",
+          "subject": "PI-HOB-list",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "guid-extension-hob-count",
+          "subject": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-status-code-handler",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "register-status-observer",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "initial",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "base",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image-only",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource-bytes",
+          "subject": "Setup",
+          "value": "0x00000000001b2654"
+        },
+        {
+          "op": "unload-unstarted",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "base",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "base",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "base",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "browser",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image-only",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "unload-unstarted",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "browser",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-loaded",
+          "subject": "amitse",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-begin",
+          "subject": "amitse",
+          "value": "0x0000000000000001"
+        }
+      ],
+      "artifact": "W890Native0603-browser.QEMU_ONLY.efi"
+    },
+    {
+      "run": "provider-entry",
+      "volumes": [
+        "topology"
+      ],
+      "guest_efi_sha256": "2925397e0d5dba847e4abe45e98246048726fbacd24aaf77c032264c86c8853e",
+      "exit": "debug-exit",
+      "qemu_debug_exit_code": 33,
+      "guest_exception": null,
+      "exception_instruction_in_observed_stock_image": null,
+      "host_deadline_seconds": null,
+      "passive_cpu_samples": [],
+      "timeout_screen": null,
+      "pi_dispatch_return_status_by_volume": {},
+      "separate_start_image_return_status_by_driver": {
+        "platform_topology": "0x800000000000000e"
+      },
+      "pi_reported_start_begin": [],
+      "pi_reported_start_end": [],
+      "last_completed_snapshot": "topology",
+      "last_browser_and_hii_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "send_form_called": false,
+      "events": [
+        {
+          "op": "config-table-present",
+          "subject": "PI-HOB-list",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "guid-extension-hob-count",
+          "subject": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-status-code-handler",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "register-status-observer",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "initial",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "provider-depex",
+          "subject": "EFI-PCD",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "provider-interface-before",
+          "subject": "83e72b1e",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "provider-resident-before",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "platform_topology",
+          "value": "0x8000000000000003"
+        },
+        {
+          "op": "start-image-begin",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "start-image-return",
+          "subject": "platform_topology",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "complete",
+          "subject": "boot",
+          "value": "0x0000000000000001"
+        }
+      ],
+      "artifact": "W890Native0603-provider-entry.QEMU_ONLY.efi"
+    },
+    {
+      "run": "support",
+      "volumes": [
+        "layout",
+        "topology",
+        "registers"
+      ],
+      "guest_efi_sha256": "34a20711ee9c21def8b0a3a03ada7a56c07550eaf1f0218851f82c54894a0135",
+      "exit": "debug-exit",
+      "qemu_debug_exit_code": 33,
+      "guest_exception": null,
+      "exception_instruction_in_observed_stock_image": null,
+      "host_deadline_seconds": null,
+      "passive_cpu_samples": [],
+      "timeout_screen": null,
+      "pi_dispatch_return_status_by_volume": {
+        "layout": "0x800000000000000e",
+        "topology": "0x0000000000000000",
+        "registers": "0x800000000000000e"
+      },
+      "separate_start_image_return_status_by_driver": {},
+      "pi_reported_start_begin": [
+        "platform_topology"
+      ],
+      "pi_reported_start_end": [
+        "platform_topology"
+      ],
+      "last_completed_snapshot": "registers",
+      "last_browser_and_hii_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "send_form_called": false,
+      "events": [
+        {
+          "op": "config-table-present",
+          "subject": "PI-HOB-list",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "guid-extension-hob-count",
+          "subject": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-status-code-handler",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "register-status-observer",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "initial",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "layout",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "layout",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "layout",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "layout",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-loaded",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-begin",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-end",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "registers",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "registers",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "registers",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "complete",
+          "subject": "boot",
+          "value": "0x0000000000000001"
+        }
+      ],
+      "artifact": "W890Native0603-support.QEMU_ONLY.efi"
+    },
+    {
+      "run": "combined",
+      "volumes": [
+        "layout",
+        "topology",
+        "registers",
+        "setup",
+        "browser"
+      ],
+      "guest_efi_sha256": "06552fb30ffca3e557578e9479652ff95d3f147785f5882341b29b72160e0b93",
+      "exit": "host-deadline",
+      "qemu_debug_exit_code": null,
+      "guest_exception": null,
+      "exception_instruction_in_observed_stock_image": null,
+      "host_deadline_seconds": 45,
+      "passive_cpu_samples": [
+        "amitse",
+        "amitse",
+        "amitse"
+      ],
+      "timeout_screen": {
+        "width": 1280,
+        "height": 800,
+        "sha256": "e1f50448bbcf579a3d85ceb38eed17ec9d2b206e9e8053db649b21074b6ccae8",
+        "artifact": "combined-screen.png"
+      },
+      "pi_dispatch_return_status_by_volume": {
+        "layout": "0x800000000000000e",
+        "topology": "0x0000000000000000",
+        "registers": "0x800000000000000e",
+        "setup": "0x800000000000000e",
+        "browser": null
+      },
+      "separate_start_image_return_status_by_driver": {},
+      "pi_reported_start_begin": [
+        "platform_topology",
+        "amitse"
+      ],
+      "pi_reported_start_end": [
+        "platform_topology"
+      ],
+      "last_completed_snapshot": "setup",
+      "last_browser_and_hii_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "send_form_called": false,
+      "events": [
+        {
+          "op": "config-table-present",
+          "subject": "PI-HOB-list",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "guid-extension-hob-count",
+          "subject": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-status-code-handler",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "register-status-observer",
+          "subject": "PI",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "initial",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "layout",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "layout",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "layout",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "layout",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-loaded",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-begin",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-end",
+          "subject": "platform_topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "snapshot",
+          "subject": "topology",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "registers",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "registers",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "registers",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image-only",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource-bytes",
+          "subject": "Setup",
+          "value": "0x00000000001b2654"
+        },
+        {
+          "op": "unload-unstarted",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "setup",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "dispatch-return",
+          "subject": "setup",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "snapshot",
+          "subject": "setup",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "6441f818-6362-4e44-b570-7dba31dd2453",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "value": "0x800000000000000e"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-setup-dep",
+          "subject": "3152bca5-eade-433d-862e-c01cdc291f44",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "setup_data",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_topology",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "resident",
+          "subject": "platform_registers",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "locate-browser2",
+          "subject": "handles",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "all",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "browser2-count",
+          "subject": "amitse-send-form-owner",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-lists",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "hii-count",
+          "subject": "Setup-callback-owners",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "process-firmware-volume",
+          "subject": "browser",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "read-section",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "section-auth",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "fv-device-path",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "load-image-only",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "image-hii-resource",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "unload-unstarted",
+          "subject": "amitse",
+          "value": "0x0000000000000000"
+        },
+        {
+          "op": "dispatch-begin",
+          "subject": "browser",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-loaded",
+          "subject": "amitse",
+          "value": "0x0000000000000001"
+        },
+        {
+          "op": "pi-start-begin",
+          "subject": "amitse",
+          "value": "0x0000000000000001"
+        }
+      ],
+      "artifact": "W890Native0603-combined.QEMU_ONLY.efi"
+    }
+  ]
+}
