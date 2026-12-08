@@ -11,6 +11,10 @@ static GUID browser2={0xb9d4c360,0xbcfb,0x4f9b,{0x92,0x98,0x53,0xc1,0x36,0x98,0x
 static GUID bds_arch={0x665e3ff6,0x46cc,0x11d4,{0x9a,0x38,0,0x90,0x27,0x3f,0xc1,0x4d}};
 static GUID all_connected={0xdbc9fd21,0xfad8,0x45b0,{0x9e,0x78,0x27,0x15,0x88,0x67,0xcc,0x93}};
 static uintptr_t setup_base;
+#if TRACE_MENU_UPDATE
+static HANDLE original_setup_owner;
+static CONFIG *original_setup_config;
+#endif
 typedef struct {
     void *set_sku,*get8,*get16,*get32;
     uint64_t (EA *get64)(GUID *,UN);
@@ -53,7 +57,14 @@ static void EA notification(EVENT event_handle,void *context) {
                 CONFIG *access=0;
                 if (!table->bs->handle_protocol(owners[i],&config_guid,(void **)&access) && access &&
                     (uintptr_t)access->callback==setup_base+0x1a75f8 &&
-                    (uintptr_t)access->route==setup_base+0x1a7aa4) event("REAL_SETUP_CONFIG_ACCESS",1);
+                    (uintptr_t)access->route==setup_base+0x1a7aa4) {
+                    event("REAL_SETUP_CONFIG_ACCESS",1);
+#if TRACE_MENU_UPDATE
+                    need(!original_setup_owner || original_setup_owner==owners[i],"unique native Setup owner");
+                    original_setup_owner=owners[i];
+                    original_setup_config=access;
+#endif
+                }
             }
             table->bs->free_pool(owners);
         }
@@ -62,6 +73,10 @@ static void EA notification(EVENT event_handle,void *context) {
 
 typedef ES (EA *PkgNotify)(uint8_t,const GUID *,const void *,HANDLE,UN);
 typedef ES (EA *RegisterPkg)(HII *,uint8_t,const GUID *,PkgNotify,UN,HANDLE *);
+
+#if TRACE_MENU_UPDATE
+#include "menu_update.inc"
+#endif
 
 static ES EA form_arrival(uint8_t type,const GUID *guid,const void *package,HANDLE handle,UN changes) {
     (void)handle;
@@ -90,6 +105,9 @@ static ES EA form_arrival(uint8_t type,const GUID *guid,const void *package,HAND
     event("SETUP_HII_FORM_NOTIFY",changes);
     event("SECURITY_FORM_IN_PACKAGE",security);
     event("MANAGEMENT_ACTIONS_IN_SECURITY",actions);
+#if TRACE_MENU_UPDATE
+    remember_forms(handle,changes,p,size,security,actions);
+#endif
     return 0;
 }
 
@@ -143,6 +161,9 @@ static void *resident_images(void) {
                     uintptr_t low=(uintptr_t)li->image_base,high=low+li->image_size;
                     string("NP IMAGE ");hex(j);string(" ");hex(low);string(" ");hex(li->image_size);string("\n");
                     if (j==2) native_browser=owned_protocol(&browser2,low,high)!=0;
+#if TRACE_MENU_UPDATE
+                    if (j==0) observer_provider_base=low;
+#endif
                     if (j==1) setup_base=low;
                     if (j+1==sizeof(tracked_ids)/sizeof(*tracked_ids)) native_bds=owned_protocol(&bds_arch,low,high);
                 }
@@ -224,6 +245,20 @@ ES EA efi_main(HANDLE image,ST *st) {
         if (i==TIMER_PHASE) configure_timer();
         submit(fv[i],fv_lengths[i],i);
     }
+#if TRACE_MENU_UPDATE
+    need(setup_base!=0,"1904 Setup loaded by PI dispatch");
+    need(!table->bs->create_event(0x200,8,after_provider,0,&after_update),"defer inspection until Provider returns");
+    event("ISOLATED_SETUP_HII_INSTALLER",1);
+    /* The original caller at +0x11fd supplies two null arguments. */
+    ((void (EA *)(void *,void *))(setup_base+0xc34))(0,0);
+    event("ISOLATED_SETUP_HII_RETURN",1);
+    restore_q35_timer();
+    EVENT timeout=0;
+    UN index=0;
+    need(!table->bs->create_event(0x80000000,0,0,0,&timeout) &&
+         !table->bs->set_timer(timeout,2,40000000) && !table->bs->wait(1,&timeout,&index),"observation timeout");
+    need(0,"no update before observation timeout");
+#endif
     if (CALL_BDS) {
         uint32_t lo=0,hi=0;
         __asm__ volatile ("rdmsr":"=a"(lo),"=d"(hi):"c"(0x606));

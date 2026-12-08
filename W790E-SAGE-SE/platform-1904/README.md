@@ -1,5 +1,7 @@
 # ASUS Pro WS W790E-SAGE SE 1904 NATIVE12
 
+同句柄后续观测已看到两个独立密码动作。隔离调用 Setup 的原生 HII 安装例程后，镜像中的 Provider 更新同一 Security 表单，十个语言包均可读回标题。两个原厂 PASSWORD 及其余 IFR 保持一致。完整镜像重建和授权签发缺项见[1904 封装报告](../capsule-1904/README.md)。以下 BDS 和 RAPL 记录保留原测试条件。
+
 **原厂 BDS 已触发 Setup 发布 Security 表单和 ConfigAccess。** 在同一次 Q35 启动中，板上两个 IA32 PEIM、四个 x64 协议提供者、NATIVE12 Provider、AMITSE 和 Setup 都经 PI 调度。HII 数据库通知中有 Security 表单 `0x271e`。安装完成后，Setup 初始化功耗显示时遇到处理器除法异常。F2 已发送，未观察到 Security 页响应或密码动作回调。[同次启动证据](evidence/mixed-max.json) · [Sapphire Rapids CPU 对照](evidence/mixed-sapphire.json)
 
 ## 同一次启动的原厂调用链

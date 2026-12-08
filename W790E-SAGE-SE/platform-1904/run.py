@@ -131,6 +131,16 @@ def prepare(args,work):
                       'components':manifests,'review_image_sha256':fw.sha(review)}
 
 def build_guest(directory,phases,files,ids,args,env):
+    if directory.name=='mixed-menu-update':
+        provider=pe_bytes(files['Provider'])
+        for start,encoding,following,target in (
+                (0x78cd,'488905',0x78d4,0xb620), (0x78d4,'c705',0x78de,0xb618)):
+            opcode=bytes.fromhex(encoding)
+            offset=fw.map_rva(provider,start,following-start)
+            fw.require(provider[offset:offset+len(opcode)]==opcode and
+                       following+struct.unpack_from('<i',provider,offset+len(opcode))[0]==target,
+                       'reviewed Provider success write')
+        fw.require(provider[offset+6:offset+10]==b'\x01\x00\x00\x00','manager_state success value')
     boot=directory/'media/EFI/BOOT'
     boot.mkdir(parents=True)
     volumes=[probe.fixture_volume([files[n] for n in names]) for names in phases]
@@ -151,6 +161,7 @@ def build_guest(directory,phases,files,ids,args,env):
             '#define BASE_BYTES 4096u','#define BROWSER_BYTES 4096u','#define WITH_BROWSER 0','#define WITH_TIMER 0',
             '#define TEST_PCD 1',f'#define TEST_PTR {int(directory.name.startswith("mixed") or directory.name in ("native12-board-defaults","native12-menu-data"))}',
             f'#define CALL_BDS {int(directory.name.startswith("mixed-bds"))}',
+            f'#define TRACE_MENU_UPDATE {int(directory.name=="mixed-menu-update")}',
             f'#define RESTORE_TIMER {int(directory.name in ("mixed-bds-restore","mixed-bds-inventory","mixed-bds-setup"))}',
             f'#define REMAP_ON_CONNECT {int(directory.name=="mixed-bds-setup")}',
             f'#define PHASE_COUNT {len(volumes)}',f'#define TIMER_PHASE {timer}']

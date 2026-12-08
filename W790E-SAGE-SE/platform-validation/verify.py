@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BOARD = HERE.parent
 MANIFEST = HERE / "SHA256SUMS.txt"
-FOLDERS = ("platform-1904", "platform-2003", "platform-validation")
+FOLDERS = ("platform-1904", "platform-2003", "platform-validation", "capsule-1904")
 BASELINE_FILES = {
     "native-path-1904/1904-board-acceptance.pdf",
     "W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip",
@@ -70,6 +70,46 @@ def verify_1904():
             and stored["re_enrolled_record_identical_after_boots_3_and_4"], "1904 cold VARS readback")
 
 
+def verify_1904_rebuild():
+    build = report("capsule-1904/build-result.json")
+    layers = build["root_and_firmware_signatures"]
+    require(build["status"] == "INTERNAL-UNSIGNED" and build["published_review_byte_equal"] and
+            build["changed_rom_areas"] == [13] and build["review_bytes"] == 67112960 and
+            all(value["valid"] for value in layers["stock"].values()) and
+            layers["review"]["certificate_signature"]["valid"] and not layers["review"]["firmware_signature"]["valid"],
+            "1904 unsigned rebuild and signatures")
+    require(build["independent_readback"]["AMITSESetupData_equal_to_stock"] and
+            set(build["independent_readback"]["PE_equal_to_build"]) == {"Setup", "AMITSE", "Provider"},
+            "independent extraction of the rebuilt image")
+    menu = report("platform-1904/evidence/menu-update.json")
+    run = menu["run"]
+    events = run["events"]
+    masks = [int(e.split()[1], 16) for e in events if e.startswith("MANAGEMENT_ACTIONS_IN_SECURITY ")]
+    required = {"SAME_HANDLE_ADD_PACK": 1, "PROVIDER_COMMITTED_SAME_HANDLE": 1, "SAME_CONFIG_ACCESS": 1,
+                "ORIGINAL_PASSWORD_QUESTIONS": 2, "ONLY_ADDED_IFR_BYTES": 30, "LANGUAGES_WITH_BOTH_ACTION_TITLES": 10,
+                "UNOWNED_ACTIONS_DENIED": 2, "NATIVE_MENU_VERIFIED": 1}
+    require(menu["review_image_sha256"] == build["review_sha256"] and masks == [0, 3] and
+            run["stop"] == "QEMU exit 33" and not run["exception"] and
+            all(f"{label} {value:016x}" in events for label, value in required.items()), "native package lifecycle")
+    result = report("capsule-1904/regression/result.json")
+    stored = report("capsule-1904/regression/vars.json")
+    require(result["review_image_sha256"] == build["review_sha256"] and
+            result["frozen_provider_sha256"] == build["rebuilt_PE_byte_equal_to_readback"]["Provider"]["sha256"] and
+            result["executed_qemu_processes"] == 4 and result["total_checks"] == 238, "regression image identity")
+    previous = stored["initial_template_sha256"]
+    for i, (checks, state, generation) in enumerate(((40,"enabled",2),(102,"cleared",3),(42,"enabled",4),(54,"enabled",4))):
+        boot = result["boots"][i]
+        snapshot = stored["snapshots"][i]
+        log = BOARD / f"capsule-1904/regression/boot{i + 1}.log"
+        require(boot["checks"] == checks and boot["qemu_exit"] == 33 and boot["vars_before_sha256"] == previous and
+                boot["vars_after_sha256"] == snapshot["vars_sha256"] and
+                (snapshot["state"],snapshot["generation"]) == (state,generation) and
+                hashlib.sha256(log.read_bytes()).hexdigest() == boot["guest_log_sha256"], f"regression boot {i + 1}")
+        previous = snapshot["vars_sha256"]
+    require(previous == result["final_vars_sha256"] and stored["re_enrolled_record_identical_after_boots_3_and_4"],
+            "fourth cold boot retains the third boot credential")
+
+
 def verify_2003():
     standard = report("platform-2003/result.json")
     ecam = standard["native"]["Get64"]["QMP_physical_memory_readback"]
@@ -98,6 +138,7 @@ def verify_2003():
 if __name__ == "__main__":
     count = verify_files()
     verify_1904()
+    verify_1904_rebuild()
     verify_2003()
-    print(f"PASS {count} SHA-256 values, 1904 native HII on two CPU models, "
+    print(f"PASS {count} SHA-256 values, 1904 rebuild and signature controls, native same-handle HII update, "
           "238 regression checks, 2003 native protocol registration and 107 fixture checks")

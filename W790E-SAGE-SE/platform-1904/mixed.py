@@ -43,9 +43,12 @@ def main():
     ap.add_argument('--restore-timer',action='store_true',help='restore ICH9 timer to the Q35 firmware base before BDS')
     ap.add_argument('--inventory',action='store_true',help='also dispatch the board SMBIOS services, then run stock BDS')
     ap.add_argument('--setup',action='store_true',help='return the Q35 timer to the board I/O base on the authentic BDS notification')
+    ap.add_argument('--menu-update',action='store_true',help='call the 1904 Setup HII installer in isolation and observe its package after Provider discovery')
     ap.add_argument('--cpu',choices=('max','SapphireRapids-v4'),default='max')
     ap.add_argument('--review',type=Path,default=root/'W790E-SAGE-SE/W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip')
     args=ap.parse_args()
+    if args.menu_update and (args.setup or args.bds or args.restore_timer or args.inventory):
+        ap.error('--menu-update runs the isolated installer before BDS')
     args.work=run.scratch_root(args.work)
     work=Path(tempfile.mkdtemp(prefix='run-',dir=args.work))
     print(work,flush=True)
@@ -71,6 +74,8 @@ def main():
     if args.bds or args.restore_timer or args.inventory or args.setup: phases.append(('Bds',))
     name='mixed-bds-setup' if args.setup else ('mixed-bds-inventory' if args.inventory else
         ('mixed-bds-restore' if args.restore_timer else ('mixed-bds' if args.bds else 'mixed')))
+    if args.menu_update:
+        name='mixed-menu-update'
     result=run.boot_case(work/name,phases,files,ids,args,run.verify_menu.local_env(work),fd)
     events=lambda label:run.values(result,label)
     p.require(events('BOARD_HOB_MASK')==[3] and set(range(4)).issubset(events('PROTOCOL_NOTIFICATION')) and
@@ -80,6 +85,9 @@ def main():
         p.require(4 in events('PROTOCOL_NOTIFICATION') and 1 in events('REAL_SETUP_CONFIG_ACCESS') and
                   1 in events('SECURITY_FORM_IN_PACKAGE') and result['setup_install_readback'] and
                   all(result['setup_install_readback'].values()),'original BDS, Security forms and owner chain')
+    if args.menu_update:
+        p.require(result['stop']=='QEMU exit 33' and events('NATIVE_MENU_VERIFIED')==[1],
+                  'same Setup HII package updated and read back')
     report={'board':'ASUS Pro WS W790E-SAGE SE','version':'1904','stock_cap_sha256':run.fw.STOCK,
             'review_image_sha256':manifest['review_image_sha256'],'debian_package_sha256':DEB,
             'mixed_base_code_sha256':MIXED_CODE,'template_vars_sha256':p.sha(variables),

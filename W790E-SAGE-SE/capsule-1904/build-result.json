@@ -1,0 +1,94 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904 NATIVE12",
+  "status": "INTERNAL-UNSIGNED",
+  "permitted_use": "offline review and authorized signing input",
+  "stock_cap_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "frozen_source_zip_sha256": "6d1fb355d638387f5117d722e2c7af956d500239160b149c36d3f9bc3707db11",
+  "review_bytes": 67112960,
+  "review_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "body_sha256": "5820ff4c3ea10afc3aea68552477e0c2cb15d420959f0dcef21b9f955e93229b",
+  "header_bytes": 4096,
+  "body_bytes": 67108864,
+  "rom_areas": 22,
+  "changed_rom_areas": [
+    13
+  ],
+  "root_and_firmware_signatures": {
+    "stock": {
+      "firmware_signature": {
+        "valid": true,
+        "message_digest": "31f25b39c8134ad91186fc8acfb2f9ca97dc52afb889fad12195b843975f4ef4",
+        "modulus_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14"
+      },
+      "certificate_signature": {
+        "valid": true,
+        "message_digest": "9b0378f1a71d21f1aa775e01f9e459fad4910aac08f439117938630b27ac04a3",
+        "modulus_sha256": "1184141882c1afa97a82d768ba34bbffe8002bd5724736c6dc643c045b2eea8c"
+      }
+    },
+    "review": {
+      "firmware_signature": {
+        "valid": false,
+        "message_digest": "962f33a142762b9e494b6f55d7278dcf1f9d3f3dd116fc857e6454728faab348",
+        "modulus_sha256": "3348ecaa745c711af57fac7ca6b580406fe0bbbe5045c3d6c37cf596ff933b14"
+      },
+      "certificate_signature": {
+        "valid": true,
+        "message_digest": "9b0378f1a71d21f1aa775e01f9e459fad4910aac08f439117938630b27ac04a3",
+        "modulus_sha256": "1184141882c1afa97a82d768ba34bbffe8002bd5724736c6dc643c045b2eea8c"
+      }
+    }
+  },
+  "rebuilt_PE_byte_equal_to_readback": {
+    "Setup": {
+      "bytes": 1741760,
+      "sha256": "8639b4369648aaf87e21259a53efa5d2c32bf1dfc4567b4e2b7cb3ec94a2395a"
+    },
+    "AMITSE": {
+      "bytes": 679968,
+      "sha256": "620b83adfd75d77f40d7f6e65b1120af733c8fdea56e0b480efaa3feb70ab9df"
+    },
+    "Provider": {
+      "bytes": 38912,
+      "sha256": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305"
+    }
+  },
+  "menu_resources_byte_equal_to_stock": {
+    "Setup_HII": {
+      "bytes": 1390161,
+      "sha256": "1f0a31e8582dbeabd4a2cc39500d2843e4b7cee0ed5b8b086bdbf5bd348f0cae",
+      "forms_sha256": "903e562377845097ed9adc842dc66fdb9e31196fe85108d959c5117eb4c2f67e",
+      "languages": [
+        "de-DE",
+        "en-US",
+        "es-ES",
+        "fr-FR",
+        "ja-JP",
+        "ko-KR",
+        "ru-RU",
+        "x-UEFI-AMI",
+        "zh-chs",
+        "zh-cht"
+      ]
+    },
+    "AMITSESetupData_FFS": {
+      "bytes": 110728,
+      "sha256": "8280691057a1f6c1f88aefb2ebed936a60b092b83e89549b5994c48f77b5e7ce",
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371"
+    }
+  },
+  "updater_submitted": false,
+  "hardware_tested": false,
+  "published_review_byte_equal": true,
+  "independent_readback": {
+    "tool": "UEFIExtract NE A75",
+    "exe_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0",
+    "PE_equal_to_build": [
+      "Setup",
+      "AMITSE",
+      "Provider"
+    ],
+    "AMITSESetupData_equal_to_stock": true
+  }
+}
