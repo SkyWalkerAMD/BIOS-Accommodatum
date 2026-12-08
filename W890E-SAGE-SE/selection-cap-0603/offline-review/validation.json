@@ -1,0 +1,461 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "id": "A5709",
+  "version": "0603",
+  "classification": "offline review; no live platform login provider",
+  "baseline_commit": "521a962e1aad689e70c2958fc2ab2ae28ccc16a3",
+  "archive_sha256": "dc460c9deb7936632d72c36b23f386d178a0c3b9ba931b8059b00202d77a4e80",
+  "factory_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "historical_archive_sdk_signature_scan": {
+    "files": 4636,
+    "source_files_checked": 641,
+    "build_file_extensions": {},
+    "candidate_names": {},
+    "files_with_candidate_symbols": {
+      "EDK_form_browser_extension": 0,
+      "EDK_form_display_engine": 0,
+      "UEFI_user_manager": 0,
+      "AMI_post_manager": 0,
+      "AMI_ASUS_setup_protocol": 0
+    }
+  },
+  "historical_control": {
+    "from_source": true,
+    "module_sha256": "81e5e3d2b340a67a28ce053b4a480eacc8c4840ff350cd4ec9d243829566b5e5",
+    "capsule_sha256": "ff285c0d10fe75f5909f924c06e7062a9c3356814956fc764f631aa7c54b6c02"
+  },
+  "selection_only_control": {
+    "capsule_sha256": "57755556e07808a34c4a13cf4aaec9d0634d0c16b77bbb0cfd62a4e624969155",
+    "module_sha256": "1df9afd0c3d6056859e509f9f98387ac55ddc2d04ca6301fcedcb84a64ac37ae"
+  },
+  "with_login_guard_observer_lf_sha256": "53d022f7300d1e57f7a341308fc62054db137b37c4662f94fa6c161be239b45c",
+  "patched_observer_lf_sha256": "94433f047d5e738113780b6190ebec4a7a0b299799c619b6b2407476c3dbc9fb",
+  "compiler": "Zig 0.14.1",
+  "extension_sha256": "fbadca571d30471db709f2eb96d394c0e74bef491ee363484dbb48e135d5b92f",
+  "translation_units": 28,
+  "compiled_source_sha256": {
+    "integration05/bootstrap05.c": "ec86ae1621b38fe07c7b2070272585af93adc53db66fcd781b578c0a000b7565",
+    "integration05/observer_static05.c": "3b76822738a8b16db14df34eea6e608b57bdb4852534d67050da42b6e79db7c8",
+    "integration05/identity_static05.c": "525f0814d2701d5fa6d11e0bed3158f88fbcafe5aa809b7e39a3eee243b239a2",
+    "integration05/package_static05.c": "ec900c540fb6324be18e0f39510348812c0274e1494c1dc11db401ce15abf2d6",
+    "integration05/publisher_static05.c": "dca419ef513cd821cad024a8f013d22df64b2ba1093e0596a22b27432887b5ac",
+    "integration05/bridge_static05.c": "a0e2877414e77c4cfa611945c64ce494c1219398d3ee2ff8fe1d1deda5fd56c2",
+    "integration05/static_calls.S": "aef5a2ff8ba4dacc4b54d0e1269a7f16ad7bdce4f4c963ca2113a411bb0e9db8",
+    "native_observer04/provider_calls.S": "ce5d24c6120c97218c9a1a7991d4927b72db2d7a369793998dbdeace9023d7b0",
+    "installer04/source/memory.c": "3ef35fd0d02623e232b1855d23f17abd380755bd7c935de0edb1fb297f5d6a8b",
+    "packaging05/layout.c": "0d02bb8f0534aa7c8e377d58a48e83b05c5458072526876480d3007b04e0ad98",
+    "packaging05/layout_slot.c": "24c901f25ccb1873ba028894d4e8e90fbc7238000da62bd66f811ae9ec862ea1",
+    "password_runtime02/source/services.c": "09501ae4e9fcf356f1e396040f9d301617e53106cc3b96717471e37afa84d3b3",
+    "password_runtime02/source/ui.c": "c39ac59eb6a772bf338e230e02f05bdbf34e0e08e8c88bf81cd9c0ecba5c24cf",
+    "password_runtime02/source/cpu_entropy.c": "83637cd9c24858a529b3aa14a2dbded9d6dfb3ca31725cd80778e42fb09a4a1e",
+    "password_runtime02/source/recovery.c": "64e95e20b7e2a303f4ea669c647e692c7639082129de4dfca2a9b983a6472a55",
+    "password/provider/provider.c": "7401c66aad35c67b3b1b2713157bf8ca4dc798d5d82f48bd88783d710c4b7c9a",
+    "password/w890_policy.c": "44b41777c440e9c29e7e3be40860b4bd79c605c1d71faa86d3150f4a1c26a44f",
+    "password/w890_management.c": "c8b3d174200819dbd350733b18edc081f6307b91b4e9e8717da674045e2b60c1",
+    "password/core/password_core.c": "39deea661699bb28d988c202a13470e306c95e77f5bd15dff07e2dc6908ce2a0",
+    "password/core/password_crypto.c": "1574cf4d64d5931b700d70d48adbb03c6fc42d3d1011ba9b48e245e177baff9f",
+    "navigation05/navigation.c": "eb1d9e1eba23ac09f41464e437ccbad6e272057d834167286ada2e150eb3944e",
+    "navigation05/bridges.c": "158d3ead9a2ae49d04da34449722da827917e3f6819b8916dcf8db871a451696",
+    "navigation05/free_stubs.S": "1be434369503ca4d3a21d1d645e43eda264e5117dfd4c50f5db1b699501104a1",
+    "navigation05/first_bridge.S": "757cc715f8a1a7d39727b50f3a0fc9db0f3572d80b8d3f2fe2cea3344012875f",
+    "write_sinks05/save_guard05.c": "00a180557eff6f770320626e18d287efae8ea98386fa0de730af8a750e1b1e25",
+    "write_sinks05/save_thunk05.S": "f901d7a2e731dda19aaef7485edc4674f068aa931553c2e150e97ddabd7837d2",
+    "integration05/admin_visit.c": "99cc3039581006acd3d719493ce003de7b51cd9438b9d8cbc03b47a41416525b",
+    "integration05/offline_owner.c": "ddfbbb7f5880270409ad01002f153a4fc6c5a5c7a3d27ada59ff5d857c66ec63"
+  },
+  "setup_owner_header_sha256": "fa0dd620a57d99c1c923be448bfa37ec3be109681441a4a19a6d243ee98761b7",
+  "preserved_other_inner_files": 472,
+  "preserved_other_outer_files": 7,
+  "capsule_file": "A5709-0603-SECURITY-OFFLINE-REVIEW.CAP",
+  "capsule_bytes": 67112960,
+  "capsule_sha256": "8f66efba03fc601e97742a736f5520dec6853e1220645603fce5602f94b92e02",
+  "module_file": "AMITSE.A5709-0603-SECURITY-OFFLINE-REVIEW.pe",
+  "module_bytes": 1074688,
+  "module_sha256": "2ba013f1cd5d14d570f8a76c559ef6ab832ba992def5bd8ca250726a74320a37",
+  "module_readback_byte_equal": true,
+  "setup_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+  "firmware_ids": [
+    {
+      "offset": "0x3e93e5c",
+      "project": "A5709",
+      "version": "0603"
+    }
+  ],
+  "browser_startup": {
+    "entry": "0xdf650",
+    "original_parser": "0x40d94",
+    "preparse": "0xe67f0"
+  },
+  "public_factory_bytes_outside_dxe_unchanged": true,
+  "menu_from_capsule": {
+    "security_form": "0x271d",
+    "change_qid_before_publication": 0,
+    "private_actions": [
+      "0xffd0",
+      "0xffd1",
+      "0xffd2"
+    ],
+    "change_qid_count": 1,
+    "generated_forms_sha256_with_test_string_ids": "7226b74554c783dc8e631548e399879c0dc40171499397ac416cb0d076e8befd",
+    "ai_form": "0x2713",
+    "ai_protected": true,
+    "linked_platform_owner": null,
+    "mutating_questions_denied_for_unbound_identity": [
+      "0xffd0",
+      "0xffd1"
+    ]
+  },
+  "code_from_capsule": {
+    "links_read_from_pe": {
+      "i05_services": [
+        "w890_runtime_bind",
+        "mp_bind",
+        "install_callback",
+        "n05_bind"
+      ],
+      "mp_native_publish": [
+        "mp_publish"
+      ],
+      "mp_publish": [
+        "w890_security_insert"
+      ],
+      "i05_preparse": [
+        "i05_services"
+      ],
+      "mp_callback": [
+        "mp_call_provider"
+      ],
+      "mp_call_provider": [
+        "w890_config_callback"
+      ],
+      "w890_config_callback": [
+        "interact"
+      ],
+      "w890_provider_request": [
+        "interact"
+      ],
+      "w890_console_prompt": [
+        "w890_management_action"
+      ],
+      "w890_management_action": [
+        "ap_set_password",
+        "ap_unlock"
+      ],
+      "ap_set_password": [
+        "authenticate",
+        "commit"
+      ],
+      "no_management_enter": [
+        "w890_0603_current_admin",
+        "selected_management_control"
+      ],
+      "no_management_valid": [
+        "w890_0603_current_admin",
+        "selected_management_control"
+      ],
+      "host_active": [
+        "no_management_valid"
+      ],
+      "w890_0603_current_admin": [
+        "w890_0603_platform_owner"
+      ],
+      "n05_check": [
+        "w890_provider_request (provider slot 40)"
+      ]
+    },
+    "native_binding_references": {
+      "i05_services": [
+        "mp_callback",
+        "mp_native_publish"
+      ],
+      "no_prepare": [
+        "mp_callback",
+        "mp_native_publish"
+      ]
+    },
+    "private_variable_service_order": [
+      "GetVariable",
+      "SetVariable",
+      "GetVariable"
+    ],
+    "actual_efi_arguments": {
+      "original_get": {
+        "name_rva": "0x10a0b0",
+        "guid_rva": "0x10a0a0"
+      },
+      "original_set": {
+        "name_rva": "0x10a0b0",
+        "guid_rva": "0x10a0a0",
+        "attributes": 3,
+        "bytes": 128
+      }
+    }
+  },
+  "credential": {
+    "name": "AiTweakerPasswordW890V1",
+    "guid": "7aa1505b-ef11-4c41-9002-427f826903e6",
+    "record_bytes": 128
+  },
+  "platform_login": {
+    "verified_input_path": "AMITSE prompt 0x67964, input 0x68814, credential comparison 0x4d80c",
+    "comparison_return": "0=no match, 1=User slot, 2=Administrator slot",
+    "role_result_events": {
+      "effective_role_2": "541d5a75-95ee-43c7-9e5d-2394dc486249",
+      "effective_role_1": "ab1404ca-4801-4208-98bf-30d521dad4d3",
+      "failure_path": "fdfbbfab-bc61-4961-b917-77445641507b"
+    },
+    "payload": "empty protocol installed and removed by 0x10704",
+    "effective_role_may_differ_from_comparison_result": true,
+    "live_login_id_or_active_form_in_notification": false,
+    "scope": "original code and data flow, no physical credentials read or compared"
+  },
+  "setup_enter": {
+    "guid": "71202eee-5f53-40d9-ab3d-9e0c26d96657",
+    "evidence": "static cross-module references and boot service arguments",
+    "publisher": "AMITSE",
+    "subscriber": "Setup",
+    "publisher_operations": [
+      "InstallProtocolInterface",
+      "UninstallProtocolInterface"
+    ],
+    "published_interface": null,
+    "subscriber_operations": [
+      "CreateEvent",
+      "RegisterProtocolNotify"
+    ],
+    "runtime_notification_observed_this_round": false,
+    "platform_role_or_form_id_from_this_interface": false,
+    "pre_paint_or_input_veto_verified": false
+  },
+  "other_stock_consumers": {
+    "beaeffe1-0633-41b5-913c-9389339c2927": {
+      "ffs_sha256": "3258cc9cf3860033c9b19877038d5cc81ff6d2e2a056f143faec8119aa46cca2",
+      "pe_sha256": "94084d0a55203aec4931bbf4cf6890409e12e17f049648d72754b9a337a0243b",
+      "located_protocol": "6fd5b00c-d426-4283-9887-6cf5cf1cb1fe",
+      "service": "LocateProtocol",
+      "calls_on_located_interface": true,
+      "expression_dispatch_case": "0x60",
+      "redfish_language_prefix": true,
+      "native_setup_role_from_this_path_observed": false
+    },
+    "9d0cea63-745b-417d-bba4-e5193061c907": {
+      "ffs_sha256": "cdfb0e567b90e4dfe5e61dee75fcc9b27b0507d177a42bb30f5f7aee5230ee61",
+      "pe_sha256": "9a1cc12c32983a0df04a3d80c0326ccd9fd15af7388569ca0cab14d1c5de18eb",
+      "subscribed_guids": [
+        "073e7e01-2611-4e85-b896-a3b6767cba00",
+        "b9b038b0-e2b6-4aab-9435-4165ecfed032"
+      ],
+      "separate_callbacks": true,
+      "services": [
+        "CreateEvent",
+        "RegisterProtocolNotify"
+      ],
+      "runtime_event_observed": false
+    }
+  },
+  "signature": {
+    "original_payload": true,
+    "modified_payload": false,
+    "firmware_key_certificate": true
+  },
+  "physical_flashback": "untested",
+  "full_asus_menu": "untested",
+  "host_callback_regression": {
+    "source": "host-provided authenticated visit, browser callsite/tree, keyboard, console and variable service",
+    "production_objects_from_firmware_link": [
+      "bridge_static05",
+      "static_calls",
+      "provider",
+      "ui",
+      "w890_policy",
+      "w890_management",
+      "password_core",
+      "password_crypto",
+      "admin_visit"
+    ],
+    "events": [
+      {
+        "role": "Administrator",
+        "event": "success",
+        "result": {
+          "status": "completed",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": true,
+          "Done_before_readback": false,
+          "record": "B verified"
+        }
+      },
+      {
+        "role": "User",
+        "event": "User",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 0,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "unknown",
+        "event": "unknown",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 0,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "logout",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "switch-user",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "new-admin-login",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "change-control",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "refresh",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "change-control-at-prewrite",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "wrong-current",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "confirmation-mismatch",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "cancel",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 0,
+          "postwrite_read_bytes": 0,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "write-denied",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "A byte-identical"
+        }
+      },
+      {
+        "role": "Administrator",
+        "event": "bad-readback",
+        "result": {
+          "status": "denied or unverified",
+          "dialogs": 1,
+          "SetVariable_calls": 1,
+          "postwrite_read_bytes": 128,
+          "Done": false,
+          "Done_before_readback": false,
+          "record": "readback mismatch; success withheld"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+--- a/integration05/observer05.c
++++ b/integration05/observer05.c
+@@ -1,3 +1,4 @@
+ #include "observer.h"
++#include "admin_visit.h"
+ #include "../password/w890_policy.h"
+ #include "profile_windows.h"
+@@ -25,4 +26,5 @@
+  NO_INSTALL install;FRAME frames[NO_MAX_DEPTH];uint32_t depth,loops,sends,initialized,prepared,fault,ended,busy,changing;
+  uint64_t epoch,sequence,provider_token,pubtoken;NO_TICKET effect,lease,manage;
++ W890_ADMIN_VISIT management_visit;
+  uint16_t management_qid,tokens[6];uint8_t published,entering,pending_begin,pending_end;
+  uintptr_t begin_caller,end_caller;uint32_t begin_depth;
+@@ -320,4 +322,7 @@
+  (void)unused;if(!s.published||s.manage.active||s.management_qid||config!=s.config||action>1||type!=10||qid<0xffd0||qid>0xffd2||(uintptr_t)caller!=s.tse.base+0x3e4f0||!frame_active()||!identity_live(0)||!no_range((uintptr_t)value,2,NO_READ)||!no_range((uintptr_t)request,8,NO_WRITE)||!no_range((uintptr_t)ticket,8,NO_WRITE))return 0;
+  if(readg(0xafeb8)!=action||!*((uint8_t *)(s.tse.base+0xafd88))||!*((uint8_t *)(s.tse.base+0xafff8)))return 0;
++ W890_ADMIN_VISIT visit = {0};
++ if (qid != 0xffd2 && !w890_0603_current_admin(s.config, s.setup_hii, qid, &visit)) return 0;
++ if (s.management_qid || s.manage.active || !frame_active()) return 0;
+  uintptr_t app,page;uint32_t index;if(!app_read(&app,&index,&page)||!page_identity(page,index)||u16((void *)(page+0x2a))!=0x271d)return 0;
+  uintptr_t chosen = selected_management_control(page, qid);
+@@ -327,7 +332,15 @@
+  s.manage.page = page;
+  s.manage.index = index;
++ s.management_visit = visit;
+  s.management_qid = qid;
+  *ticket = s.manage.sequence;
+  return 1;
++}
++static int management_login_current(void)
++{
++    if (s.management_qid == 0xffd2) return 1;
++    W890_ADMIN_VISIT now = {0};
++    return w890_0603_current_admin(s.config, s.setup_hii, s.management_qid, &now) &&
++           now.login == s.management_visit.login && now.generation == s.management_visit.generation;
+ }
+ int EA no_management_valid(void *unused, uint64_t ticket)
+@@ -337,5 +350,5 @@
+     uintptr_t app, page;
+     uint32_t index;
+-    if (ticket_valid(&s.manage) && frame_active() && identity_live(0) &&
++    if (ticket_valid(&s.manage) && frame_active() && identity_live(0) && management_login_current() &&
+         app_read(&app, &index, &page) && app == s.manage.app && page == s.manage.page &&
+         index == s.manage.index && page_identity(page, index) &&
+@@ -352,4 +365,5 @@
+         s.manage.active = 0;
+         s.management_qid = 0;
++        s.management_visit = (W890_ADMIN_VISIT){0};
+     }
+ }

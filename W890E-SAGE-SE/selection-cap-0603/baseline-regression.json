@@ -1,0 +1,25 @@
+{
+  "component": {
+    "host_checks": 131,
+    "host_processes": 11,
+    "ovmf_checks_by_boot": [
+      14,
+      11
+    ],
+    "ovmf_checks": 25,
+    "owner_library_sha256": "a4fa486f94aeeb4f6855003cda4574ba2c3b4fc05041b56dfdc0c5a8a4de5566"
+  },
+  "owner_lifecycle": {
+    "host_checks": 22,
+    "ovmf_checks_by_boot": [
+      48,
+      17,
+      13
+    ],
+    "change_and_cold_private_writes": [
+      1,
+      0
+    ]
+  },
+  "scope": "Existing component fixtures use the OVMF variable store and a scripted platform login and navigation."
+}
