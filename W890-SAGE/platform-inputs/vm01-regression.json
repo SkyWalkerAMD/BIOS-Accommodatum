@@ -1,0 +1,147 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "firmware_version": "0603",
+  "release_commit": "63cb18b44b39e2b532c87934fce7604c66c8c23f",
+  "source_check": "9 exact Git blobs, including both EFI applications and the seven baseline/QA inputs used by this rerun.",
+  "artifacts": [
+    {
+      "file": "W890-SAGE-0603-AiTweaker-VM.efi",
+      "type": "interactive VM EFI application",
+      "bytes": 20480,
+      "sha256": "691d10bb30d9997c9c3e09e8de948335849c9a9a986e1e93a7070850e2fedb0f",
+      "git_blob": "644b23e7739d22235d691f48170061d6d5686259"
+    },
+    {
+      "file": "W890-SAGE-0603-QA-WriteFailure.efi",
+      "type": "QA-only EFI application",
+      "bytes": 22016,
+      "sha256": "f31ff0d45211e03a94d4d01c285cde9fd65c728a421eed24e460b88bb48637a4",
+      "git_blob": "6660156a56136e8d4f56231eb4863ffb497fc6f1"
+    }
+  ],
+  "firmware_inputs": [
+    {
+      "input": "Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+      "bytes": 19883441,
+      "sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+      "accepted": true,
+      "exit_code": 0
+    },
+    {
+      "input": "Pro-WS-W890-SAGE-ASUS-0603.CAP",
+      "bytes": 67112960,
+      "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "accepted": true,
+      "exit_code": 0
+    },
+    {
+      "input": "Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP",
+      "bytes": 67112960,
+      "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+      "accepted": false,
+      "exit_code": 1
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "vars_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "accelerator": "TCG",
+    "network_devices": 0
+  },
+  "vm": {
+    "status": "passed",
+    "cold_boots": 7,
+    "passed_groups": 37,
+    "process_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boots": [
+      {
+        "boot": 1,
+        "efi": "ui",
+        "checks": 6,
+        "scope": "empty-state, enrollment and discard"
+      },
+      {
+        "boot": 2,
+        "efi": "qa",
+        "checks": 6,
+        "scope": "three real OVMF write rejections under injected attributes"
+      },
+      {
+        "boot": 3,
+        "efi": "ui",
+        "checks": 7,
+        "scope": "old credential after failed save, F10 and authorized change"
+      },
+      {
+        "boot": 4,
+        "efi": "ui",
+        "checks": 5,
+        "scope": "cross-boot old/new credentials, child entry and rejected clear"
+      },
+      {
+        "boot": 5,
+        "efi": "qa",
+        "checks": 5,
+        "scope": "second resident changes credentials and revokes stale UI grant"
+      },
+      {
+        "boot": 6,
+        "efi": "ui",
+        "checks": 5,
+        "scope": "rotated credential across boot and authorized clear"
+      },
+      {
+        "boot": 7,
+        "efi": "ui",
+        "checks": 3,
+        "scope": "cleared state and saved field across another boot"
+      }
+    ],
+    "initial_state": "Fresh copy of the OVMF variables template, chained across all seven QEMU processes.",
+    "final_pflash": {
+      "format": "EDK II authenticated-format store headers, VAR_ADDED",
+      "credential": {
+        "name": "W890SageAiTweakerCredential",
+        "guid": "f8cc3901-9791-5bd2-b99b-12f68c6b2168",
+        "attrs": 3,
+        "bytes": 128,
+        "generation": 4,
+        "mode": "disabled",
+        "salt_and_verifier_zero": true,
+        "record_checksum_valid": true
+      },
+      "saved_field": {
+        "name": "W890SageUiSample",
+        "guid": "f28fd585-e1c0-47b9-8b0f-17cc2a803652",
+        "attrs": 3,
+        "bytes": 1,
+        "value": 1
+      }
+    }
+  },
+  "platform_inputs": {
+    "launch": "x86_64 q35,accel=tcg (pc-q35-11.1, Q35 + ICH9); readonly OVMF CODE, writable private VARS, readonly removable USB FAT ESP at /EFI/BOOT/BOOTX64.EFI.",
+    "qemu_machine_names": 41,
+    "w890_machine_advertised": false,
+    "inventory": "Checked all 86 paths under W890-SAGE in the release tree and the local board track; inspected VM disk, saved-state and firmware filenames across local/BIOS, BIOS-firmware, BIOS-build-inputs and BIOS-private-current-evidence. The shared candidates were five Z790-HERO IMG files, one Z790-HERO RAW file and the two stock OVMF flash files.",
+    "board_specific_vm_checkpoint_identified": false,
+    "other_launchers": "The existing native-startup runner statically references IA32/x64 OVMF and its own EFI entry points. That diagnostic was not rerun here."
+  },
+  "scope": {
+    "production_ui_in_ovmf": true,
+    "oem_setup_executed": false,
+    "oem_administrator_user_runtime_tested": false,
+    "hardware_tested": false
+  }
+}

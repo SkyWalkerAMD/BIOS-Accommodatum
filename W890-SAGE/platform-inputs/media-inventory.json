@@ -1,0 +1,247 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "baseline_commit": "63cb18b44b39e2b532c87934fce7604c66c8c23f",
+  "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "qemu_distribution": {
+    "installer_sha512": "5bcf9eed634e8575a37b74f445af41a2fe4106da512d0c30c368301d4c105037fdfab40a5287367a28a957624cddebbc8c07e16c88ab6634f554cdf3d16bf543",
+    "firmware": {
+      "edk2-aarch64-code.fd": "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+      "edk2-arm-code.fd": "c632a04ddd55dfa7136a0a36790c72f5c9b52542ecba979bbeeb5ddef99acd64",
+      "edk2-arm-vars.fd": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+      "edk2-i386-code.fd": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+      "edk2-i386-secure-code.fd": "2c5e36fc70b391532ceff5bc9b410c6e0fb29b486906e91577f5818368b0ce78",
+      "edk2-i386-vars.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "edk2-loongarch64-code.fd": "edd5a67fe50f7597faecb2fe67c5733b9a31b0b345a2127c3c358a5737446ef7",
+      "edk2-loongarch64-vars.fd": "adbfcb31d6470ef090220baeb53559e26323b6cfb5e7614f879e89608a3ed748",
+      "edk2-riscv-code.fd": "c3b779f86671c0cadf9cbdb274917a20210aeceb6f58b42d68406cdddfa48869",
+      "edk2-riscv-vars.fd": "ea8094e953b1215444bd001ee1cf22818f1f7f8abcb158e62180cbaa6c1f70af",
+      "edk2-x86_64-code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+      "edk2-x86_64-secure-code.fd": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a"
+    },
+    "additional_roms_and_images": {
+      "efi-e1000.rom": "f37222fcdf0481bfbaf7a16d9aaf740aeb41d3d24c187801eb6e9a628cec0fc8",
+      "efi-e1000e.rom": "102c20348be2d0ebe45a77b076b31848182c2f7b4364775b6bc2ece6e97b4024",
+      "efi-eepro100.rom": "2b5b55ba8afae7b5ef7116606babf60e6ceaa531c345d54542857cc3fbe3912e",
+      "efi-ne2k_pci.rom": "9925e0a34547118110479d8fc4e01092a0a73e0a236416e9ff862655b46751f7",
+      "efi-pcnet.rom": "71c494fde94efa9871cf43868d7e3c8f4190e406d47a5102a2a21b36ded8a162",
+      "efi-rtl8139.rom": "4cdd69a7f5c6ce7aec3a3f20a034dc80e1d22aa37a739c364378952d997a32c7",
+      "efi-virtio.rom": "26be36901db7f8181c306cc62bd74891d8646528965a78e40cceadba5dd7c8e7",
+      "efi-vmxnet3.rom": "33e833123ad9831df94b2d623a17f91e4c779e3cb799baa97058f5972676a32a",
+      "hppa-firmware.img": "04f20553e93b723cdfc252ca098c50ed4d950920d0e26b4ae50fadee26b1a98d",
+      "hppa-firmware64.img": "ae9ddea11aad5c059625fd52e123f5d285b62b92ef7b810087bb467b3786e4a1",
+      "pxe-e1000.rom": "981a728f95b7a01645645e9b753cfb764c9eb59266fa888ac58d7008fbb48c10",
+      "pxe-eepro100.rom": "07b89a742e0f6d0e92dafe57b0f28c493436d0e1e07b7b77e728490c1f7b45dd",
+      "pxe-ne2k_pci.rom": "bb9c0eaad36b9b4ce26c5f348bd05a832c8bf83ef38391db0ce9b51de8523ac7",
+      "pxe-pcnet.rom": "92358396c05b3346c6bfd52bbf2a47978d0a8c6ddea932ee091a24faefbd489e",
+      "pxe-rtl8139.rom": "d491351e37a50eb5a40e98a9f6b4d85010ee60fb9e64129d65ea10839287f138",
+      "pxe-virtio.rom": "6994337fe07783a6233072e33771dc4f58260edc3269debe677a5227b264bfdc",
+      "qboot.rom": "9b9dfc6c25740d6225625570d71cab6805cc9216e68c8932e343266daaeb8c4b",
+      "s390-ccw.img": "1591cbcbaaf07f1b3869b2f6fcaf7005d24dbe7dfc9e32b6ed7f1606d8085ef5"
+    },
+    "names_containing_w890": 0,
+    "saved_state_or_platform_descriptor_names": 0
+  },
+  "media": {
+    "BIOS": {
+      "counts": {
+        "headers_read": 1929
+      },
+      "identified": {
+        "fat_disk": 5,
+        "iso9660_disc": 11,
+        "other_flat_media/raw": 1
+      }
+    },
+    "BIOS-build-inputs": {
+      "counts": {
+        "headers_read": 3
+      },
+      "identified": {
+        "packaged_qemu_flash": 2
+      }
+    },
+    "BIOS-firmware": {
+      "counts": {},
+      "identified": {}
+    },
+    "BIOS-private-current-evidence": {
+      "counts": {},
+      "identified": {}
+    },
+    "tracks": {
+      "counts": {
+        "headers_read": 5
+      },
+      "identified": {}
+    },
+    "parameters/boards": {
+      "counts": {},
+      "identified": {}
+    },
+    "parameters/bios_raw": {
+      "counts": {
+        "headers_read": 1
+      },
+      "identified": {}
+    },
+    "parameters/work": {
+      "counts": {
+        "headers_read": 6258
+      },
+      "identified": {}
+    },
+    "parameters/out": {
+      "counts": {},
+      "identified": {}
+    },
+    "other_project_caches_at_inspection": {
+      "counts": {
+        "headers_read": 5013
+      },
+      "identified": {
+        "fat_disk": 2,
+        "other_flat_media/fd": 1,
+        "other_flat_media/raw": 10,
+        "packaged_qemu_flash": 12,
+        "packaged_qemu_rom_or_image": 18,
+        "whole_file_is_nv_variable_fv": 22
+      }
+    }
+  },
+  "parameter_snapshots": [
+    {
+      "role": "S04",
+      "records": 542,
+      "sha256": "553b604815189c08034d12a121c58450361b5899b8fef803c34b87a709acf46c"
+    },
+    {
+      "role": "S05",
+      "records": 326,
+      "sha256": "1f1f458d681c1538a5a602cfffbe9af6ae33d5d3012676c00a303c8d0daa6028"
+    },
+    {
+      "role": "S06",
+      "records": 31,
+      "sha256": "9e556c56ab22c0595015764feca9ba99ad1590ac9f78a5177611294a9571f356"
+    },
+    {
+      "role": "S07",
+      "records": 38,
+      "sha256": "5950724a6528ab73d73f955f78f89dacdff0a6cfd5e31da9dc9a53b53082a32c"
+    },
+    {
+      "role": "S08",
+      "records": 36,
+      "sha256": "71c624397a60f7df35e4ebd55460c8349cb2eb268e74c50599e463c8a9786288"
+    },
+    {
+      "role": "S09",
+      "records": 67,
+      "sha256": "f30c10d021f72dacc8c7ff62047707b9dceb3eb89a71e043c7f03065263df42f"
+    }
+  ],
+  "factory_pcd": {
+    "peim_pe_sha256": "d9793c4596c7b3caef1b8d6929d1b2bab70d6253f30d2433c48f1c0815accc17",
+    "peim_raw_section_sha256": "3d34827d9e11c55f541f7968a733bce292e2012a62d1df7d04d6909a1056ff24",
+    "dxe_pe_sha256": "796ec13ebd9c1efdc7844c87b19851d832800f909338262786b95b509f0e9df4",
+    "dxe_raw_section_sha256": "8cc5efef65d5040c377dcbec607818f7f400242ea12417bacd2a032d2b56f9a9",
+    "local_tokens": 383,
+    "local_0x20_descriptor": "0x8006f98",
+    "local_0x20_initial_storage": "8 bytes in the zero-initialized range"
+  },
+  "published_board_tree": {
+    "commit": "63cb18b44b39e2b532c87934fce7604c66c8c23f",
+    "files": 86,
+    "saved_state_or_flat_image_names": 0,
+    "dsc_fdf_names": 0
+  },
+  "pcd_in_test_code_files_by_sha256": {
+    "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a": {
+      "PEI": {
+        "local_tokens": 30,
+        "image_sha256": "bbc688d0d9e27e5a4738fde1051b1d8d7db0884fc4d96573718e8306a816756e",
+        "database_sha256": "68e67de1cfd7f2311089e992b4a298899ba0e95a3b0f8120d81b118d38663893"
+      },
+      "DXE": {
+        "local_tokens": 30,
+        "image_sha256": "dbc5649c92259380db31cb3206a8d09f5aa2617964de01522f8f056d040a5ca2",
+        "database_sha256": "9d43f7aa3f71212e5c6266de1f35ab0010e0dba1c496e22f3f1704cf81e0794d"
+      },
+      "local_0x20": {
+        "stage": "DXE",
+        "descriptor": "0x40001a4",
+        "datum_type_nibble": 4
+      }
+    },
+    "c5f491455c4fc14890687d077b46880843a2c8ab679de451e6c4c56a204ca44b": {
+      "PEI": {
+        "local_tokens": 30,
+        "image_sha256": "bbc688d0d9e27e5a4738fde1051b1d8d7db0884fc4d96573718e8306a816756e",
+        "database_sha256": "68e67de1cfd7f2311089e992b4a298899ba0e95a3b0f8120d81b118d38663893"
+      },
+      "DXE": {
+        "local_tokens": 31,
+        "image_sha256": "dbc5649c92259380db31cb3206a8d09f5aa2617964de01522f8f056d040a5ca2",
+        "database_sha256": "cba14acb765d13e7ca3251448eb3a174a5bf0bc942fdb2e486a9f6120b784eac"
+      },
+      "local_0x20": {
+        "stage": "DXE",
+        "descriptor": "0x40001a4",
+        "datum_type_nibble": 4
+      }
+    }
+  },
+  "method": {
+    "filename_extensions_examined": [
+      "",
+      ".avhd",
+      ".avhdx",
+      ".bin",
+      ".bios",
+      ".cap",
+      ".checkpoint",
+      ".ckpt",
+      ".dat",
+      ".fd",
+      ".flash",
+      ".img",
+      ".iso",
+      ".libvirt",
+      ".mem",
+      ".nvram",
+      ".ova",
+      ".ovf",
+      ".pflash",
+      ".pvs",
+      ".qcow",
+      ".qcow2",
+      ".qed",
+      ".raw",
+      ".rom",
+      ".sav",
+      ".save",
+      ".snap",
+      ".snapshot",
+      ".spi",
+      ".state",
+      ".vbox",
+      ".vdi",
+      ".vhd",
+      ".vhdx",
+      ".vma",
+      ".vmcx",
+      ".vmdk",
+      ".vmem",
+      ".vmgs",
+      ".vmrs",
+      ".vmsd",
+      ".vmsn",
+      ".vmss",
+      ".vmstate",
+      ".vmx",
+      ".vmxf"
+    ],
+    "scope": "Current regular files in the listed roots. Inspect header/footer and filenames; skip .git, links and this round's output. Archive directories are covered by audit_archives.py. Flat-media classification alone does not establish board compatibility."
+  }
+}

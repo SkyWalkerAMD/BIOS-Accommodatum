@@ -1,0 +1,254 @@
+{
+  "all_root_counts": {
+    "loose_regular_files": 35931,
+    "lzma_payload_has_checksummed_firmware_volume": 1,
+    "matching_public_stock_cap": 2,
+    "matching_public_stock_zip": 1,
+    "member_regular_files": 33408
+  },
+  "all_roots_archive_occurrences": {
+    "nested": {
+      "fat12_or_fat16": 12,
+      "iso9660": 1
+    },
+    "top_level": {
+      "fat12_or_fat16": 5,
+      "iso9660": 11,
+      "lzma": 1,
+      "zip": 37
+    }
+  },
+  "all_roots_descriptor_name_matches": 0,
+  "all_roots_distinct_container_contents": 62,
+  "all_roots_pcd_section_matches": 0,
+  "all_roots_read_or_format_errors": 0,
+  "all_roots_source_files_over_limit": 0,
+  "all_roots_source_files_scanned": 39178,
+  "board": "ASUS Pro WS W890-SAGE 0603",
+  "method": {
+    "archives": "Count each named occurrence, including nested diagnostic FAT images. Distinct container contents use SHA-256 internally across paths. Member totals count regular files at each opened level, never directory entries.",
+    "descriptor_extensions": [
+      "dsc",
+      "fdf",
+      "dec",
+      "inf",
+      "sdl",
+      "cif",
+      "veb",
+      "vfr",
+      "sd",
+      "uni",
+      "bsf"
+    ],
+    "files": "Current regular files, including hidden working files. Excludes .git metadata and links.",
+    "limits": {
+      "max_container_bytes": 268435456,
+      "max_container_depth": 8,
+      "max_source_bytes": 33554432
+    },
+    "scope": "Container selection uses filename extensions. ZIP/ISO9660/FAT12-16 directories are read, nested containers are traversed, and a standalone LZMA is expanded and checked for a valid FV header. Firmware executables and FV internals are not searched as platform source. Files outside the named roots, unreferenced Git objects and private archive contents are not exported.",
+    "text": "Scan recognized source/configuration/text file extensions for EDK II [Pcds...] sections, including ASCII-compatible UTF-16. Matches count files, not individual lines."
+  },
+  "roots": {
+    "local/BIOS": {
+      "archive_occurrences": {
+        "nested": {
+          "fat12_or_fat16": 11
+        },
+        "top_level": {
+          "fat12_or_fat16": 5,
+          "iso9660": 11,
+          "lzma": 1,
+          "zip": 20
+        }
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {
+          "opened": 18590
+        },
+        "member": {
+          "opened": 118
+        }
+      },
+      "counts": {
+        "loose_regular_files": 26149,
+        "lzma_payload_has_checksummed_firmware_volume": 1,
+        "member_regular_files": 206
+      },
+      "distinct_container_contents": 43,
+      "errors_or_unsupported": {}
+    },
+    "local/BIOS-build-inputs": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {
+          "zip": 5
+        }
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {},
+        "member": {
+          "opened": 10512
+        }
+      },
+      "counts": {
+        "loose_regular_files": 12,
+        "member_regular_files": 14682
+      },
+      "distinct_container_contents": 5,
+      "errors_or_unsupported": {}
+    },
+    "local/BIOS-firmware": {
+      "archive_occurrences": {
+        "nested": {
+          "fat12_or_fat16": 1,
+          "iso9660": 1
+        },
+        "top_level": {
+          "zip": 6
+        }
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {},
+        "member": {
+          "opened": 2452
+        }
+      },
+      "counts": {
+        "loose_regular_files": 10,
+        "member_regular_files": 2497
+      },
+      "distinct_container_contents": 8,
+      "errors_or_unsupported": {}
+    },
+    "local/BIOS-private-current-evidence": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {
+          "zip": 5
+        }
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {
+          "opened": 1
+        },
+        "member": {
+          "opened": 4096
+        }
+      },
+      "counts": {
+        "loose_regular_files": 12,
+        "member_regular_files": 16019
+      },
+      "distinct_container_contents": 5,
+      "errors_or_unsupported": {}
+    },
+    "parameter-project/bios_raw/asus-pro-ws-w890-sage": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {
+          "zip": 1
+        }
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {},
+        "member": {
+          "opened": 1
+        }
+      },
+      "counts": {
+        "loose_regular_files": 3,
+        "matching_public_stock_cap": 2,
+        "matching_public_stock_zip": 1,
+        "member_regular_files": 4
+      },
+      "distinct_container_contents": 1,
+      "errors_or_unsupported": {}
+    },
+    "parameter-project/boards/asus-pro-ws-w890-sage": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {}
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {
+          "opened": 5
+        },
+        "member": {}
+      },
+      "counts": {
+        "loose_regular_files": 7
+      },
+      "distinct_container_contents": 0,
+      "errors_or_unsupported": {}
+    },
+    "parameter-project/out/asus-pro-ws-w890-sage": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {}
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {},
+        "member": {}
+      },
+      "counts": {
+        "loose_regular_files": 1
+      },
+      "distinct_container_contents": 0,
+      "errors_or_unsupported": {}
+    },
+    "parameter-project/work/asus-pro-ws-w890-sage": {
+      "archive_occurrences": {
+        "nested": {},
+        "top_level": {}
+      },
+      "build_descriptor_name_matches": {
+        "loose": {},
+        "member": {}
+      },
+      "build_source_text_checks": {
+        "loose": {
+          "opened": 3403
+        },
+        "member": {}
+      },
+      "counts": {
+        "loose_regular_files": 9737
+      },
+      "distinct_container_contents": 0,
+      "errors_or_unsupported": {}
+    }
+  },
+  "source_history_local_BIOS": {
+    "descriptor_names": {},
+    "distinct_changed_paths_across_all_local_refs": 7204
+  }
+}

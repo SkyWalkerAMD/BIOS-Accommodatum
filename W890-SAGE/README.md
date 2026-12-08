@@ -1,5 +1,7 @@
 # ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
 
+已核查本地镜像、保存状态、归档与构建描述。直接从本板原厂 BIOS 区启动 Q35，两次冷启动均停在 SEC 的首次临时内存写后读回检查，POST 为 `D1`。当前输入仍未让本板 PCD 和原厂 DXE 在同一 QEMU 来宾完成协作。[平台清单、原厂复位实测与下一验收事件](platform-inputs/README.md)
+
 原厂菜单启动复查已使 Setup 的九项依赖在 QEMU 中实际满足八项。第一项缺失服务由本板原厂 DXE 注册，第二个 DXE 与 AMITSE 均在读取本地 PCD token `0x20` 时停住。单独以本板 PCD 组件回放时，两个原厂 DXE 均完成注册。Q35 计时器对齐后，F2 与方向键未进入 ASUS Security。原生密码与 F10 待验，原有 VM01 的 37 组回归已从空白变量重新通过。[原厂启动报告、复现命令与诊断产物](native-startup/README.md)
 
 ## VM01 测试应用

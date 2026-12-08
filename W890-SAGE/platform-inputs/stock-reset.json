@@ -1,0 +1,398 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "bios_region": {
+    "capsule_header_bytes": 4096,
+    "spi_bytes": 67108864,
+    "flmap0": "0x40003",
+    "region_table_spi_offset": "0x40",
+    "flreg1": "0x3fff1000",
+    "spi_start": "0x1000000",
+    "spi_end_exclusive": "0x4000000",
+    "bytes": 50331648,
+    "sha256": "749ec613464329ae56d77becbd9f5583fa5699f6b50f188db121f2b33ed69eed"
+  },
+  "stock_sec_files": [
+    {
+      "fv_guid": "1638673d-efe6-400b-951f-abac2cb31c60",
+      "fv_rom_offset": "0x2a40000",
+      "ffs_guid": "53ab1acd-edb1-4e3a-a2c7-978d721d179d",
+      "ffs_rom_offset": "0x2a401c0",
+      "ffs_sha256": "357f6eeb2fc506f1d91dcafa6f361751bb160849546d4155fb7a05ca0949786b",
+      "sections": [
+        {
+          "type": "RAW",
+          "rom_start": 44302812,
+          "end_exclusive": 44302812
+        },
+        {
+          "type": "TE",
+          "rom_start": 44302816,
+          "end_exclusive": 44304472
+        }
+      ]
+    },
+    {
+      "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+      "fv_rom_offset": "0x2b00000",
+      "ffs_guid": "c2f9ae46-3437-4fef-9cb1-9a568b282fee",
+      "ffs_rom_offset": "0x2b00a10",
+      "ffs_sha256": "147fe9c2e775755f0c13e002dea1424c6456974aad0721ac49fb098a5e5b89f7",
+      "sections": [
+        {
+          "type": "RAW",
+          "rom_start": 45091372,
+          "end_exclusive": 45091372
+        },
+        {
+          "type": "TE",
+          "rom_start": 45091376,
+          "end_exclusive": 45100456
+        }
+      ]
+    },
+    {
+      "fv_guid": "52f1afb6-78a6-448f-8274-f370549ac5d0",
+      "fv_rom_offset": "0x2e1c000",
+      "ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+      "ffs_rom_offset": "0x2e1c118",
+      "ffs_sha256": "befeab4930d470a6b6b725e09d04c39e6b4f964aedc986d125ced63ca3248bfa",
+      "sections": [
+        {
+          "type": "RAW",
+          "rom_start": 48349492,
+          "end_exclusive": 48349492
+        },
+        {
+          "type": "TE",
+          "rom_start": 48349496,
+          "end_exclusive": 48362672
+        }
+      ]
+    },
+    {
+      "fv_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+      "fv_rom_offset": "0x2e3e000",
+      "ffs_guid": "1ba0062e-c779-4582-8566-336ae8f78f09",
+      "ffs_rom_offset": "0x2ff9498",
+      "ffs_sha256": "36e2dc53db164d534a97360a06441b3adc0bf86e02c32e297228c627a8c664f6",
+      "sections": [
+        {
+          "type": "RAW",
+          "rom_start": 50304180,
+          "end_exclusive": 50304180
+        },
+        {
+          "type": "PE32",
+          "rom_start": 50304184,
+          "end_exclusive": 50331576
+        },
+        {
+          "type": "RAW",
+          "rom_start": 50331580,
+          "end_exclusive": 50331580
+        },
+        {
+          "type": "RAW",
+          "rom_start": 50331584,
+          "end_exclusive": 50331648
+        }
+      ]
+    }
+  ],
+  "machine": "q35,accel=tcg",
+  "cpu": "max,vendor=GenuineIntel",
+  "vcpus": 1,
+  "memory_mib": 512,
+  "qemu_sha256": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "readonly_rom": true,
+  "ovmf_used": false,
+  "guest_disks": 0,
+  "cold_boots": [
+    {
+      "qemu": {
+        "micro": 0,
+        "minor": 1,
+        "major": 11
+      },
+      "readonly_rom_windows": [
+        {
+          "physical_start": "0xfd000000",
+          "physical_end_inclusive": "0xfebfffff",
+          "rom_offset": "0x0"
+        },
+        {
+          "physical_start": "0xfec01000",
+          "physical_end_inclusive": "0xfecfffff",
+          "rom_offset": "0x1c01000"
+        },
+        {
+          "physical_start": "0xfed00400",
+          "physical_end_inclusive": "0xfedfffff",
+          "rom_offset": "0x1d00400"
+        },
+        {
+          "physical_start": "0xfef00000",
+          "physical_end_inclusive": "0xffffffff",
+          "rom_offset": "0x1f00000"
+        }
+      ],
+      "samples": [
+        {
+          "phase": "cpu_reset",
+          "linear_pc": "0xfffffff0",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2fffff0",
+          "direct_self_branch": false,
+          "stock_ffs_guid": "1ba0062e-c779-4582-8566-336ae8f78f09",
+          "stock_section": "RAW",
+          "section_offset": "0x30"
+        },
+        {
+          "phase": "run_1",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 0.25,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_2",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 0.75,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_3",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 2.0,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_4",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 4.0,
+          "before_sampling": "running"
+        }
+      ],
+      "sec_temporary_memory": {
+        "base": "0xfe800000",
+        "bytes": 2097152,
+        "fill_word": "0x5aa55aa5",
+        "expected_verify_word": "0xa55aa55a",
+        "qmp_first_word": "0xffffffff",
+        "entire_range_in_readonly_pc_bios": true,
+        "store_and_compare_segment_bases_zero": true,
+        "standard_model_properties": {
+          "machine": {
+            "qom_property_count": 59,
+            "cache_or_evict_names": [
+              "smp-cache"
+            ]
+          },
+          "cpu": {
+            "qom_property_count": 540,
+            "cache_or_evict_names": [
+              "host-cache-info",
+              "l3-cache",
+              "legacy-cache",
+              "x-consistent-cache",
+              "x-l1-cache-per-thread"
+            ]
+          }
+        },
+        "tcg_instructions_checked_against_stock": 30,
+        "msr_index": "0x2e0",
+        "first_msr_write": "0x1",
+        "next_msr_read": "0x0",
+        "second_msr_write": "0x2",
+        "first_store_comparison_failed": true,
+        "observed_failure_word_address": "0xfe800000",
+        "post_port": "0x80",
+        "post_code": "0xd1"
+      },
+      "initial_frame_sha256": "15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03",
+      "final_frame_sha256": "15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03",
+      "same_frame": true,
+      "stationary_stock_sec_loop": true
+    },
+    {
+      "qemu": {
+        "micro": 0,
+        "minor": 1,
+        "major": 11
+      },
+      "readonly_rom_windows": [
+        {
+          "physical_start": "0xfd000000",
+          "physical_end_inclusive": "0xfebfffff",
+          "rom_offset": "0x0"
+        },
+        {
+          "physical_start": "0xfec01000",
+          "physical_end_inclusive": "0xfecfffff",
+          "rom_offset": "0x1c01000"
+        },
+        {
+          "physical_start": "0xfed00400",
+          "physical_end_inclusive": "0xfedfffff",
+          "rom_offset": "0x1d00400"
+        },
+        {
+          "physical_start": "0xfef00000",
+          "physical_end_inclusive": "0xffffffff",
+          "rom_offset": "0x1f00000"
+        }
+      ],
+      "samples": [
+        {
+          "phase": "cpu_reset",
+          "linear_pc": "0xfffffff0",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2fffff0",
+          "direct_self_branch": false,
+          "stock_ffs_guid": "1ba0062e-c779-4582-8566-336ae8f78f09",
+          "stock_section": "RAW",
+          "section_offset": "0x30"
+        },
+        {
+          "phase": "run_1",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 0.25,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_2",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 0.75,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_3",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 2.0,
+          "before_sampling": "running"
+        },
+        {
+          "phase": "run_4",
+          "linear_pc": "0xffe1ced2",
+          "paging": false,
+          "interrupt_flag": false,
+          "matches_stock_bytes": true,
+          "rom_offset": "0x2e1ced2",
+          "direct_self_branch": true,
+          "stock_ffs_guid": "5b94e419-c795-414d-a0d4-b80a877be5fe",
+          "stock_section": "TE",
+          "section_offset": "0xd9a",
+          "resume_seconds": 4.0,
+          "before_sampling": "running"
+        }
+      ],
+      "sec_temporary_memory": {
+        "base": "0xfe800000",
+        "bytes": 2097152,
+        "fill_word": "0x5aa55aa5",
+        "expected_verify_word": "0xa55aa55a",
+        "qmp_first_word": "0xffffffff",
+        "entire_range_in_readonly_pc_bios": true,
+        "store_and_compare_segment_bases_zero": true,
+        "standard_model_properties": {
+          "machine": {
+            "qom_property_count": 59,
+            "cache_or_evict_names": [
+              "smp-cache"
+            ]
+          },
+          "cpu": {
+            "qom_property_count": 540,
+            "cache_or_evict_names": [
+              "host-cache-info",
+              "l3-cache",
+              "legacy-cache",
+              "x-consistent-cache",
+              "x-l1-cache-per-thread"
+            ]
+          }
+        },
+        "tcg_instructions_checked_against_stock": 30,
+        "msr_index": "0x2e0",
+        "first_msr_write": "0x1",
+        "next_msr_read": "0x0",
+        "second_msr_write": "0x2",
+        "first_store_comparison_failed": true,
+        "observed_failure_word_address": "0xfe800000",
+        "post_port": "0x80",
+        "post_code": "0xd1"
+      },
+      "initial_frame_sha256": "15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03",
+      "final_frame_sha256": "15e7d086f38e02fb3b8af538b68d76619b0ecf56927333e1ba7510e79346fb03",
+      "same_frame": true,
+      "stationary_stock_sec_loop": true
+    }
+  ],
+  "outcome": "BLOCKED_IN_STOCK_SEC",
+  "proximate_cause": "SEC_TEMPORARY_MEMORY_READBACK_FAILED_IN_READONLY_ROM_WINDOW",
+  "ordinary_q35_option_restoring_this_temporary_memory_verified": false,
+  "pcd_entry_observed": false,
+  "native_setup_observed": false,
+  "physical_hardware": false
+}
