@@ -1,0 +1,11 @@
+// Merge these tokens into the OEM Setup string package.
+#langdef en-US "English"
+
+#string STR_W890_SET        #language en-US "Set or change Ai Tweaker password"
+#string STR_W890_SET_HELP   #language en-US "Register an independent Ai Tweaker password or change it using the current password."
+#string STR_W890_CLEAR      #language en-US "Clear Ai Tweaker password"
+#string STR_W890_CLEAR_HELP #language en-US "Verify the current Ai Tweaker password to turn off this protection."
+#string STR_W890_UNLOCK     #language en-US "Enter Ai Tweaker password"
+#string STR_W890_CURRENT    #language en-US "Enter current Ai Tweaker password"
+#string STR_W890_NEW        #language en-US "Enter new Ai Tweaker password"
+#string STR_W890_CONFIRM    #language en-US "Confirm new Ai Tweaker password"

@@ -1,0 +1,16 @@
+/* Include inside the OEM Security form (0x271D), outside any suppression scope. */
+action
+  questionid = W890_SET_PASSWORD,
+  prompt = STRING_TOKEN(STR_W890_SET),
+  help   = STRING_TOKEN(STR_W890_SET_HELP),
+  flags  = INTERACTIVE,
+  config = STRING_TOKEN(0),
+endaction;
+
+action
+  questionid = W890_CLEAR_PASSWORD,
+  prompt = STRING_TOKEN(STR_W890_CLEAR),
+  help   = STRING_TOKEN(STR_W890_CLEAR_HELP),
+  flags  = INTERACTIVE,
+  config = STRING_TOKEN(0),
+endaction;

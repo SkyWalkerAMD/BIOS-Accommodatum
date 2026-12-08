@@ -1,0 +1,70 @@
+{
+  "library_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+  "test_owner_efi_sha256": "5efc6eb716145c9d8e18b5ab8ce78620b6f45422a542f15cb2ce4b220897d9b8",
+  "code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "passed_checks": 33,
+  "boots": [
+    {
+      "cold_boot": 1,
+      "checks": [
+        "EMPTY",
+        "OWNER",
+        "SECURITY",
+        "STOCK_PASSWORDS",
+        "ACTION_PHASE",
+        "ROLE",
+        "CONFIRM",
+        "ROLE_LOST",
+        "ENROLL",
+        "WRONG",
+        "UNLOCK",
+        "SUBTREE",
+        "UNTAGGED",
+        "EDIT",
+        "LEAVE",
+        "SUBMIT",
+        "RELOCK",
+        "RETURN_SECURITY",
+        "WRONG_CHANGE",
+        "ROTATE",
+        "STALE_SUBMIT"
+      ],
+      "nv_generation": 2,
+      "nv_mode": "enabled",
+      "independent_nv_readback": true
+    },
+    {
+      "cold_boot": 2,
+      "checks": [
+        "COLD_OLD",
+        "MODAL_EXIT",
+        "COLD_NEW",
+        "STAGE",
+        "OTHER_READER",
+        "EXIT_DISCARD",
+        "SECURITY_AGAIN",
+        "WRONG_CLEAR",
+        "USER_CLEAR",
+        "CLEAR",
+        "LIVE_RECHECK"
+      ],
+      "nv_generation": 3,
+      "nv_mode": "disabled",
+      "independent_nv_readback": true
+    },
+    {
+      "cold_boot": 3,
+      "checks": [
+        "COLD_CLEAR"
+      ],
+      "nv_generation": 3,
+      "nv_mode": "disabled",
+      "independent_nv_readback": true
+    }
+  ],
+  "runtime": "OVMF x64 with UEFI GetVariable, SetVariable and RNG; synthetic owner role and masked-dialog callbacks",
+  "clock": "OVMF timer with a test-only advance after a rejected password",
+  "oem_setup_executed": false,
+  "hardware_tested": false
+}

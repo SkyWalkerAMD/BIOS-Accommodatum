@@ -1,0 +1,34 @@
+{
+  "artifact": "W890-SAGE-0603-AiTweaker-OEM.lib",
+  "kind": "x64 freestanding COFF static library for the OEM Setup build",
+  "bytes": 24210,
+  "sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "protected_forms": 27,
+  "coff_members_read_back": {
+    "password_core.obj": "8173d04f2e73b9a82a74618b3fcee3d758c3e583a9c8fbd91b6a8c178c18ca88",
+    "password_crypto.obj": "8af8d35c7c0726ec818cb355f7cf7bc8c516eaf3ee115aaa9c8ae8652da80b1a",
+    "w890_store.obj": "d8554e28394427312896597378271646046e9fcc319dca469a04dabc22b68c96",
+    "gate.obj": "c6054ea58d8cc244b7db96ed0e99ab6ff3e47b28f07c5c85e6e1946a479931a2",
+    "policy.obj": "e0eaafcfbcf1bcc72693b06d3776d4d71f35eb4fb15aeec225310979592019f9"
+  },
+  "menu": {
+    "vfr_compiler_sha256": "3f3d7f2f1ce9867a0cb964abbfcd979babac792aa4da7d57295136b6780cf8a7",
+    "review_form_package_sha256": "e7d5691ee99208db5ff804836e1818d768eaf0f2bfdf843e83cbe92dfd7e6546",
+    "review_form_package_bytes": 99,
+    "stock_security_form": "0x271d",
+    "action_question_ids": [
+      "0x70f2",
+      "0x70f3"
+    ],
+    "callback_flag": 4,
+    "varstore_id": 0,
+    "strings_checked": 8,
+    "factory_menu_modified": false
+  },
+  "compiler": "Zig 0.14.1",
+  "integrated_in_asus_setup": false,
+  "flashable_cap": null
+}
