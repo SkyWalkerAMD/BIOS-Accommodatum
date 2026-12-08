@@ -1,5 +1,7 @@
 # ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
 
+在 A5710 原厂代码的离线对照中，测试程序登记 `0x70F2` 后，AMITSE 的一次 Enter 使同一 Setup 依次分派 `CHANGING`、`CHANGED`。两个阶段返回时计数分别为 1、1，再重绘两次仍为 1。原厂控件在内存字符缓冲绘出了完整中文标题。原生 Security 菜单及启动注册仍缺本板构建接口。[计数与绘制记录](security-action/README.md) · [可直接转交维护方的中文请求](security-action/maintainer-request.zh-CN.md)
+
 本板原厂 0507 和 0603 的 Security 页都只有 Administrator/User 两个可见密码项。对 0603 的回放中，原厂 Setup 在登记 353 项后收到测试输入 `0x70F2`，返回 `EFI_UNSUPPORTED`。旧工程、迁移备份、Git 历史及 Releases 也未找到能为这个 Setup 登记新动作的板级构建目标。目前没有可供 USB BIOS FlashBack 测试的修改版 CAP。[候选来源、排除依据与所缺接口](source-search/README.md) · [原厂签名与恢复包](oem-integration/README.md)
 
 现有 x64 密码库在 OVMF 测试所有者下完成 A 改 B，重开测试会话和另一次冷启动均拒 A、接受 B。原厂 Ai Tweaker 的普通入口和页签截至选页均未读取独立凭据。本轮沿用 40＋4 项库检查、37 组 VM 回归和异板拒绝记录。[原厂回调及两端执行范围](oem-integration/factory-session.md)

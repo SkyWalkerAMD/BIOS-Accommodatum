@@ -1,0 +1,103 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "compiled_question_rows": 871,
+  "setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "amitse_setup_data_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "stock_formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "stock_security": "0x271d",
+  "stock_security_controls": 15,
+  "question": "0x70f2",
+  "question_in_stock_menu": false,
+  "startup_registry_counts": [
+    33,
+    327,
+    353
+  ],
+  "new_question_registered_at_stock_startup": false,
+  "registration_initiator": "host test",
+  "registry_after_test_request": 354,
+  "registrar_and_dispatcher": "original A5710 Setup",
+  "selection": "one fixture Enter delivered to the original AMITSE ACTION key method per selection",
+  "review_formset": "4f33e7a5-2624-44a8-964f-c7968b450bcb",
+  "review_package_sha256": "3743623ea7cd4c9b7e5672af397451547d6dacdcb06b5eff1851187bdf32d1d6",
+  "chinese_title_read_from_draw_buffer": "设置或更改 Ai Tweaker 密码",
+  "draw": "original AMITSE method for a standalone test control, review strings and RAM text cells",
+  "events": [
+    {
+      "event": "Enter before test registration",
+      "setup_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "setup_returns": [
+        "0x8000000000000003",
+        "0x8000000000000003"
+      ],
+      "registered_phases": [],
+      "counter_at_phase_return": [
+        0,
+        0
+      ],
+      "counter_before": 0,
+      "counter_after": 0
+    },
+    {
+      "event": "initial draw",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 0,
+      "counter_after": 0
+    },
+    {
+      "event": "one Enter",
+      "setup_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "setup_returns": [
+        "0x0",
+        "0x0"
+      ],
+      "registered_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "counter_at_phase_return": [
+        1,
+        1
+      ],
+      "counter_before": 0,
+      "counter_after": 1
+    },
+    {
+      "event": "ordinary redraw",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 1,
+      "counter_after": 1
+    },
+    {
+      "event": "second ordinary redraw",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 1,
+      "counter_after": 1
+    }
+  ],
+  "credential_reads": 0,
+  "set_variable_calls": 0,
+  "authenticated_asus_session": false,
+  "whole_native_page_rendered": false,
+  "board_integration_built": false,
+  "flashback_candidate": false
+}
