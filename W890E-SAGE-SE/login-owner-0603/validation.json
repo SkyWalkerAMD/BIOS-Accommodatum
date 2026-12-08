@@ -1,0 +1,91 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "firmware_id": "A5709",
+  "version": "0603",
+  "baseline_commit": "9f690fdfb802e4c35b137d3665a95ea2eadf8630",
+  "factory_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "review_sha256": "8f66efba03fc601e97742a736f5520dec6853e1220645603fce5602f94b92e02",
+  "review_amitse_sha256": "2ba013f1cd5d14d570f8a76c559ef6ab832ba992def5bd8ca250726a74320a37",
+  "stock_and_review_evidence_equal": true,
+  "console": {
+    "raw_match_owner": "AMITSE",
+    "raw_result": "0=no match, 1=User slot, 2=Administrator slot",
+    "result_notifications": "effective privilege, empty interface",
+    "live_authenticated_principal_for_Security": "unverified"
+  },
+  "other_match_source": {
+    "provider": "AMITSE",
+    "check": "classifies input provided to this call",
+    "reads_current_console_login": false,
+    "consumer_ffs": "1c5c6e7e-552a-443e-9a04-7408adee99d3",
+    "observed_consumer_use": "BIOS attribute registry in Redfish-related DXE"
+  },
+  "notification_lifetime": {
+    "prompt_exit": "common to a failed attempt sequence and successful prompt completion",
+    "subscriber": "DxeFrb",
+    "subscriber_receives_authenticated_principal": false,
+    "logout_or_user_switch_established": false
+  },
+  "SetupEnter_publishers_observed": [
+    "AMITSE",
+    "1c5c6e7e-552a-443e-9a04-7408adee99d3"
+  ],
+  "coverage": {
+    "factory": {
+      "PE32": 577,
+      "TE": 30,
+      "distinct_code_ffs": 608,
+      "distinct_lzma_sections": 43,
+      "firmware_volumes": 27,
+      "streams": 44
+    },
+    "review": {
+      "PE32": 577,
+      "TE": 30,
+      "distinct_code_ffs": 608,
+      "distinct_lzma_sections": 42,
+      "firmware_volumes": 27,
+      "streams": 43
+    }
+  },
+  "contiguous_guid_in_executable": {
+    "candidate_check_interface": [
+      "1c5c6e7e-552a-443e-9a04-7408adee99d3",
+      "b1da0adf-4f77-4070-a88e-bffe1c60529a"
+    ],
+    "uefi_user_manager": [
+      "beaeffe1-0633-41b5-913c-9389339c2927"
+    ],
+    "prompt_enter": [
+      "9d0cea63-745b-417d-bba4-e5193061c907"
+    ],
+    "prompt_exit": [
+      "9d0cea63-745b-417d-bba4-e5193061c907"
+    ]
+  },
+  "setup_strings": {
+    "english_strings": 5134,
+    "firmware_exit_labels": [
+      "Discard Changes & Exit",
+      "Save Changes & Reset"
+    ],
+    "account_exit_term_matches": 0,
+    "scope": "Setup en-US string package only"
+  },
+  "verified_console_login_invalidation_source": null,
+  "linked_review_owner": {
+    "owner_getter": "returns NULL",
+    "role_check_used_at": [
+      "open",
+      "revalidation"
+    ],
+    "authenticated_console_login_available": false
+  },
+  "historical_source_contract": {
+    "snapshot_sha256": "dc460c9deb7936632d72c36b23f386d178a0c3b9ba931b8059b00202d77a4e80",
+    "observer_header_sha256": "4bc409a8415120d74f35c3256158a279e96b03d20d4da90db8df3a04463ff2ef",
+    "observer_source_sha256": "9cf2063cef1e8d0d9f7d4c4ad885d65a798765d5be2800b9df504fa05b3a93a2",
+    "native_visit": "minted on outer browser loop entry and cleared at its exit",
+    "end_boot": "revokes observer access at ExitBootServices"
+  }
+}

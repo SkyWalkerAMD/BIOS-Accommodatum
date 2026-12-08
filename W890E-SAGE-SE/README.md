@@ -1,5 +1,7 @@
 # ASUS Pro WS W890E-SAGE SE
 
+[0603 本地登录身份、失效时点与固件维护方接口请求](login-owner-0603/README.md)
+
 [0603 原生 Security 改密整包离线审查件、双构建和管理员登录接口缺项](selection-cap-0603/README.md)
 
 [0603 历史 AMITSE 与整包回读、Security 选中项修补及管理员接口缺项](history-0603/README.md)
