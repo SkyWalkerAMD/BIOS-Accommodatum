@@ -1,9 +1,9 @@
 {
   "library_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
-  "test_owner_efi_sha256": "5efc6eb716145c9d8e18b5ab8ce78620b6f45422a542f15cb2ce4b220897d9b8",
+  "test_owner_efi_sha256": "d747c359851eee2a44b49f185b5d5aa30eb9299c500fa4d0a9298ba1f5bc54b9",
   "code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
   "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
-  "passed_checks": 33,
+  "passed_checks": 40,
   "boots": [
     {
       "cold_boot": 1,
@@ -26,7 +26,14 @@
         "SUBMIT",
         "RELOCK",
         "RETURN_SECURITY",
+        "ENABLED_SNAPSHOT",
+        "CHANGE_ORIGIN",
+        "CHANGE_USER",
+        "CHANGE_ROLE_LOST",
         "WRONG_CHANGE",
+        "CHANGE_MISMATCH",
+        "CHANGE_CANCEL",
+        "CHANGE_REJECTED_WRITE",
         "ROTATE",
         "STALE_SUBMIT"
       ],
@@ -63,6 +70,117 @@
       "independent_nv_readback": true
     }
   ],
+  "enabled_change_cases": [
+    {
+      "verified_guest_marker": "CHANGE_USER",
+      "status": "AP_DENIED",
+      "prompt_sequence": [],
+      "fixture_role_queries": 1,
+      "set_variable_calls": 0,
+      "ovmf_write_status": null,
+      "library_post_write_read_matches_direct_get": null,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "CHANGE_ROLE_LOST",
+      "status": "AP_DENIED",
+      "prompt_sequence": [
+        "current",
+        "new",
+        "confirm"
+      ],
+      "fixture_role_queries": 2,
+      "set_variable_calls": 0,
+      "ovmf_write_status": null,
+      "library_post_write_read_matches_direct_get": null,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "WRONG_CHANGE",
+      "status": "AP_DENIED",
+      "prompt_sequence": [
+        "current",
+        "new",
+        "confirm"
+      ],
+      "fixture_role_queries": 2,
+      "set_variable_calls": 0,
+      "ovmf_write_status": null,
+      "library_post_write_read_matches_direct_get": null,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "CHANGE_MISMATCH",
+      "status": "AP_BAD_ARGUMENT",
+      "prompt_sequence": [
+        "current",
+        "new",
+        "confirm"
+      ],
+      "fixture_role_queries": 1,
+      "set_variable_calls": 0,
+      "ovmf_write_status": null,
+      "library_post_write_read_matches_direct_get": null,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "CHANGE_CANCEL",
+      "status": "AP_CANCELLED",
+      "prompt_sequence": [
+        "current",
+        "new"
+      ],
+      "fixture_role_queries": 1,
+      "set_variable_calls": 0,
+      "ovmf_write_status": null,
+      "library_post_write_read_matches_direct_get": null,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "CHANGE_REJECTED_WRITE",
+      "status": "AP_STORAGE_FAILED",
+      "prompt_sequence": [
+        "current",
+        "new",
+        "confirm"
+      ],
+      "fixture_role_queries": 2,
+      "set_variable_calls": 1,
+      "ovmf_write_status": "EFI_INVALID_PARAMETER",
+      "library_post_write_read_matches_direct_get": true,
+      "direct_get_equals_original_128_bytes": true,
+      "fresh_visit_old_accepted": true,
+      "fresh_visit_new_accepted": false
+    },
+    {
+      "verified_guest_marker": "ROTATE",
+      "status": "AP_OK",
+      "prompt_sequence": [
+        "current",
+        "new",
+        "confirm"
+      ],
+      "fixture_role_queries": 2,
+      "set_variable_calls": 1,
+      "ovmf_write_status": "EFI_SUCCESS",
+      "library_post_write_read_matches_direct_get": true,
+      "direct_get_equals_original_128_bytes": false,
+      "fresh_visit_old_accepted": false,
+      "fresh_visit_new_accepted": true
+    }
+  ],
+  "commit_timing": "Successful write, immediate library readback and fresh authentication precede any F10 or exit",
+  "write_fault": "For one valid candidate the test service sends attributes 4 to the real OVMF SetVariable",
   "runtime": "OVMF x64 with UEFI GetVariable, SetVariable and RNG; synthetic owner role and masked-dialog callbacks",
   "clock": "OVMF timer with a test-only advance after a rejected password",
   "oem_setup_executed": false,

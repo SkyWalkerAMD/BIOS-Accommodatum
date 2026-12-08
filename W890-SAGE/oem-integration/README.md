@@ -1,11 +1,12 @@
 # Pro WS W890-SAGE 0603 原生 Setup 集成审查件
 
-**实板刷写交付为空。** 适用板线为 ASUS Pro WS W890-SAGE（非 E、非 SE），工程基线为 `a041403`。已构建供 OEM 链入 x64 Setup 的静态库和可编译的 Security 菜单片段。还缺能接管本板原生页面切换的 OEM 集成接口，以及对修改后镜像有效的更新授权。当前没有完成集成、可交给 FlashBack 或 EZ Flash 的修改版 CAP。
+**实板可刷 CAP 仍待 OEM 接入和签署。** 板型为 ASUS Pro WS W890-SAGE（非 E、非 SE），A5710 0603。本轮从 `ffb7c11` 的原生库继续验证改密。已有 A 时，确认 B 后变量立即写回。原厂 Setup 已定位到实际回调，仍需绑定 `0x70F2` 和已认证管理员。[原厂调用回放、失败保留 A 的实测及最小材料](password-change.md)
 
 | 交付物 | 用途 | 字节 | SHA-256 |
 |---|---|---:|---|
 | [W890-SAGE-0603-AiTweaker-OEM.lib](W890-SAGE-0603-AiTweaker-OEM.lib) | 原厂 Setup 工程链接、审查与回归 | 24,210 | `9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204` |
 | [Security.vfrinc](Security.vfrinc) 和 [Strings.uni](Strings.uni) | 合并到本板 Security 表单与 HII 字符串包 | 见清单 | [文件摘要](SHA256SUMS.txt) |
+| [W890-SAGE-0603-Security-review.hii](W890-SAGE-0603-Security-review.hii) | OEM 审查用独立表单集，含原厂使用的英文与简体中文语言标签 | 1,292 | `3743623ea7cd4c9b7e5672af397451547d6dacdcb06b5eff1851187bdf32d1d6` |
 
 ## 原厂更新入口
 
@@ -33,7 +34,7 @@
 
 | 运行环境 | 已验证 | 实板待确认 |
 |---|---|---|
-| 本次库链接到测试用固件入口 | 三个独立 OVMF 进程，33 项通过。运行的是从交付库链接出来的代码，使用实际 UEFI GetVariable、SetVariable 和 RNG。覆盖普通用户和角色中途撤回、错密和取消、27 页、离开重锁、改密后冷启动、新旧密码、保存时重核授权和值、清除后冷启动。宿主独立读取第二代启用记录和第三代清除记录。[结果](results/owner.json) | 此测试由夹具提供角色、目标页和密码对话框。实板需验证 ASUS 提供的对应服务和各条真实分派路径。 |
+| 本次库链接到测试用固件入口 | 三个独立 OVMF 进程，40 项通过。运行的是从交付库链接出来的代码，使用实际 UEFI GetVariable、SetVariable 和 RNG。覆盖已有 A 时的角色、错密、确认不一致、取消、变量拒写及成功改密，也复验了 27 页、离开重锁、冷启动和清除。宿主独立读取第二代启用记录和第三代清除记录。[结果](results/owner.json) | 此测试由夹具提供角色、目标页和密码对话框。实板需验证 ASUS 提供的对应服务和各条真实分派路径。 |
 | 既有两份 VM EFI | 空白 OVMF VARS 起步，七次冷启动，37 组全部通过。已检查写入失败保留旧密码、真实 F10 扫描码、Esc 丢弃和最终 pflash。正确板 ZIP/CAP 与 SE 拒绝三例均重跑。[结果](results/vm01.json) | 原厂 Administrator/User 登录、原生 F10 完整保存、Esc 和断电持久化。 |
 | 工厂镜像与板级构建材料 | 重跑八个输入目录及递归归档盘点。35,931 个普通文件、33,408 个归档成员，未发现板级 DSC/FDF、AMI SDL、VFR 等描述文件。结构化结果与基线记录一致。已有 Q35 SEC 停点及 OVMF PCD 停点沿用原记录。[材料盘点](../platform-inputs/archive-inventory.json) · [既有原厂启动记录](../platform-inputs/README.md) | 完整修改 CAP 的构建、更新器接收和上电。当前只有原厂卷和独立审查库可分别回读。 |
 

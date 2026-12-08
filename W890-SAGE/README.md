@@ -1,6 +1,6 @@
 # ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
 
-本板已构建原生 Setup 可链接的 x64 密码库和 Security 表单片段。最终库在 OVMF 中通过 33 项检查，既有两份 EFI 的 37 组回归也已通过。原厂签名覆盖 Setup 所在固件卷，受信的修改版 CAP 仍等待 OEM 浏览器集成和签署。[审查件、签名覆盖、复现命令和实板验收顺序](oem-integration/README.md)
+本板已构建原生 Setup 可链接的 x64 密码库和中英文 Security 菜单审查包。库在 OVMF 中通过 40 项检查，含已有 A 时改为 B 的成功、取消、拒写和重新鉴权。既有两份 EFI 的 37 组回归也已通过。隔离回放中，原厂 AMITSE 将动作发给 Setup，后者收到新增题号 `0x70F2` 时返回 `EFI_UNSUPPORTED`。可刷 CAP 等待 OEM 接入和签署。[本次改密结果与最小 OEM 材料](oem-integration/password-change.md) · [签名覆盖与原厂恢复包](oem-integration/README.md)
 
 已核查本地镜像、保存状态、归档与构建描述。直接从本板原厂 BIOS 区启动 Q35，两次冷启动均停在 SEC 的首次临时内存写后读回检查，POST 为 `D1`。当前输入仍未让本板 PCD 和原厂 DXE 在同一 QEMU 来宾完成协作。[平台清单、原厂复位实测与下一验收事件](platform-inputs/README.md)
 

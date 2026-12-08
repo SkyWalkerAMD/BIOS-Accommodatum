@@ -1,0 +1,79 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project_id": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "setup_pe_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "amitse_pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "review_ifr_sha256": "e7d5691ee99208db5ff804836e1818d768eaf0f2bfdf843e83cbe92dfd7e6546",
+  "stock_security_form": "0x271d",
+  "stock_contains_set_action": false,
+  "receiver": {
+    "interface_rva": "0x30c40",
+    "callback_rva": "0x2264",
+    "driver_handle_slot_rva": "0x30c58",
+    "hii_handle_output_slot_rva": "0x30c60",
+    "compiled_entries": 871,
+    "set_id_in_compiled_registry": false,
+    "distinct_ids_in_three_factory_registration_sites": 353,
+    "set_id_in_those_sites": false
+  },
+  "native_action_replays": {
+    "0x271e": [
+      "HiiDatabase.GetPackageListHandle",
+      "BootServices.HandleProtocol(ConfigAccess)",
+      "Setup.ConfigAccess.Callback(CHANGING)",
+      "stock handler selected; stop at entry"
+    ],
+    "0x70f2": [
+      "HiiDatabase.GetPackageListHandle",
+      "BootServices.HandleProtocol(ConfigAccess)",
+      "Setup.ConfigAccess.Callback(CHANGING)",
+      "EFI_UNSUPPORTED, ActionRequest=NONE"
+    ]
+  },
+  "review_string_packages": {
+    "bytes": 1169,
+    "sha256": "4371b280b37c6d07a4ad0c394fa219cf606189d5dee452a8ea04cc5d72095ecd",
+    "set_prompt_token": 2,
+    "strings_read_back": {
+      "en-US": {
+        "STR_W890_SET": "Set or change Ai Tweaker password",
+        "STR_W890_SET_HELP": "Register an independent Ai Tweaker password or change it using the current password.",
+        "STR_W890_CLEAR": "Clear Ai Tweaker password",
+        "STR_W890_CLEAR_HELP": "Verify the current Ai Tweaker password to turn off this protection.",
+        "STR_W890_UNLOCK": "Enter Ai Tweaker password",
+        "STR_W890_CURRENT": "Enter current Ai Tweaker password",
+        "STR_W890_NEW": "Enter new Ai Tweaker password",
+        "STR_W890_CONFIRM": "Confirm new Ai Tweaker password"
+      },
+      "zh-chs": {
+        "STR_W890_SET": "设置或更改 Ai Tweaker 密码",
+        "STR_W890_SET_HELP": "登记独立的 Ai Tweaker 密码，或验证当前密码后更改密码。",
+        "STR_W890_CLEAR": "清除 Ai Tweaker 密码",
+        "STR_W890_CLEAR_HELP": "验证当前 Ai Tweaker 密码后清除密码保护。",
+        "STR_W890_UNLOCK": "输入 Ai Tweaker 密码",
+        "STR_W890_CURRENT": "输入当前 Ai Tweaker 密码",
+        "STR_W890_NEW": "输入新的 Ai Tweaker 密码",
+        "STR_W890_CONFIRM": "再次输入新的 Ai Tweaker 密码"
+      }
+    }
+  },
+  "review_package": {
+    "bytes": 1292,
+    "sha256": "3743623ea7cd4c9b7e5672af397451547d6dacdcb06b5eff1851187bdf32d1d6",
+    "package_types": [
+      "FORMS",
+      "STRINGS",
+      "STRINGS",
+      "END"
+    ],
+    "review_formset_guid": "4f33e7a5-2624-44a8-964f-c7968b450bcb",
+    "kind": "standalone HII package list for OEM review"
+  },
+  "scope": "Unmodified PE instructions after type-27 selection, with isolated UEFI handle lookup, memory services and an initially empty dynamic-handler list. The review ACTION is a separate input.",
+  "keyboard_render_login_executed": false,
+  "w890_policy_linked_in_stock_setup": false,
+  "authenticated_asus_administrator_observed": false,
+  "physical_board_tested": false
+}

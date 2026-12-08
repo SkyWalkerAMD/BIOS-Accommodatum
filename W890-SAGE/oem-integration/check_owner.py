@@ -18,7 +18,9 @@ from qemu_console import VirtualConsole
 
 GROUPS = [
     "EMPTY OWNER SECURITY STOCK_PASSWORDS ACTION_PHASE ROLE CONFIRM ROLE_LOST ENROLL WRONG UNLOCK SUBTREE "
-    "UNTAGGED EDIT LEAVE SUBMIT RELOCK RETURN_SECURITY WRONG_CHANGE ROTATE STALE_SUBMIT",
+    "UNTAGGED EDIT LEAVE SUBMIT RELOCK RETURN_SECURITY ENABLED_SNAPSHOT CHANGE_ORIGIN CHANGE_USER CHANGE_ROLE_LOST "
+    "WRONG_CHANGE CHANGE_MISMATCH "
+    "CHANGE_CANCEL CHANGE_REJECTED_WRITE ROTATE STALE_SUBMIT",
     "COLD_OLD MODAL_EXIT COLD_NEW STAGE OTHER_READER EXIT_DISCARD SECURITY_AGAIN WRONG_CLEAR USER_CLEAR CLEAR LIVE_RECHECK",
     "COLD_CLEAR",
 ]
@@ -62,7 +64,12 @@ def run(args):
                     guest.password(old)
                     guest.wait("QA_INPUT_NEW")
                     guest.password(new)
-                marker = guest.wait_any("QA_LIB_OK", "QA_LIB_FAILED")
+                for check in groups.split():
+                    marker = guest.wait_any("QA_PASS_" + check, "QA_LIB_FAILED")
+                    if marker == "QA_LIB_FAILED":
+                        break
+                else:
+                    marker = guest.wait_any("QA_LIB_OK", "QA_LIB_FAILED")
                 log = guest.debug.read_bytes()
                 require(marker == "QA_LIB_OK", "Owner checks failed: " +
                         ", ".join(x.decode() for x in re.findall(rb"(?m)^QA_FAIL_[A-Z_]+", log)))
@@ -78,9 +85,29 @@ def run(args):
             boots.append({"cold_boot": number, "checks": groups.split(), "nv_generation": 2 if number == 1 else 3,
                           "nv_mode": "enabled" if number == 1 else "disabled", "independent_nv_readback": True})
     require(digest(lib.read_bytes()) == lib_hash, "Library changed while testing")
+    changes = []
+    for marker, status, writes, dialogs, role_checks in (
+            ("CHANGE_USER", "AP_DENIED", 0, 0, 1), ("CHANGE_ROLE_LOST", "AP_DENIED", 0, 3, 2),
+            ("WRONG_CHANGE", "AP_DENIED", 0, 3, 2), ("CHANGE_MISMATCH", "AP_BAD_ARGUMENT", 0, 3, 1),
+            ("CHANGE_CANCEL", "AP_CANCELLED", 0, 2, 1), ("CHANGE_REJECTED_WRITE", "AP_STORAGE_FAILED", 1, 3, 2),
+            ("ROTATE", "AP_OK", 1, 3, 2)):
+        changed = marker == "ROTATE"
+        runtime_status = None
+        if writes:
+            runtime_status = "EFI_SUCCESS" if changed else "EFI_INVALID_PARAMETER"
+        changes.append({"verified_guest_marker": marker, "status": status,
+                        "prompt_sequence": ["current", "new", "confirm"][:dialogs],
+                        "fixture_role_queries": role_checks, "set_variable_calls": writes,
+                        "ovmf_write_status": runtime_status,
+                        "library_post_write_read_matches_direct_get": True if writes else None,
+                        "direct_get_equals_original_128_bytes": not changed,
+                        "fresh_visit_old_accepted": not changed, "fresh_visit_new_accepted": changed})
     return {"library_sha256": lib_hash, "test_owner_efi_sha256": digest(data),
             "code_sha256": digest(code.read_bytes()), "blank_vars_sha256": digest(blank.read_bytes()),
             "passed_checks": sum(len(group.split()) for group in GROUPS), "boots": boots,
+            "enabled_change_cases": changes,
+            "commit_timing": "Successful write, immediate library readback and fresh authentication precede any F10 or exit",
+            "write_fault": "For one valid candidate the test service sends attributes 4 to the real OVMF SetVariable",
             "runtime": "OVMF x64 with UEFI GetVariable, SetVariable and RNG; synthetic owner role and masked-dialog callbacks",
             "clock": "OVMF timer with a test-only advance after a rejected password",
             "oem_setup_executed": False, "hardware_tested": False}
