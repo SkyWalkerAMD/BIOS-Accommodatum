@@ -4,11 +4,16 @@ static const W890_GUID setup_formset = {
     0x7b59104a, 0xc00d, 0x4158, {0x87, 0xff, 0xf0, 0x4d, 0x63, 0x96, 0xa9, 0x15}
 };
 
-typedef enum { UNRESOLVED, FOREIGN, STOCK } PAGE_OWNER;
+typedef enum { UNRESOLVED, FOREIGN, STOCK, CHILD } PAGE_OWNER;
 
 static PAGE_OWNER page_owner(const W890_POLICY *policy, W890_PAGE page)
 {
     if (!page.hii_handle || !page.formset || !page.form) return UNRESOLVED;
+#ifdef W890_SUBPAGE_0603
+    static const W890_GUID child_formset = {0xa5710603,0x7be5,0x46e1,{0xb8,0xc7,0x24,0x1d,0x36,0x29,0xa2,0x02}};
+    if (ap_constant_equal(page.formset, &child_formset, sizeof(child_formset)))
+        return page.form == 0x7001 && page.hii_handle == policy->services.child_hii_handle ? CHILD : UNRESOLVED;
+#endif
     if (!ap_constant_equal(page.formset, &setup_formset, sizeof(setup_formset))) return FOREIGN;
     return page.hii_handle == policy->services.setup_hii_handle ? STOCK : UNRESOLVED;
 }
@@ -46,6 +51,9 @@ AP_STATUS w890_enter_page(W890_POLICY *policy, W890_PAGE page)
     uint16_t previous = policy->gate.form;
     uint64_t attempt = ++policy->navigation;
     PAGE_OWNER owner = page_owner(policy, page);
+#ifdef W890_SUBPAGE_0603
+    if (owner == CHILD) return sage_visit(&policy->gate, page.form, NULL, 0);
+#endif
     if (owner != STOCK) {
         sage_leave(&policy->gate);
         return owner == FOREIGN ? AP_OK : AP_DENIED;
@@ -77,14 +85,32 @@ static int administrator(const W890_POLICY *policy)
            policy->services.is_administrator(policy->services.context) == 1;
 }
 
+#ifdef W890_SUBPAGE_0603
+static AP_STATUS management_input(W890_POLICY *policy, W890_PROMPT kind,
+                                  uint8_t secret[W890_INPUT_BYTES], size_t *length)
+{
+    if (!administrator(policy)) return AP_DENIED;
+    return read_secret(policy, kind, secret, length);
+}
+#else
+#define management_input read_secret
+#endif
+
 int w890_security_action(W890_POLICY *policy, W890_PAGE page, size_t browser_action,
                          uint16_t question, AP_STATUS *status)
 {
+#ifdef W890_SUBPAGE_0603
+    if (browser_action != 0 || page_owner(policy, page) != CHILD || page.form != 0x7001 ||
+        (question != 0x70f4 && question != W890_CLEAR_PASSWORD)) return 0;
+    *status = AP_DENIED;
+    if (policy->gate.form != page.form || !administrator(policy)) return 1;
+#else
     if (browser_action != 0 /* EFI_BROWSER_ACTION_CHANGING */ ||
         page_owner(policy, page) != STOCK || page.form != SAGE_SECURITY ||
         (question != W890_SET_PASSWORD && question != W890_CLEAR_PASSWORD)) return 0;
     *status = AP_DENIED;
     if (policy->gate.form != SAGE_SECURITY || !administrator(policy)) return 1;
+#endif
     if (policy->core.mode == AP_MODE_FAULT) {
         *status = AP_CREDENTIAL_ERROR;
         return 1;
@@ -95,9 +121,9 @@ int w890_security_action(W890_POLICY *policy, W890_PAGE page, size_t browser_act
     int clear = question == W890_CLEAR_PASSWORD;
     *status = AP_OK;
     if (policy->core.mode == AP_MODE_ENABLED)
-        *status = read_secret(policy, W890_CURRENT, old, &old_len);
-    if (*status == AP_OK && !clear) *status = read_secret(policy, W890_NEW, next, &next_len);
-    if (*status == AP_OK && !clear) *status = read_secret(policy, W890_CONFIRM, confirm, &confirm_len);
+        *status = management_input(policy, W890_CURRENT, old, &old_len);
+    if (*status == AP_OK && !clear) *status = management_input(policy, W890_NEW, next, &next_len);
+    if (*status == AP_OK && !clear) *status = management_input(policy, W890_CONFIRM, confirm, &confirm_len);
     if (*status == AP_OK && !clear &&
         (next_len != confirm_len || !ap_constant_equal(next, confirm, next_len)))
         *status = AP_BAD_ARGUMENT;
@@ -136,7 +162,11 @@ int w890_can_submit(W890_POLICY *policy, W890_PAGE page, uint16_t question,
     if (owner == FOREIGN || !sage_is_protected(page.form)) return 1;
     if (!question || !edit || !value || !size || edit->owner != policy || edit->browser_epoch != policy->browser_epoch ||
         edit->form != page.form || edit->question != question ||
-        !(policy->core.mode == AP_MODE_ENABLED || policy->core.mode == AP_MODE_DISABLED) ||
+        !(policy->core.mode == AP_MODE_ENABLED || policy->core.mode == AP_MODE_DISABLED
+#ifdef W890_SUBPAGE_0603
+          || policy->core.mode == AP_MODE_UNCONFIGURED
+#endif
+        ) ||
         !ap_constant_equal(edit->credential_digest, policy->core.record + 96, 32)) return 0;
     uint8_t value_digest[32];
     ap_sha256(value, size, value_digest);

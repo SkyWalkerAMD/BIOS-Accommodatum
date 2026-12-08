@@ -1,0 +1,9 @@
+formset guid = {0xa5710603,0x7be5,0x46e1,{0xb8,0xc7,0x24,0x1d,0x36,0x29,0xa2,0x02}},
+  title = STRING_TOKEN(2), help = STRING_TOKEN(3),
+  class = 0xa571,
+  form formid = 0x7001, title = STRING_TOKEN(2);
+    action questionid = 0x70f4, prompt = STRING_TOKEN(4), help = STRING_TOKEN(3),
+      flags = INTERACTIVE, config = STRING_TOKEN(0),
+    endaction;
+  endform;
+endformset;

@@ -1,0 +1,239 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "version": "0603",
+  "library": "A5710-0603-SubpagePolicy.lib",
+  "library_sha256": "a33de9ab8a895b2f2d9f4e46762ccdc896fd2ac14b81090a3a106aec82fd2bfd",
+  "method": "Windows x64 host directly invokes the linked COFF policy; synthetic HII handles, role, masked input and UEFI variable services.",
+  "coverage": "Subpage policy ownership, role checks and record retention. Native dispatch, firmware login provider and hardware are separate tests.",
+  "child_formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+  "form": "0x7001",
+  "action": "0x70F4",
+  "passes": 20,
+  "cases": [
+    {
+      "case": "different_hii",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "missing_hii",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "different_formset",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "missing_formset",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "different_form",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "different_question",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "changed",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "stock_17",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "child_17",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "stock_18",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "child_18",
+      "handled": false,
+      "status_untouched": true,
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "own_action_before_open",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "user",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "unknown_identity",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "unrecognized_role",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "role_lost_before_current",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "admin",
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "role_lost_before_new",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "admin",
+        "admin",
+        "current",
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "role_lost_before_confirmation",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "admin",
+        "admin",
+        "current",
+        "admin",
+        "new",
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "role_lost_before_commit",
+      "handled": true,
+      "status": "AP_DENIED",
+      "trace": [
+        "admin",
+        "admin",
+        "current",
+        "admin",
+        "new",
+        "admin",
+        "confirm",
+        "denied"
+      ],
+      "writes": 0,
+      "identical_bytes": 128,
+      "fresh_A_accepted": true
+    },
+    {
+      "case": "administrator_changes_A_to_B",
+      "handled": true,
+      "status": "AP_OK",
+      "trace": [
+        "admin",
+        "admin",
+        "current",
+        "admin",
+        "new",
+        "admin",
+        "confirm",
+        "admin"
+      ],
+      "writes": 1,
+      "readback_before_return": [
+        128
+      ],
+      "changed_after_commit_handled": false,
+      "record_generation": 2,
+      "fresh_A_rejected": true,
+      "fresh_B_accepted": true
+    }
+  ]
+}

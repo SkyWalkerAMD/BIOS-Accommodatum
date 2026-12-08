@@ -1,0 +1,7 @@
+* text eol=lf
+*.CAP binary
+*.efi binary
+*.ffs binary
+*.lib binary
+*.pe binary
+*.spf binary

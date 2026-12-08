@@ -90,7 +90,11 @@ static AP_STATUS enter(AP_CORE *core, uint64_t token)
 AP_API int ap_can_enter(AP_CORE *core)
 {
     if (!core || !core->active || core->busy ||
-        !(core->mode == AP_MODE_DISABLED || (core->mode == AP_MODE_ENABLED && core->unlocked)))
+        !(core->mode == AP_MODE_DISABLED || (core->mode == AP_MODE_ENABLED && core->unlocked)
+#ifdef W890_SUBPAGE_0603
+          || core->mode == AP_MODE_UNCONFIGURED
+#endif
+        ))
         return 0;
     if (enter(core, core->session_token) != AP_OK)
         return 0;
@@ -121,7 +125,13 @@ static AP_STATUS authenticate(AP_CORE *c,uint64_t token,const uint8_t *pw,size_t
 }
 AP_API AP_STATUS ap_unlock(AP_CORE *c,uint64_t token,const uint8_t *pw,size_t len){
     AP_STATUS s=enter(c,token);if(s)return s;
-    if(c->mode==AP_MODE_UNCONFIGURED)s=AP_UNCONFIGURED;
+    if(c->mode==AP_MODE_UNCONFIGURED) {
+#ifdef W890_SUBPAGE_0603
+        s=AP_OK; /* enter() rechecked EFI_NOT_FOUND against the live store. */
+#else
+        s=AP_UNCONFIGURED;
+#endif
+    }
     else if(c->mode==AP_MODE_DISABLED||c->unlocked)s=AP_OK;
     else {
         s = authenticate(c, token, pw, len, 1);

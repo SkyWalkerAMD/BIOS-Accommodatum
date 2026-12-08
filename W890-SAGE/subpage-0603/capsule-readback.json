@@ -1,0 +1,139 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "bios": "0603",
+  "file": "A5710-0603-SUBPAGE-OFFLINE-REVIEW.CAP",
+  "purpose": "offline native Security subpage review",
+  "flashback_candidate": false,
+  "stock_cap": {
+    "bytes": 67112960,
+    "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e"
+  },
+  "review_cap": {
+    "bytes": 67112960,
+    "sha256": "7fb47a0896fa26aa8d013ddf81cd369573f328fa825924e991c96b4436b1f24c"
+  },
+  "signature": {
+    "scheme": "RSA-2048 PSS / SHA-256 / MGF1-SHA256 / salt length 8",
+    "capsule_header_identical_to_factory": true,
+    "factory_signing_key_signature_valid": true,
+    "stock_payload_signature_valid": true,
+    "stock_signed_digest": "8673e7c1bce69df01a0587e9cd484c0842c0f11476c270aa28a0773ef54f5c94",
+    "review_signed_digest": "e45e150b70d777944e3bb702b361b6cfe1afdda9d6b0667bd7ba45f9349156ae",
+    "review_payload_signature_valid": false,
+    "resigned": false,
+    "flashback_controller_tested": false
+  },
+  "independent_extractor": {
+    "name": "UEFIExtract NE A75",
+    "archive_sha256": "20ff18208913d32c99e3b002717abeddaa3b6509ac62e6699e462b0f533be646",
+    "exe_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0"
+  },
+  "extracted": {
+    "A5710-0603-Security-REF.pe": {
+      "bytes": 2101248,
+      "sha256": "dacd753493358f346a6821e06b5b4456218e0faf536e24c64de795a6662c9db3"
+    },
+    "A5710-0603-Subpage.spf": {
+      "bytes": 981352,
+      "sha256": "513f750c118af3771d005ff6b1a544184f8ac6f9fbad56315fa4006a7ea2630a"
+    },
+    "A5710-0603-AMITSE.pe": {
+      "bytes": 908288,
+      "sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7"
+    },
+    "A5710-0603-AiTweakerSubpage.efi": {
+      "bytes": 22016,
+      "sha256": "56e2503e3bdda935ba6b9806150bcb8c4d315d394af3fe0328555397aacc389e"
+    },
+    "A5710-0603-AiTweakerSubpage.ffs": {
+      "bytes": 22084,
+      "sha256": "71619ff912d1167d2250017c81c860f39f9cad9063eace6a0d80e0166ead1eef"
+    }
+  },
+  "build_files_byte_identical": [
+    "A5710-0603-Security-REF.pe",
+    "A5710-0603-Subpage.spf",
+    "A5710-0603-AiTweakerSubpage.efi",
+    "A5710-0603-AiTweakerSubpage.ffs"
+  ],
+  "factory_amitse_byte_identical": true,
+  "volumes": {
+    "outer": {
+      "fv_name": "4f1c52d3-d824-4d2a-a2f0-ec40c23c5916",
+      "bytes": 6488064,
+      "header_checksum_valid": true,
+      "sha256": "838631b117f40d2b59a355b8f403092cbbb186b7565c9d708b00610ac120ed0c"
+    },
+    "physical_fv_start": "0x1841000",
+    "physical_fv_end_exclusive": "0x1e71000",
+    "original_outer_ffs": 9,
+    "final_outer_ffs": 11,
+    "original_outer_ffs_byte_and_offset_identical_except_parent": 8,
+    "original_outer_offsets_preserved": true,
+    "all_bytes_outside_two_slots_equal": true,
+    "parent_slot": {
+      "start": "0x1841078",
+      "end_exclusive": "0x1c7f980",
+      "pad_bytes": 17224
+    },
+    "child_dxe": {
+      "guid": "aa0c22a7-52bb-4d69-8eef-f5f79e3e7c20",
+      "cap_offset": "0x1d4c630",
+      "bytes": 22084,
+      "sha256": "71619ff912d1167d2250017c81c860f39f9cad9063eace6a0d80e0166ead1eef",
+      "aligned_end_exclusive": "0x1d51c78",
+      "header_checksum_valid": true,
+      "data_checksum_attribute": false,
+      "fixed_checksum_byte": "0xaa",
+      "dependency": "HII Database AND HII String",
+      "depex_hex": "0272c19fefb2a19346b3276d32fc416042027469d90faa23dc4cb9cb98d17750322a0308",
+      "required_protocols": [
+        "ef9fc172-a1b2-4693-b327-6d32fc416042",
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a"
+      ],
+      "pe32_section_matches_uefiextract": true
+    },
+    "free_tail_bytes": 1176456,
+    "inner": {
+      "volume": {
+        "fv_name": "5c60f367-a505-419a-859e-2a4ff6ca6fe5",
+        "bytes": 27873280,
+        "header_checksum_valid": true,
+        "sha256": "cdd00c7b6993410c20a1a53103ba9e6f8145878926a517b9228421dbe4964835"
+      },
+      "files": 497,
+      "original_ffs_byte_identical": 495,
+      "original_ffs_order_preserved": true,
+      "free_bytes": 608,
+      "changed_files": {
+        "899407d7-99fe-43d8-9a21-79ec328cac21": {
+          "old_offset": "0x1469e0",
+          "offset": "0x1469e0",
+          "stock": {
+            "bytes": 2099410,
+            "sha256": "4eb9ab4ea0f273dadabb3ca591009bb2eefc35bf141ba97949c72a46c57cf8a4"
+          },
+          "final": {
+            "bytes": 2101458,
+            "sha256": "7fcaa4d0d2abe9bedb1eacdde9924e76af696973cb8ea25d72c66c2e0de3e0dd"
+          },
+          "changed_section_type": "0x10"
+        },
+        "fe612b72-203c-47b1-8560-a66d946eb371": {
+          "old_offset": "0x1990f10",
+          "offset": "0x1991710",
+          "stock": {
+            "bytes": 97878,
+            "sha256": "9551e200e52d82d762bb850f546f267a2ab0b0a7cb6064f24ae4ced67024dbac"
+          },
+          "final": {
+            "bytes": 96666,
+            "sha256": "14bd1ec4811319d038d00b9f6c068a2702082cdeb717a71617a5b0c85eec1db2"
+          },
+          "changed_section_type": "0x18"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,13 @@
 #include "gate.h"
 
+static int management_form(uint16_t form) {
+#ifdef W890_SUBPAGE_0603
+    return form == SAGE_SECURITY || form == 0x7001;
+#else
+    return form == SAGE_SECURITY;
+#endif
+}
+
 int sage_is_protected(uint16_t form) {
     static const uint16_t protected_forms[] = SAGE_PROTECTED_FORMS;
     for (size_t i = 0; i < sizeof(protected_forms) / sizeof(protected_forms[0]); ++i) {
@@ -25,12 +33,12 @@ AP_STATUS sage_visit(SAGE_GATE *gate, uint16_t form, const uint8_t *secret, size
         return AP_OK;
     }
     sage_leave(gate);
-    if (!sage_is_protected(form) && form != SAGE_SECURITY) {
+    if (!sage_is_protected(form) && !management_form(form)) {
         gate->form = form;
         return AP_OK;
     }
     gate->visit = ap_session_begin(gate->credentials);
-    if (form == SAGE_SECURITY) {
+    if (management_form(form)) {
         gate->form = form;
         return AP_OK;  /* Public settings stay reachable even on a credential fault. */
     }
@@ -45,7 +53,7 @@ AP_STATUS sage_visit(SAGE_GATE *gate, uint16_t form, const uint8_t *secret, size
 
 AP_STATUS sage_manage(SAGE_GATE *gate, int owner_may_manage, int clear,
                       const uint8_t *old, size_t old_len, const uint8_t *next, size_t next_len) {
-    if (!owner_may_manage || gate->form != SAGE_SECURITY) return AP_DENIED;
+    if (!owner_may_manage || !management_form(gate->form)) return AP_DENIED;
     if (clear) return ap_clear_password(gate->credentials, gate->visit, old, old_len);
     return ap_set_password(gate->credentials, gate->visit, old, old_len, next, next_len);
 }

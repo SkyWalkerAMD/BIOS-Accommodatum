@@ -1,0 +1,150 @@
+{
+  "project_id": "A5710",
+  "model": "ASUS Pro WS W890-SAGE",
+  "firmware": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "baseline_commit": "4afb67054df9ec09b07c76b13925b25f5a53b071",
+  "result": "PASS",
+  "target": "Original OEM library and standalone Security review HII; W890_SUBPAGE_0603 undefined",
+  "rebuilt_and_compared_to_git_blobs": [
+    {
+      "file": "W890-SAGE-0603-AiTweaker-OEM.lib",
+      "bytes": 24210,
+      "sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+      "identical_to_commit_blob": true
+    },
+    {
+      "file": "W890-SAGE-0603-Security-review.hii",
+      "bytes": 1292,
+      "sha256": "3743623ea7cd4c9b7e5672af397451547d6dacdcb06b5eff1851187bdf32d1d6",
+      "identical_to_commit_blob": true
+    }
+  ],
+  "build": {
+    "compiler": "Zig 0.14.1",
+    "vfr_compiler_sha256": "3f3d7f2f1ce9867a0cb964abbfcd979babac792aa4da7d57295136b6780cf8a7",
+    "coff_members": {
+      "password_core.obj": "8173d04f2e73b9a82a74618b3fcee3d758c3e583a9c8fbd91b6a8c178c18ca88",
+      "password_crypto.obj": "8af8d35c7c0726ec818cb355f7cf7bc8c516eaf3ee115aaa9c8ae8652da80b1a",
+      "w890_store.obj": "d8554e28394427312896597378271646046e9fcc319dca469a04dabc22b68c96",
+      "gate.obj": "c6054ea58d8cc244b7db96ed0e99ab6ff3e47b28f07c5c85e6e1946a479931a2",
+      "policy.obj": "e0eaafcfbcf1bcc72693b06d3776d4d71f35eb4fb15aeec225310979592019f9"
+    },
+    "review_form_package_sha256": "e7d5691ee99208db5ff804836e1818d768eaf0f2bfdf843e83cbe92dfd7e6546"
+  },
+  "rerun": {
+    "password/test_core.py": {
+      "scope": "host C core and UEFI service mock",
+      "dll_sha256": "96247b42f6bbd7abf85713268526b098dadb2b716f74e2e05b3408968927a661",
+      "groups_passed": [
+        "factory state, length policy, entropy failure and verified enrollment",
+        "wrong credential, cooldown, stale visit and management reauthentication",
+        "failed change retains old bytes, new salt, new/old credentials after reload",
+        "failed clear survives reload, verified clear, persistent disabled, re-enroll",
+        "empty, torn, oversized, corrupt, foreign record, bad attributes and read failure",
+        "ambiguous outcomes fault closed; actual reload and stale writer protection",
+        "independent instances, changed record during authentication, live grant revocation"
+      ]
+    },
+    "password/test_stale_ui.py": {
+      "scope": "production key dispatcher and credential core, host mock UEFI services",
+      "dll_sha256": "559a23856854edc30d36011840bc84506f7a6b887fd0895f68b324cb4ed89338",
+      "after_rotation": [
+        {
+          "first_key_after_rotation": "child navigation",
+          "markers": [
+            "W890_VISIT_REVOKED",
+            "W890_MENU_MAIN"
+          ],
+          "staged_change_discarded": true,
+          "protected_writes": 0,
+          "returned_to_main": true
+        },
+        {
+          "first_key_after_rotation": "edit",
+          "markers": [
+            "W890_VISIT_REVOKED",
+            "W890_MENU_MAIN"
+          ],
+          "staged_change_discarded": true,
+          "protected_writes": 0,
+          "returned_to_main": true
+        },
+        {
+          "first_key_after_rotation": "F10 save",
+          "markers": [
+            "W890_F10_FAILED",
+            "W890_MENU_MAIN"
+          ],
+          "staged_change_discarded": true,
+          "protected_writes": 0,
+          "returned_to_main": true
+        }
+      ],
+      "direct_navigation": {
+        "factory": {
+          "protected_forms": 27,
+          "public_forms": 4,
+          "protected_direct_access": "denied"
+        },
+        "enabled_without_password": {
+          "protected_forms": 27,
+          "public_forms": 4,
+          "protected_direct_access": "denied"
+        },
+        "after_authorized_clear": {
+          "protected_forms": 27,
+          "public_forms": 4,
+          "protected_direct_access": "allowed"
+        }
+      }
+    },
+    "oem-integration/check_security_dispatch.py": {
+      "scope": "Unmodified PE instructions after type-27 selection, with isolated UEFI handle lookup, memory services and an initially empty dynamic-handler list. The review ACTION is a separate input.",
+      "setup_pe_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+      "amitse_pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+      "selections": {
+        "0x271e": [
+          "HiiDatabase.GetPackageListHandle",
+          "BootServices.HandleProtocol(ConfigAccess)",
+          "Setup.ConfigAccess.Callback(CHANGING)",
+          "stock handler selected; stop at entry"
+        ],
+        "0x70f2": [
+          "HiiDatabase.GetPackageListHandle",
+          "BootServices.HandleProtocol(ConfigAccess)",
+          "Setup.ConfigAccess.Callback(CHANGING)",
+          "EFI_UNSUPPORTED, ActionRequest=NONE"
+        ]
+      }
+    },
+    "complete_reports_equal_to_baseline_json": [
+      "oem-integration/results/build.json",
+      "password/core-results.json",
+      "password/stale-ui-results.json",
+      "oem-integration/results/security-dispatch.json"
+    ]
+  },
+  "inherited_without_rerun": {
+    "ovmf_test_owner": {
+      "record": "oem-integration/results/owner.json",
+      "sha256": "fc274078a906ca6ab523303ed4fb55f17fba73811cf9bd1949bbd77eb32d76a8",
+      "checks": 44,
+      "boots": 3
+    },
+    "vm01": {
+      "record": "oem-integration/results/vm01.json",
+      "sha256": "8efcaed185960692791c54c7391fa5f1c53d290a389df334559571d0ba8a6685",
+      "groups": 37,
+      "cold_boots": 7
+    },
+    "foreign_model": {
+      "record": "oem-integration/results/stock.json",
+      "sha256": "2a99609f8141d2c5c5aed5d47b8d0a0ded2c7d36b3966d5f35e0f08625f4ec92",
+      "project_id": "A5709",
+      "matches_board": false
+    }
+  },
+  "scope": "Legacy build compatibility evidence. The legacy factory-state direct-navigation result applies to the original library only. Candidate BIOS, native page navigation and FlashBack require their own evidence.",
+  "hardware_tested": false
+}

@@ -1,6 +1,8 @@
 # ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
 
-已从 A5710 原厂 0603 生成完整菜单离线审查包。用 UEFIExtract 从该 CAP 重新提取 Setup、HII 和 AMITSE 页面目录后，Security 保留原有 15 项并新增可见动作 `0x70F2`。关闭宿主登记时，原厂 AMITSE 选中第 16 项，一次 Enter 到达同一 Setup 的 `CHANGING` 和 `CHANGED`，两次均返回 `EFI_UNSUPPORTED`。当前缺少 Setup 所有者在发布 HII 后为新题登记处理函数的构建入口。修改后负载的原厂签名验证失败。[CAP、回读和复现](capsule-menu-0603/README.md) · [菜单组件](native-menu-0603/README.md) · [宿主登记的计数对照](security-action/README.md)
+A5710 0603 已构建完整的 Security 子页离线审查 CAP。原厂 Security 保留原有 15 项，并从新增入口进入自有子页。原厂 AMITSE 把一次选题分派给子页 DXE 自行发布的 ConfigAccess。最终 CAP 提取件实际执行到了凭据策略的管理员检查。该版本缺少查询当前 ASUS 登录角色的接口，实际写入为零。原厂 Ai Tweaker 换页前处理也尚未接入独立凭据。当前没有已完成手动设密和改密功能的 FlashBack 候选。[本轮整包、复现与所需接口](subpage-0603/README.md)
+
+上版原生菜单包将 `0x70F2` 作为 Setup 自有 ACTION 测试，原厂 Setup 对新题返回 `EFI_UNSUPPORTED`。本轮通过表单集间 REF3 将处理归属交给子页。两版均保留各自的回读和执行记录。[上版菜单整包](capsule-menu-0603/README.md) · [菜单组件](native-menu-0603/README.md) · [宿主登记的计数对照](security-action/README.md)
 
 本板原厂 0507 和 0603 的 Security 页都只有 Administrator/User 两个可见密码项。对 0603 的回放中，原厂 Setup 在登记 353 项后收到测试输入 `0x70F2`，返回 `EFI_UNSUPPORTED`。旧工程、迁移备份、Git 历史及 Releases 也未找到能为这个 Setup 登记新动作的板级构建目标。目前没有可供 USB BIOS FlashBack 测试的修改版 CAP。[候选来源、排除依据与所缺接口](source-search/README.md) · [原厂签名与恢复包](oem-integration/README.md)
 

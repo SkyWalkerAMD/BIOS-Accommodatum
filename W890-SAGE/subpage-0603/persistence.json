@@ -1,0 +1,183 @@
+{
+  "board": "A5710",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "policy_sha256": "a33de9ab8a895b2f2d9f4e46762ccdc896fd2ac14b81090a3a106aec82fd2bfd",
+  "legacy_library_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "unit": "8 independent QEMU processes, two private OVMF variable images, four boots per image",
+  "fixture": "OVMF test owner supplies logged-in role, modal answers and page events. Native runtime variable services.",
+  "successful_commit": "Action confirmation issues one SetVariable and compares the following GetVariable with all 128 submitted bytes before returning success.",
+  "write_refusal": "OVMF SetVariable returns EFI_INVALID_PARAMETER for injected runtime-only attributes.",
+  "failed_rotation_cases": [
+    "REJECT_USER",
+    "REJECT_UNKNOWN",
+    "REJECT_WRONG_CURRENT",
+    "REJECT_MISMATCH",
+    "ESC_CURRENT",
+    "ESC_NEW",
+    "ESC_CONFIRM",
+    "ROLE_LOST_AFTER_CURRENT",
+    "ROLE_LOST_AFTER_CONFIRM",
+    "OVMF_REJECTED_WRITE"
+  ],
+  "boots": [
+    {
+      "enrollment_library": "new",
+      "boot": 1,
+      "checks": [
+        "DEFAULT",
+        "ENROLL_MISMATCH",
+        "ENROLL_ESC_NEW",
+        "ENROLL_ESC_CONFIRM",
+        "ENROLLED_A",
+        "REENTER_A"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 1
+    },
+    {
+      "enrollment_library": "new",
+      "boot": 2,
+      "checks": [
+        "RECORD",
+        "EXISTING_A",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_USER",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_UNKNOWN",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_WRONG_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_MISMATCH",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_NEW",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_CONFIRM",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ROLE_LOST_AFTER_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ROLE_LOST_AFTER_CONFIRM",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "OVMF_REJECTED_WRITE",
+        "ROTATE",
+        "RELOCK",
+        "SESSION_RELOCK"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 2
+    },
+    {
+      "enrollment_library": "new",
+      "boot": 3,
+      "checks": [
+        "RECORD",
+        "COLD_A_REFUSED",
+        "COLD_B_ACCEPTED",
+        "CLEAR_WRONG",
+        "CLEAR"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 3
+    },
+    {
+      "enrollment_library": "new",
+      "boot": 4,
+      "checks": [
+        "RECORD",
+        "CLEARED_BOOT"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 3
+    },
+    {
+      "enrollment_library": "legacy",
+      "boot": 1,
+      "checks": [
+        "ENROLLED_A",
+        "REENTER_A"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 1
+    },
+    {
+      "enrollment_library": "legacy",
+      "boot": 2,
+      "checks": [
+        "RECORD",
+        "EXISTING_A",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_USER",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_UNKNOWN",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_WRONG_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "REJECT_MISMATCH",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_NEW",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ESC_CONFIRM",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ROLE_LOST_AFTER_CURRENT",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "ROLE_LOST_AFTER_CONFIRM",
+        "FAILURE_PRESERVES_A",
+        "FAILURE_REENTRY",
+        "OVMF_REJECTED_WRITE",
+        "ROTATE",
+        "RELOCK",
+        "SESSION_RELOCK"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 2
+    },
+    {
+      "enrollment_library": "legacy",
+      "boot": 3,
+      "checks": [
+        "RECORD",
+        "COLD_A_REFUSED",
+        "COLD_B_ACCEPTED",
+        "CLEAR_WRONG",
+        "CLEAR"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 3
+    },
+    {
+      "enrollment_library": "legacy",
+      "boot": 4,
+      "checks": [
+        "RECORD",
+        "CLEARED_BOOT"
+      ],
+      "independent_128_byte_pflash_readback": true,
+      "generation": 3
+    }
+  ],
+  "physical_machine": false
+}

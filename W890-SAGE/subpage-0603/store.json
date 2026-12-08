@@ -1,0 +1,244 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "policy_sha256": "a33de9ab8a895b2f2d9f4e46762ccdc896fd2ac14b81090a3a106aec82fd2bfd",
+  "legacy_policy_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+  "key": {
+    "name": "W890SageAiTweakerCredential",
+    "guid": "f8cc3901-9791-5bd2-b99b-12f68c6b2168",
+    "attributes": 3,
+    "wire_format": "W890SPW1",
+    "version": 1,
+    "bytes": 128
+  },
+  "fixture": "Windows x64 DLLs linked directly from both COFF archives. Variable services are supplied by the host.",
+  "scope": "Credential adapter and fresh session authentication. Durable outcomes describe the injected backing store.",
+  "legacy_enrollment": {
+    "generation": 1,
+    "recognized_without_rewrite": true
+  },
+  "independent_record_checks": [
+    "header",
+    "generation",
+    "SHA-256",
+    "PBKDF2-HMAC-SHA256"
+  ],
+  "cases": [
+    {
+      "case": "normal",
+      "change_status": "AP_OK",
+      "success_confirmed": true,
+      "post_call_mode": "enabled",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3,
+          "matches_set_payload": true
+        }
+      ],
+      "fixture_backing_store_generation": 2,
+      "fresh_session_accepts": "B",
+      "fresh_session_rejects": "A"
+    },
+    {
+      "case": "refused",
+      "change_status": "AP_STORAGE_FAILED",
+      "success_confirmed": false,
+      "post_call_mode": "enabled",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x8000000000000008",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3,
+          "matches_set_payload": false
+        }
+      ],
+      "fixture_backing_store_generation": 1,
+      "fresh_session_accepts": "A",
+      "fresh_session_rejects": "B"
+    },
+    {
+      "case": "discarded",
+      "change_status": "AP_STORAGE_FAILED",
+      "success_confirmed": false,
+      "post_call_mode": "enabled",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3,
+          "matches_set_payload": false
+        }
+      ],
+      "fixture_backing_store_generation": 1,
+      "fresh_session_accepts": "A",
+      "fresh_session_rejects": "B"
+    },
+    {
+      "case": "mismatch",
+      "change_status": "AP_CREDENTIAL_ERROR",
+      "success_confirmed": false,
+      "post_call_mode": "fault",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3,
+          "matches_set_payload": false
+        }
+      ],
+      "fixture_backing_store_generation": 2,
+      "fresh_session_accepts": "B",
+      "fresh_session_rejects": "A"
+    },
+    {
+      "case": "short",
+      "change_status": "AP_CREDENTIAL_ERROR",
+      "success_confirmed": false,
+      "post_call_mode": "fault",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 127,
+          "attributes": 3,
+          "matches_set_payload": false
+        }
+      ],
+      "fixture_backing_store_generation": 2,
+      "fresh_session_accepts": "B",
+      "fresh_session_rejects": "A"
+    },
+    {
+      "case": "error_after_commit",
+      "change_status": "AP_CREDENTIAL_ERROR",
+      "success_confirmed": false,
+      "post_call_mode": "fault",
+      "transaction": [
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "SetVariable",
+          "efi_status": "0x8000000000000007",
+          "bytes": 128,
+          "attributes": 3
+        },
+        {
+          "call": "GetVariable",
+          "efi_status": "0x0",
+          "bytes": 128,
+          "attributes": 3,
+          "matches_set_payload": true
+        }
+      ],
+      "fixture_backing_store_generation": 2,
+      "fresh_session_accepts": "B",
+      "fresh_session_rejects": "A"
+    }
+  ]
+}

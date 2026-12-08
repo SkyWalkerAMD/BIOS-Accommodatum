@@ -18,6 +18,9 @@ typedef struct {
     W890_SET_VARIABLE set_variable;
     AP_ENTROPY random_bytes;
     AP_NOW_MS clock_ms;
+#ifdef W890_SUBPAGE_0603
+    const void *child_hii_handle; /* Returned by the A5710 subpage driver's NewPackageList. */
+#endif
 } W890_SERVICES;
 
 typedef struct {

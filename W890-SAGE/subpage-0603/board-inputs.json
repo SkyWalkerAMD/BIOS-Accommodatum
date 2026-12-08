@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "stock_inputs": {
+    "different-board-0603": {
+      "id": {
+        "board": "A5709",
+        "version": "0603",
+        "bytes": 67112960,
+        "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1"
+      },
+      "supplied_name": "A5710.CAP",
+      "component_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      },
+      "capsule_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      }
+    },
+    "factory-0507": {
+      "id": {
+        "board": "A5710",
+        "version": "0507",
+        "bytes": 67112960,
+        "sha256": "15fff3a05bfd00c24c545c6c5f2d5c99cb5b64c048339ec8012d504f6ed7c924"
+      },
+      "supplied_name": "A5710.CAP",
+      "component_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      },
+      "capsule_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      }
+    },
+    "previous-menu-review-0603": {
+      "id": {
+        "board": "A5710",
+        "version": "0603",
+        "bytes": 67112960,
+        "sha256": "64ead0bce1220f0a67d7b0b87c0f0df90341652f9bff2ee9819195881029ad05"
+      },
+      "supplied_name": "A5710.CAP",
+      "component_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      },
+      "capsule_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      }
+    },
+    "tampered-0603": {
+      "id": {
+        "board": "A5710",
+        "version": "0603",
+        "bytes": 67112960,
+        "sha256": "57444431e98e6818cff5b44a6775e3af6128d3fee069eb2161a503ec94162701"
+      },
+      "supplied_name": "A5710.CAP",
+      "component_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      },
+      "capsule_build": {
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline.",
+        "output_files": []
+      }
+    }
+  },
+  "menu_inputs": {
+    "factory-HII-with-menu-SPF": {
+      "substituted_resource": "A5710-0603-Setup.hii",
+      "substituted_sha256": "2e0c076a3e9b7af49a64a9669e7e61f897d3f79e2cb25127540a7d6850b33124",
+      "error": "Wrong A5710 native-menu-0603 inputs",
+      "output_files": []
+    },
+    "menu-HII-with-factory-SPF": {
+      "substituted_resource": "A5710-0603-AMITSESetupData.spf",
+      "substituted_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+      "error": "Wrong A5710 native-menu-0603 inputs",
+      "output_files": []
+    }
+  },
+  "capsule_components": {
+    "wrong-Security-REF-question": {
+      "modified_component": "A5710-0603-Security-REF.pe",
+      "substituted_sha256": "fac86ab9471cad4bf1d17076b0996ea614d01a48bef61b26c13b1adaac09c57f",
+      "assembly_calls": 0,
+      "error": "Expected exactly one Setup REF question",
+      "output_files": []
+    },
+    "wrong-child-SPF-question": {
+      "modified_component": "A5710-0603-Subpage.spf",
+      "substituted_sha256": "13240d631f5ae68590e047e99cfe5c61bb2f7984bff37f83146edc36ff6a7b7b",
+      "assembly_calls": 0,
+      "error": "Subpage ACTION type, visibility, owner, callback or IFR location",
+      "output_files": []
+    },
+    "counter-PE-with-matching-FFS": {
+      "probe_source": "A5710-0603-SubpageCounter.efi",
+      "substituted_sha256": {
+        "A5710-0603-AiTweakerSubpage.efi": "b5e1ddad72b97214ea42aded5d073e01f490204963b4205b42728da87c20e462",
+        "A5710-0603-AiTweakerSubpage.ffs": "a6a85a0a7d7fb1afc08ada42b294a89257b73709893f20c14a1452faae86a3be"
+      },
+      "ffs_embeds_supplied_efi": true,
+      "rng_guid_occurrences": {
+        "policy": 1,
+        "counter": 0
+      },
+      "assembly_calls": 0,
+      "error": "Expected the policy-linked DXE and its separate counter diagnostic",
+      "output_files": []
+    }
+  },
+  "positive_control": {
+    "stock": {
+      "board": "A5710",
+      "version": "0603",
+      "bytes": 67112960,
+      "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e"
+    },
+    "components_written": [
+      "A5710-0603-AiTweakerSubpage.efi",
+      "A5710-0603-AiTweakerSubpage.ffs",
+      "A5710-0603-Security-REF.pe",
+      "A5710-0603-Subpage.spf",
+      "A5710-0603-SubpageCounter.efi",
+      "A5710-0603-SubpagePolicy.lib"
+    ],
+    "packed_capsule": {
+      "name": "A5710-0603-SUBPAGE-OFFLINE-REVIEW.CAP",
+      "bytes": 67112960,
+      "sha256": "7fb47a0896fa26aa8d013ddf81cd369573f328fa825924e991c96b4436b1f24c"
+    }
+  }
+}

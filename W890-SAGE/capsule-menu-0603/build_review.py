@@ -91,10 +91,10 @@ def replace_section(stream, kind, old_payload, new_payload):
     return bytes(data)
 
 
-def compress_guided(template, plain):
+def compress_guided(template, plain, compression_filter=None):
     require(template[3:20] == b"\x02"+SECTION_GUID and template[20:24] == b"\x18\0\x01\0" and
             template[24:29] == bytes.fromhex("5d 00 00 00 01"), "Unexpected guided LZMA format")
-    encoded = lzma.compress(plain, format=lzma.FORMAT_ALONE, filters=[FILTER])
+    encoded = lzma.compress(plain, format=lzma.FORMAT_ALONE, filters=[compression_filter or FILTER])
     require(encoded[:5] == template[24:29], "LZMA properties differ")
     result = (len(encoded)+24).to_bytes(3, "little") + template[3:24] + encoded[:5]
     result += len(plain).to_bytes(8, "little") + encoded[13:]
@@ -102,7 +102,7 @@ def compress_guided(template, plain):
     return result
 
 
-def assemble(stock, setup_pe, page_data, original_setup, original_pages):
+def assemble(stock, setup_pe, page_data, original_setup, original_pages, *, page_filter=None):
     outer = stock[OUTER:OUTER+FV_BYTES]
     outer_files = inventory(outer)
     parent_off, parent = guid_file(outer_files, CONTAINER)
@@ -122,7 +122,7 @@ def assemble(stock, setup_pe, page_data, original_setup, original_pages):
     pages_stream = replace_section(expand_guided(old_packed), 0x18,
                                    PAGES.bytes_le+original_pages, PAGES.bytes_le+page_data)
     replacements = {SETUP: make_file(setup_file, setup_body),
-                    PAGES: make_file(pages_file, compress_guided(old_packed, pages_stream))}
+                    PAGES: make_file(pages_file, compress_guided(old_packed, pages_stream, page_filter))}
     rebuilt = bytearray(inner[:files[0][1]])
     for guid, _, original in files:
         rebuilt.extend(replacements.get(guid, original))

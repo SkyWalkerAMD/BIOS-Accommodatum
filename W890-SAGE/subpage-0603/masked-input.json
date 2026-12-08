@@ -1,0 +1,368 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "browser_pe_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "directory_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "password_formset": "01239999-fc0e-4b6e-9e79-d54d5db6cd20",
+  "owner_ffs": "1b08a1db-f91a-4fa1-a911-255c417f1cf7",
+  "owner_pe_sha256": "9e561f96a33a9750ae69c447737cf17dfb520d61a27a9aecc5bf51dcad1b6857",
+  "interactive_questions": [
+    {
+      "form": "0x1f6f",
+      "question": "0x1f5d",
+      "title": "User Password"
+    },
+    {
+      "form": "0x1f71",
+      "question": "0x1f68",
+      "title": "Change User Password"
+    }
+  ],
+  "observed_menu_question": "0x1f5d",
+  "value_type": "EFI_IFR_TYPE_STRING",
+  "browser_strings": {
+    "0x43": "Enter Current Password",
+    "0x44": "Create New Password",
+    "0x45": "Confirm New Password"
+  },
+  "interactive_native_modal": {
+    "prompt_token": "0x43",
+    "mask": "*",
+    "escape_scancode": "0x17",
+    "cancel_result": "0x8000000000000003",
+    "enter_result": "0x0",
+    "owner_calls": [
+      "empty probe CHANGING"
+    ]
+  },
+  "scenarios": {
+    "first_set": {
+      "native_prompt_tokens": [
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "new",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "new",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "first_cancel": {
+      "native_prompt_tokens": [
+        "0x44"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "probe",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "first_mismatch": {
+      "native_prompt_tokens": [
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "probe",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "probe",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": true
+    },
+    "change": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "new",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "new",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "wrong_current": {
+      "native_prompt_tokens": [
+        "0x43"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "other",
+          "0x8000000000000006"
+        ]
+      ],
+      "native_error_notification": true
+    },
+    "cancel_current": {
+      "native_prompt_tokens": [
+        "0x43"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "cancel_new": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "cancel_confirm": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "change_mismatch": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": true
+    },
+    "same_password": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ]
+      ],
+      "native_error_notification": false
+    },
+    "reject_new": {
+      "native_prompt_tokens": [
+        "0x43",
+        "0x44",
+        "0x45"
+      ],
+      "owner_calls": [
+        [
+          "CHANGING",
+          "probe",
+          "0x8000000000000006"
+        ],
+        [
+          "CHANGING",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGED",
+          "old",
+          "0x0"
+        ],
+        [
+          "CHANGING",
+          "new",
+          "0x8000000000000008"
+        ]
+      ],
+      "native_error_notification": false
+    }
+  },
+  "owner_and_storage": "read-only test ConfigAccess, no persistent writes",
+  "environment": "offline partial-browser replay with the stock PASSWORD control; no authenticated session",
+  "input_boundary": "synthetic strings/cancel and error-box acknowledgement for scenarios; actual modal in interactive_native_modal",
+  "child_dxe_executed": false,
+  "screen_rendered": false,
+  "hardware_tested": false
+}

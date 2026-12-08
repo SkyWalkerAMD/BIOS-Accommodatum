@@ -1,0 +1,317 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "menu_pe_sha256": "dacd753493358f346a6821e06b5b4456218e0faf536e24c64de795a6662c9db3",
+  "directory_sha256": "513f750c118af3771d005ff6b1a544184f8ac6f9fbad56315fa4006a7ea2630a",
+  "legacy_library_sha256": "9ebb29366ffc863ffb90332206f9222469d3555cc905bdfe8c157fa410f87204",
+  "readback": {
+    "Security": {
+      "form": "0x271d",
+      "reference": "0x70f2",
+      "prompt": "0x13a8"
+    },
+    "child": {
+      "formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+      "form": "0x7001",
+      "title": "0x2"
+    }
+  },
+  "verified_languages": {
+    "Security": [
+      "en-US",
+      "fr-FR",
+      "zh-cht",
+      "zh-chs",
+      "ja-JP",
+      "de-DE",
+      "es-ES",
+      "ru-RU",
+      "ko-KR"
+    ],
+    "child": [
+      "en-US",
+      "zh-chs"
+    ],
+    "english_fallback": [
+      "fr-FR",
+      "zh-cht",
+      "ja-JP",
+      "de-DE",
+      "es-ES",
+      "ru-RU",
+      "ko-KR"
+    ]
+  },
+  "setup_device_paths": {
+    "early": "Media Vendor / End",
+    "late": "synthetic loaded image FV / Setup FVFile + stock Setup Media Vendor / End"
+  },
+  "scope": "The actual x64 publication and callbacks ran against EFI handle, variable, HII string, HII database and event service fixtures. The fixture dispatches the registered callback for the matching NEW_PACK or ADD_PACK notification and delivers its signalled event. Both labels were queried via HII GetString. No physical screen, full boot, or flash test.",
+  "review_cap_sha256": "7fb47a0896fa26aa8d013ddf81cd369573f328fa825924e991c96b4436b1f24c",
+  "factory_browser_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "firmware_driver": {
+    "pe_sha256": "56e2503e3bdda935ba6b9806150bcb8c4d315d394af3fe0328555397aacc389e",
+    "states": {
+      "missing_variable": {
+        "state": "unset",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0
+      },
+      "legacy_enrolled": {
+        "state": "set",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Set]",
+            "zh-chs": "Ai Tweaker 密码 [已设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Set]",
+            "zh-chs": "Ai Tweaker 密码 [已设置]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0,
+        "same_128_bytes_after_refresh": true
+      },
+      "authenticated_clear_record": {
+        "state": "unset",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0
+      },
+      "variable_device_error": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0
+      },
+      "truncated_record": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0
+      },
+      "damaged_integrity_digest": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 2,
+        "credential_writes": 0
+      }
+    },
+    "late_setup": {
+      "forms_notify_rvas": {
+        "0x1": "0x1aa0",
+        "0x8": "0x1aa0"
+      },
+      "event_callback_rva": "0x1500",
+      "event_type": "EVT_NOTIFY_SIGNAL",
+      "event_tpl": "TPL_CALLBACK (8)",
+      "foreign_formset_signals": 0,
+      "setup_formset_signals": {
+        "NEW_PACK": 1,
+        "ADD_PACK": 1
+      },
+      "credential_reads_including_initialization": 4,
+      "credential_writes": 0,
+      "labels_after_new_pack": {
+        "Security": {
+          "en-US": "Ai Tweaker password [Set]",
+          "zh-chs": "Ai Tweaker 密码 [已设置]"
+        },
+        "child": {
+          "en-US": "Ai Tweaker password [Set]",
+          "zh-chs": "Ai Tweaker 密码 [已设置]"
+        }
+      },
+      "labels_after_add_pack": {
+        "Security": {
+          "en-US": "Ai Tweaker password [Not set]",
+          "zh-chs": "Ai Tweaker 密码 [未设置]"
+        },
+        "child": {
+          "en-US": "Ai Tweaker password [Not set]",
+          "zh-chs": "Ai Tweaker 密码 [未设置]"
+        }
+      }
+    }
+  },
+  "diagnostic_counter": {
+    "pe_sha256": "b5e1ddad72b97214ea42aded5d073e01f490204963b4205b42728da87c20e462",
+    "states": {
+      "missing_variable": {
+        "state": "unset",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0
+      },
+      "legacy_enrolled": {
+        "state": "set",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Set]",
+            "zh-chs": "Ai Tweaker 密码 [已设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Set]",
+            "zh-chs": "Ai Tweaker 密码 [已设置]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0,
+        "same_128_bytes_after_refresh": true
+      },
+      "authenticated_clear_record": {
+        "state": "unset",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Not set]",
+            "zh-chs": "Ai Tweaker 密码 [未设置]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0
+      },
+      "variable_device_error": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0
+      },
+      "truncated_record": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0
+      },
+      "damaged_integrity_digest": {
+        "state": "unavailable",
+        "labels_read_back": {
+          "Security": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          },
+          "child": {
+            "en-US": "Ai Tweaker password [Status unavailable]",
+            "zh-chs": "Ai Tweaker 密码 [状态不可用]"
+          }
+        },
+        "credential_reads": 1,
+        "credential_writes": 0
+      }
+    },
+    "late_setup": {
+      "forms_notify_rvas": {
+        "0x1": "0x17c0",
+        "0x8": "0x17c0"
+      },
+      "event_callback_rva": "0x1220",
+      "event_type": "EVT_NOTIFY_SIGNAL",
+      "event_tpl": "TPL_CALLBACK (8)",
+      "foreign_formset_signals": 0,
+      "setup_formset_signals": {
+        "NEW_PACK": 1,
+        "ADD_PACK": 1
+      },
+      "credential_reads_including_initialization": 3,
+      "credential_writes": 0,
+      "labels_after_new_pack": {
+        "Security": {
+          "en-US": "Ai Tweaker password [Set]",
+          "zh-chs": "Ai Tweaker 密码 [已设置]"
+        },
+        "child": {
+          "en-US": "Ai Tweaker password [Set]",
+          "zh-chs": "Ai Tweaker 密码 [已设置]"
+        }
+      },
+      "labels_after_add_pack": {
+        "Security": {
+          "en-US": "Ai Tweaker password [Not set]",
+          "zh-chs": "Ai Tweaker 密码 [未设置]"
+        },
+        "child": {
+          "en-US": "Ai Tweaker password [Not set]",
+          "zh-chs": "Ai Tweaker 密码 [未设置]"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "stock_cap": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_nvme": {
+    "source": {
+      "index": 33,
+      "form": "0x2714",
+      "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "hii": "0x3000620",
+      "publisher": "Setup"
+    },
+    "question": "0x56b",
+    "source_spf_destination": 0,
+    "browser_guid_lookups": [
+      {
+        "formset": "5e39cf2e-6712-45ab-84c4-35d3c6a3686d",
+        "form": "0x1"
+      }
+    ],
+    "selected": {
+      "index": 80,
+      "form": "0x1",
+      "formset": "5e39cf2e-6712-45ab-84c4-35d3c6a3686d",
+      "hii": "0x3100150",
+      "publisher": "668706b2-bcfc-4ad4-a185-75e79f3fe169"
+    },
+    "escape_return": {
+      "index": 33,
+      "form": "0x2714",
+      "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "hii": "0x3000620",
+      "publisher": "Setup"
+    }
+  },
+  "stock_nvme_publisher_pe_sha256": "aa01c02c47bb8cca3d32698545e8ec320f8cdc46573424b8c2bf578066e8320d",
+  "without_nvme_publication": {
+    "source": {
+      "index": 33,
+      "form": "0x2714",
+      "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "hii": "0x3000620",
+      "publisher": "Setup"
+    },
+    "question": "0x56b",
+    "source_spf_destination": 0,
+    "browser_guid_lookups": [
+      {
+        "formset": "5e39cf2e-6712-45ab-84c4-35d3c6a3686d",
+        "form": "0x1"
+      },
+      {
+        "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+        "form": "0x1"
+      }
+    ],
+    "selected": {
+      "index": 33,
+      "form": "0x2714",
+      "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "hii": "0x3000620",
+      "publisher": "Setup"
+    }
+  },
+  "subpage": {
+    "source": {
+      "index": 4,
+      "form": "0x271d",
+      "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+      "hii": "0x3000620",
+      "publisher": "Setup"
+    },
+    "question": "0x70f2",
+    "source_spf_destination": 0,
+    "browser_guid_lookups": [
+      {
+        "formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+        "form": "0x7001"
+      }
+    ],
+    "selected": {
+      "index": 383,
+      "form": "0x7001",
+      "formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+      "hii": "0x3100040",
+      "publisher": "aa0c22a7-52bb-4d69-8eef-f5f79e3e7c20"
+    }
+  },
+  "child_escape_return": {
+    "index": 4,
+    "form": "0x271d",
+    "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "hii": "0x3000620",
+    "publisher": "Setup"
+  },
+  "child_action": "0x70f4",
+  "child_config_access_callback_rva": "0x11b0",
+  "child_phases": [
+    "CHANGING",
+    "CHANGED"
+  ],
+  "counts_initial_enter_draw_draw": [
+    0,
+    1,
+    1,
+    1
+  ],
+  "counter_probe_sha256": "b5e1ddad72b97214ea42aded5d073e01f490204963b4205b42728da87c20e462",
+  "counter_probe_phase_returns": [
+    {
+      "phase": 0,
+      "status": "0x0",
+      "count": 1
+    },
+    {
+      "phase": 1,
+      "status": "0x0",
+      "count": 1
+    }
+  ],
+  "policy_driver_sha256": "56e2503e3bdda935ba6b9806150bcb8c4d315d394af3fe0328555397aacc389e",
+  "policy_driver_selected": {
+    "index": 383,
+    "form": "0x7001",
+    "formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+    "hii": "0x3100040",
+    "publisher": "aa0c22a7-52bb-4d69-8eef-f5f79e3e7c20"
+  },
+  "policy_driver_callback_rva": "0x1290",
+  "policy_driver_phase_returns_without_login_provider": [
+    {
+      "phase": 0,
+      "status": "0x800000000000000f",
+      "count": 1
+    }
+  ],
+  "policy_driver_observed_calls": [
+    {
+      "function": "w890_enter_page",
+      "form": "0x7001",
+      "hii": "0x3100040"
+    },
+    {
+      "function": "w890_security_action",
+      "form": "0x7001",
+      "hii": "0x3100040"
+    },
+    {
+      "function": "administrator",
+      "provider_installed": false
+    }
+  ],
+  "policy_driver_credential_writes": 0,
+  "enter_publisher": "DXE PE entry installs ConfigAccess and publishes its HII on the same handle",
+  "host_target_page_assignments": 0,
+  "host_handler_registrations": 0,
+  "fixture": "EFI services and live published package to SPF relocations, page/frame allocations, root history, input and glyphs",
+  "physical_machine": false,
+  "flashback_candidate": false
+}

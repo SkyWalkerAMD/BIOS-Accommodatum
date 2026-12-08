@@ -1,0 +1,109 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "version": "0603",
+  "scope": "Static readback of the four supplied components. Runtime and capsule evidence are separate.",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "stock_amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "stock_page_directory_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "components": {
+    "A5710-0603-Security-REF.pe": {
+      "bytes": 2101248,
+      "sha256": "dacd753493358f346a6821e06b5b4456218e0faf536e24c64de795a6662c9db3"
+    },
+    "A5710-0603-Subpage.spf": {
+      "bytes": 981352,
+      "sha256": "513f750c118af3771d005ff6b1a544184f8ac6f9fbad56315fa4006a7ea2630a"
+    },
+    "A5710-0603-AiTweakerSubpage.efi": {
+      "bytes": 22016,
+      "sha256": "56e2503e3bdda935ba6b9806150bcb8c4d315d394af3fe0328555397aacc389e"
+    },
+    "A5710-0603-AiTweakerSubpage.ffs": {
+      "bytes": 22084,
+      "sha256": "71619ff912d1167d2250017c81c860f39f9cad9063eace6a0d80e0166ead1eef"
+    }
+  },
+  "setup": {
+    "original_instructions": 32125,
+    "original_security_controls": 15,
+    "setup_hii_sha256": "ec64b5d73fbf8e497d44dab8983e1f1abd14b12fe924e016d6ebad0288659c6d",
+    "question": "0x70f2",
+    "ifr_offset": "0xf7d",
+    "prompt": "0x13a8",
+    "help": "0x13a7",
+    "titles": {
+      "en-US": "Ai Tweaker password",
+      "fr-FR": "Ai Tweaker password",
+      "zh-cht": "Ai Tweaker password",
+      "zh-chs": "Ai Tweaker 密码",
+      "ja-JP": "Ai Tweaker password",
+      "de-DE": "Ai Tweaker password",
+      "es-ES": "Ai Tweaker password",
+      "ru-RU": "Ai Tweaker password",
+      "ko-KR": "Ai Tweaker password",
+      "x-UEFI-AMI": null
+    },
+    "destination": "a5710603-7be5-46e1-b8c7-241d3629a202",
+    "form": "0x7001",
+    "direct_visible_ref3_occurrences": 1,
+    "factory_password_controls": [
+      "0x17",
+      "0x18"
+    ],
+    "all_nonresource_setup_sections_unchanged": true
+  },
+  "subpage": {
+    "driver_ffs": "aa0c22a7-52bb-4d69-8eef-f5f79e3e7c20",
+    "depex_hii_database": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+    "depex_hii_string": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+    "depex_operation": "AND",
+    "ffs_pe_matches_efi": true,
+    "hii_sha256": "c4bcaf477c88052ed577405ccb5f2c6ae5a6d4bc2529dbc1dfa68ac081def76e",
+    "formset": "a5710603-7be5-46e1-b8c7-241d3629a202",
+    "class": "0xa571",
+    "form": "0x7001",
+    "question": "0x70f4",
+    "action_ifr_offset": "0x52",
+    "action_flags": "INTERACTIVE",
+    "action_occurrences": 1,
+    "translations": {
+      "en-US": {
+        "page": "Ai Tweaker password",
+        "action": "Set or change Ai Tweaker password",
+        "status_tokens": [
+          "Not set",
+          "Set",
+          "Status unavailable"
+        ]
+      },
+      "zh-chs": {
+        "page": "Ai Tweaker 密码",
+        "action": "设置或更改 Ai Tweaker 密码",
+        "status_tokens": [
+          "未设置",
+          "已设置",
+          "状态不可用"
+        ]
+      }
+    }
+  },
+  "directory": {
+    "original_pages": 383,
+    "pages": 384,
+    "original_owners": 11,
+    "owners": 12,
+    "original_control_references": 13647,
+    "unique_original_controls_preserved": 13637,
+    "native_setup_ifr_and_condition_links": 3380,
+    "security_index": 4,
+    "security_controls": 16,
+    "source_ref_row": "0xeae58",
+    "source_destination_index": 0,
+    "target_page_index": 383,
+    "target_owner_index": 11,
+    "action_row": "0xeae98",
+    "child_controls": 1
+  }
+}

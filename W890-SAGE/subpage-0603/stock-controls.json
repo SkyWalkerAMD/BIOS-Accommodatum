@@ -1,0 +1,72 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "security_form": "0x271d",
+  "setup_sha256": "dacd753493358f346a6821e06b5b4456218e0faf536e24c64de795a6662c9db3",
+  "AMITSESetupData_sha256": "513f750c118af3771d005ff6b1a544184f8ac6f9fbad56315fa4006a7ea2630a",
+  "AMITSE_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "original_controls": [
+    {
+      "registered_questions": [
+        "0x17",
+        "0x18"
+      ],
+      "native_type": 13,
+      "input_question": "0x17",
+      "stored_state_fixture": "empty stock AMITSESetup cache",
+      "registered_control_callback_rva": "0x230c4",
+      "enter_prompt_from_browser_hii": "Create New Password",
+      "mask": "*",
+      "escape_scancode": "0x17",
+      "popup_cancel_return": "0x8000000000000003",
+      "control_return": "0x0",
+      "config_access_changing_calls": 0,
+      "text_entered": false,
+      "screen_rendered": false,
+      "observed_key_receiver_rva": "0x78d64",
+      "entries_at_key_receiver": 1,
+      "setup_menu_title": "Administrator Password",
+      "password_ifr_sha256": "8011fa763b1b4969926727a507690fd2ded904ee090f5e984823e06cafbf697d"
+    },
+    {
+      "registered_questions": [
+        "0x17",
+        "0x18"
+      ],
+      "native_type": 13,
+      "input_question": "0x18",
+      "stored_state_fixture": "empty stock AMITSESetup cache",
+      "registered_control_callback_rva": "0x230c4",
+      "enter_prompt_from_browser_hii": "Create New Password",
+      "mask": "*",
+      "escape_scancode": "0x17",
+      "popup_cancel_return": "0x8000000000000003",
+      "control_return": "0x0",
+      "config_access_changing_calls": 0,
+      "text_entered": false,
+      "screen_rendered": false,
+      "observed_key_receiver_rva": "0x78d64",
+      "entries_at_key_receiver": 1,
+      "setup_menu_title": "User Password",
+      "password_ifr_sha256": "27cd8aaf05b732556e2e4d8794b71d6b9b66b4f52a413910460088bcbd78dbf1"
+    }
+  ],
+  "f10": {
+    "key_scan": "0x14",
+    "modifiers": 0,
+    "native_key_initialization_rva": "0x1dee9",
+    "hotkeys_bound_by_amitse": 9,
+    "matched_table_index": 2,
+    "application_dispatch_rva": "0x1e014",
+    "key_match_method_rva": "0x27c1c",
+    "bound_callback_rva": "0x4b4d8",
+    "callback_entries": 1,
+    "save_wrapper_rva": "0x202d0",
+    "reached_save_handler_rva": "0x20300",
+    "return_address_in_wrapper_rva": "0x202e0",
+    "host_selected_handler": false,
+    "stopped_before_save_handler_body": true,
+    "variable_writes": 0
+  },
+  "scope": "Extracted x64 methods with synthetic UEFI services, keyboard events, an empty stock password cache and allocated UI objects. Screen layout, hardware input polling and full BIOS boot are outside this replay."
+}

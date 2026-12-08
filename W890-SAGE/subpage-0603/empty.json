@@ -1,0 +1,104 @@
+{
+  "board": "A5710",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "policy_library": "A5710-0603-SubpagePolicy.lib",
+  "policy_sha256": "a33de9ab8a895b2f2d9f4e46762ccdc896fd2ac14b81090a3a106aec82fd2bfd",
+  "test_dll_sha256": "9e4e2c1a90f8193af6c2a68c46369f0098065b8698cfb0b8e6fff76505aa4db6",
+  "fixture": "Host x64 DLL linked from the supplied firmware library. Simulated UEFI variable services, page origins and prompt spy.",
+  "cases": {
+    "factory_absent": {
+      "prompts": 0,
+      "writes": 0,
+      "edit": true,
+      "submit": true,
+      "leave_and_reenter": true,
+      "protected_subpage": true
+    },
+    "became_enrolled": {
+      "point_of_use": [
+        {
+          "operation": "enter",
+          "return": 5,
+          "live_read": true,
+          "credential_fault": true
+        },
+        {
+          "operation": "prepare",
+          "return": 1,
+          "live_read": true,
+          "credential_fault": true
+        },
+        {
+          "operation": "submit",
+          "return": 0,
+          "live_read": true,
+          "credential_fault": true
+        }
+      ],
+      "writes_during_checks": 0
+    },
+    "variable_read_error": {
+      "point_of_use": [
+        {
+          "operation": "enter",
+          "return": 5,
+          "live_read": true,
+          "credential_fault": true
+        },
+        {
+          "operation": "prepare",
+          "return": 1,
+          "live_read": true,
+          "credential_fault": true
+        },
+        {
+          "operation": "submit",
+          "return": 0,
+          "live_read": true,
+          "credential_fault": true
+        }
+      ],
+      "writes_during_checks": 0
+    },
+    "enrolled_then_disappeared": {
+      "authenticated_first": true,
+      "pending_submit": false,
+      "credential_fault": true,
+      "writes": 0
+    },
+    "rejected_at_initialization": [
+      {
+        "case": "checksum_damaged",
+        "access": false,
+        "writes": 0
+      },
+      {
+        "case": "short_127",
+        "access": false,
+        "writes": 0
+      },
+      {
+        "case": "oversize_129",
+        "access": false,
+        "writes": 0
+      },
+      {
+        "case": "zero_length_success",
+        "access": false,
+        "writes": 0
+      },
+      {
+        "case": "wrong_attributes",
+        "access": false,
+        "writes": 0
+      },
+      {
+        "case": "device_error_instead_of_not_found",
+        "access": false,
+        "writes": 0
+      }
+    ]
+  },
+  "physical_machine": false
+}
