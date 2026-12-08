@@ -1,0 +1,129 @@
+{
+  "project": "A5710",
+  "bios": "0603",
+  "outputs": {
+    "A5710-0603-Setup.hii": {
+      "bytes": 1743323,
+      "sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744"
+    },
+    "A5710-0603-AMITSESetupData.spf": {
+      "bytes": 981208,
+      "sha256": "a747572558f16477301ef31c05d47051bfb9c0b63932ed92da1354fa45bbbfe4"
+    },
+    "A5710-0603-Setup-menu.pe": {
+      "bytes": 2101248,
+      "sha256": "80c000ca76dc878f3cb7c30e8fe0a19ac5d8efecaff257d1d394dde388cf512f"
+    }
+  },
+  "publisher": "resource-only A5710 Setup PE, InstallMultipleProtocolInterfaces and NewPackageList",
+  "published_resource_sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744",
+  "config_access_and_hii_have_same_driver": true,
+  "selection": {
+    "page": 4,
+    "directory_rows_visited": 16,
+    "focused_zero_based_index": 15,
+    "control_type": 27,
+    "native_focus_succeeded": true,
+    "chinese_title_from_pe": "设置或更改 Ai Tweaker 密码"
+  },
+  "input": "synthetic Enter to original AMITSE frame; original frame routes to focused ACTION",
+  "setup_callback_rva": "0x2264",
+  "compiled_registry_entries": 871,
+  "post_publication_registrar_counts": [
+    33,
+    327,
+    353
+  ],
+  "startup_registered_0x70f2": false,
+  "factory_registration_only": [
+    {
+      "event": "initial draw after factory initialization",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 0,
+      "counter_after": 0
+    },
+    {
+      "event": "Enter after factory initialization",
+      "setup_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "setup_returns": [
+        "0x8000000000000003",
+        "0x8000000000000003"
+      ],
+      "registered_phases": [],
+      "counter_at_phase_return": [
+        0,
+        0
+      ],
+      "counter_before": 0,
+      "counter_after": 0
+    }
+  ],
+  "counter_registration_initiator": "host test after factory registration",
+  "after_explicit_test_registration": [
+    {
+      "event": "initial draw after test registration",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 0,
+      "counter_after": 0
+    },
+    {
+      "event": "one Enter",
+      "setup_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "setup_returns": [
+        "0x0",
+        "0x0"
+      ],
+      "registered_phases": [
+        "CHANGING",
+        "CHANGED"
+      ],
+      "counter_at_phase_return": [
+        1,
+        1
+      ],
+      "counter_before": 0,
+      "counter_after": 1
+    },
+    {
+      "event": "ordinary redraw",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 1,
+      "counter_after": 1
+    },
+    {
+      "event": "second ordinary redraw",
+      "setup_phases": [],
+      "setup_returns": [],
+      "registered_phases": [],
+      "counter_at_phase_return": [],
+      "counter_before": 1,
+      "counter_after": 1
+    }
+  ],
+  "credential_reads": 0,
+  "credential_writes": 0,
+  "test_services": [
+    "EFI protocols, loader handle and pointer resolution",
+    "preallocated controls and frame",
+    "RAM glyph/screen and keyboard event",
+    "test registration and counter in positive control"
+  ],
+  "asus_login_session_executed": false,
+  "complete_browser_booted": false,
+  "flashback_candidate": false
+}

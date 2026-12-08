@@ -1,0 +1,4 @@
+* text eol=lf
+*.hii -text
+*.spf -text
+*.pe -text

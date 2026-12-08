@@ -1,0 +1,61 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "bios": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "stock_amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "stock_spf_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "outputs": {
+    "A5710-0603-Setup.hii": {
+      "bytes": 1743323,
+      "sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744"
+    },
+    "A5710-0603-AMITSESetupData.spf": {
+      "bytes": 981208,
+      "sha256": "a747572558f16477301ef31c05d47051bfb9c0b63932ed92da1354fa45bbbfe4"
+    },
+    "A5710-0603-Setup-menu.pe": {
+      "bytes": 2101248,
+      "sha256": "80c000ca76dc878f3cb7c30e8fe0a19ac5d8efecaff257d1d394dde388cf512f"
+    }
+  },
+  "package_list_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+  "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "security_form": "0x271d",
+  "action": "0x70f2",
+  "question_occurrences_in_ifr": 1,
+  "direct_unconditional_form_child": true,
+  "prompt": "0x13a6",
+  "help": "0x13a7",
+  "titles": {
+    "en-US": "Set or change Ai Tweaker password",
+    "fr-FR": "Set or change Ai Tweaker password",
+    "zh-cht": "Set or change Ai Tweaker password",
+    "zh-chs": "设置或更改 Ai Tweaker 密码",
+    "ja-JP": "Set or change Ai Tweaker password",
+    "de-DE": "Set or change Ai Tweaker password",
+    "es-ES": "Set or change Ai Tweaker password",
+    "ru-RU": "Set or change Ai Tweaker password",
+    "ko-KR": "Set or change Ai Tweaker password",
+    "x-UEFI-AMI": null
+  },
+  "spf": {
+    "pages": 383,
+    "unique_original_records": 13637,
+    "setup_ifr_references_checked": 3380,
+    "security_page_index": 4,
+    "security_controls_before": 15,
+    "security_controls_after": 16,
+    "question_occurrences_in_setup_directory": 1,
+    "action_record_offset": "0xeae28",
+    "action_ifr_offset": "0xf7d",
+    "condition_displacement": 0
+  },
+  "original_ifr_instructions_preserved": 32125,
+  "original_strings_per_language": 5029,
+  "old_pages_and_controls_checked": true,
+  "setup_code_and_relocations_match_factory": true,
+  "startup_handler_integrated": false,
+  "flashback_candidate": false
+}

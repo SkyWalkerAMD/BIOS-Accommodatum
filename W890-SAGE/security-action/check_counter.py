@@ -71,26 +71,33 @@ class CounterReplay(FactorySession):
         address = self.alloc(len(ifr))
         self.uc.mem_write(address, ifr)
         self.put(self.obj + 32 + 40, address)
+        self.mount_directory(spf)
+        self.prepare_drawing(ifr, title)
+
+    def mount_directory(self, spf):
+        self.directory = self.alloc(len(spf))
+        self.uc.mem_write(self.directory, spf)
+        for site, opcode, value in (
+                (0x4a3b4, "488b05", self.directory + u32(spf, 0x2c)), (0x4a3c1, "48031d", self.directory),
+                (0x4a3e1, "48033d", self.directory + u32(spf, 0x30))):
+            self.put(AMITSE + self.bp.relative(site, opcode), value)
+
+    def prepare_drawing(self, ifr, title):
         self.uc.mem_write(self.obj + 0x60, struct.pack("<4H", 3, 2, 47, 1))
         self.draw_method = self.get(self.get(self.obj) + 24)
         self.event_buffer = self.alloc(64)
         self.uc.mem_write(self.event_buffer + 8, struct.pack("<H", 1))
         self.uc.mem_write(self.event_buffer + 12, struct.pack("<HH", 0, 13))
         self.token, self.title = u16(ifr, 2), title
-        self.stock_titles[self.token] = title  # test HII String service, backed by the review package
-
-        self.directory = self.alloc(len(spf))
-        self.uc.mem_write(self.directory, spf)
+        self.stock_titles[self.token] = title  # HII String service in the replay
         self.font = self.alloc(0x38)
         self.bind(self.font + 16, self.glyph)
         screen = FIXTURE + 0x400000
         self.uc.mem_map(screen, 0x400000)
         self.characters = screen + 0x3d0904
-        # Supply the stock page directory for post-action refresh and the services
-        # a standalone AMITSE control normally obtains from its rendering environment.
+        # Supply the services a control normally obtains from its rendering environment.
         for site, opcode, value in (
-                (0x4a3b4, "488b05", self.directory + u32(spf, 0x2c)), (0x4a3c1, "48031d", self.directory),
-                (0x4a3e1, "48033d", self.directory + u32(spf, 0x30)), (0x7d33, "488b05", self.rt),
+                (0x7d33, "488b05", self.rt),
                 (0x5e582, "488b05", self.boot), (0x7099, "488b05", self.rt),
                 (0x4c707, "488b05", self.font), (0x6a728, "488b05", screen)):
             self.put(AMITSE + self.bp.relative(site, opcode), value)

@@ -67,10 +67,11 @@ def registrar_interfaces(setup):
 class FactorySession:
     """Two factory PEs with standard EFI services and a read-only board-variable fixture."""
 
-    def __init__(self, setup, browser):
+    def __init__(self, setup, browser, *, menu_image=None):
         self.uc = Uc(UC_ARCH_X86, UC_MODE_64)
-        self.op, self.bp = Image(setup), Image(browser)
-        map_pe(self.uc, setup, SETUP)
+        loaded_setup = setup if menu_image is None else menu_image
+        self.op, self.bp = Image(loaded_setup), Image(browser)
+        map_pe(self.uc, loaded_setup, SETUP)
         map_pe(self.uc, browser, AMITSE)
         self.uc.mem_map(FIXTURE, 0x20000)
         self.pool = FIXTURE + 0x100000
@@ -104,11 +105,15 @@ class FactorySession:
         # The conditional hardware monitor initializer gets 33 absent sensors.
         # No authenticated login, credentials, or Setup grant are synthesized.
         self.guids[UUID("78039142-4378-48ef-bb5d-f63bf2c5deb5")] = FIXTURE + 0x900
-        package_rva, self.package_bytes = hii_resource(setup)
+        package_rva, self.package_bytes = hii_resource(loaded_setup)
         self.package_address = SETUP + package_rva
         require(bytes(self.uc.mem_read(self.package_address, len(self.package_bytes))) == self.package_bytes,
                 "Loaded factory package differs from its PE resource")
-        self.stock_forms = package_at(setup, "form_package", 2)
+        first_size = int.from_bytes(self.package_bytes[20:23], "little")
+        self.stock_forms = self.package_bytes[20:20+first_size]
+        require(self.stock_forms[3] == 2, "Expected Setup FORMS as the first package")
+        if menu_image is None:
+            require(self.stock_forms == package_at(setup, "form_package", 2), "Factory FORMS differ")
         self.stock_titles = english_names(package_at(setup, "english_package", 4),
                                          {0x679, 0x67a, 0x67b, 0x67c})
         _, browser_hii = hii_resource(browser)
@@ -350,9 +355,10 @@ class FactorySession:
         # boundary and let AMITSE look up its type and install its own callback.
         self.start(AMITSE+0x22839, AMITSE+0x22868)
         vtable = self.reg("RAX")
+        binds_callback = self.uc.mem_read(self.reg("RDX") + self.reg("R14") + 16, 1)[0] != 0
         self.uc.reg_write(reg.UC_X86_REG_RAX, 0)
-        self.start(AMITSE+0x2286a, AMITSE+0x22899)
-        require(self.get(obj+16) == app, "Native control callback owner mismatch")
+        self.start(AMITSE+0x2286a, AMITSE+(0x22899 if binds_callback else 0x228a0))
+        require(self.get(obj+16) == (app if binds_callback else 0), "Native control callback owner mismatch")
         self.put(obj, vtable)
         self.uc.mem_write(obj+32, bytes(self.uc.mem_read(descriptor, 64)))
         return obj, app, self.get(vtable+32), self.get(obj+8)
