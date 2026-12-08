@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "stock_hii_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+  "component_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+  "production_whole_archive_link": "PASS",
+  "host_fixture_sha256": "b5770e2dc586a5109042d5efdae4afdba31032978669c59991c86338ef7747ad",
+  "cases": [
+    "publish_restore_exact",
+    "publish_restore_normalized",
+    "publish_restore_owner_path_normalized",
+    "false-success",
+    "error",
+    "mixed",
+    "refuse",
+    "foreign",
+    "unknown-keyword",
+    "lease_loss_then_restoration",
+    "allocate_retry",
+    "concurrent_retry",
+    "publish_and_dispose_reentry"
+  ],
+  "asserted_boundaries": {
+    "publisher_and_rollback": "release library",
+    "owner_hii_database_window_and_allocations": "host fixtures",
+    "physical_hardware": false,
+    "native_asus_setup": false
+  }
+}

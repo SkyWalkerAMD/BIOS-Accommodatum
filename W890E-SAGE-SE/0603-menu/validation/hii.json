@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "stock_hii_package_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+  "generated_hii_package_sha256": "a2c19e11b80117898af1de90e0ea8fa8702aeefbfabfda7ce0aea312f1364ac8",
+  "generated_bytes": 1782911,
+  "original_ifr_byte_identical_after_removing_added_actions": true,
+  "original_string_blocks_preserved": true,
+  "keyword_packages_byte_identical": [
+    "x-UEFI-AMI"
+  ],
+  "actions_in_stock_security_form": [
+    "0xffd0",
+    "0xffd1",
+    "0xffd2"
+  ],
+  "new_string_ids": [
+    "0x140f",
+    "0x1410",
+    "0x1411",
+    "0x1412",
+    "0x1413",
+    "0x1414"
+  ],
+  "new_english_text": [
+    "Ai Tweaker Password",
+    "Set or change the independent password.",
+    "Clear Ai Tweaker Password",
+    "Current password is required to clear protection.",
+    "Verify Ai Tweaker Password",
+    "Verify the independent password."
+  ],
+  "languages_with_all_six_new_strings": [
+    "en-US",
+    "fr-FR",
+    "zh-cht",
+    "zh-chs",
+    "ja-JP",
+    "de-DE",
+    "es-ES",
+    "ru-RU",
+    "ko-KR"
+  ],
+  "altered_forms_rejected": true,
+  "short_output_rejected_before_write": true,
+  "component_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a"
+}

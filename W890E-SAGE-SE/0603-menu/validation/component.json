@@ -1,0 +1,32 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "artifact": "W890MenuFlow0603.lib",
+  "sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+  "size": 117446,
+  "units": [
+    "password/core/password_core.c",
+    "password/core/password_crypto.c",
+    "password/provider/provider.c",
+    "password/w890_management.c",
+    "password/w890_policy.c",
+    "password_runtime02/source/services.c",
+    "password_runtime02/source/record_store.c",
+    "password_runtime02/source/ui.c",
+    "password_runtime02/source/cpu_entropy.c",
+    "management_live04/dispatch.c",
+    "management_live04/bridge.c",
+    "management_live04/identity.c",
+    "management_live04/package.c",
+    "management_live04/publisher.c",
+    "menu_flow/menu.c",
+    "menu_flow/package.c"
+  ],
+  "machine": "x86-64",
+  "zig": "0.14.1",
+  "whole_archive_link_check": "PASS",
+  "import_directory": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "input": "stock",
+  "cap_bytes": 67112960,
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "setup_pe_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+  "amitse_pe_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+  "hii_package_list_bytes": 1779284,
+  "hii_package_list_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+  "forms_sha256": "0111abd4e9914a32b865fc95af15990687a9d05f984df533c30e028e38cbba2f",
+  "languages": [
+    "en-US",
+    "fr-FR",
+    "zh-cht",
+    "zh-chs",
+    "ja-JP",
+    "de-DE",
+    "es-ES",
+    "ru-RU",
+    "ko-KR",
+    "x-UEFI-AMI"
+  ],
+  "forms": {
+    "0x2712": "Main",
+    "0x2713": "Ai Tweaker",
+    "0x271d": "Security"
+  },
+  "references": [
+    {
+      "form": "0x2713",
+      "qid": "0x0003",
+      "title": "Ai Tweaker"
+    },
+    {
+      "form": "0x271d",
+      "qid": "0x0012",
+      "title": "Security"
+    }
+  ],
+  "platform_password_controls": [
+    {
+      "qid": "0x271e",
+      "opcode": "ACTION",
+      "title": "Administrator Password"
+    },
+    {
+      "qid": "0x271f",
+      "opcode": "ACTION",
+      "title": "User Password"
+    },
+    {
+      "qid": "0x0017",
+      "opcode": "PASSWORD",
+      "title": "Administrator Password"
+    },
+    {
+      "qid": "0x0018",
+      "opcode": "PASSWORD",
+      "title": "User Password"
+    }
+  ]
+}

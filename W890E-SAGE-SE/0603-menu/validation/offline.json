@@ -1,0 +1,85 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "baseline": "0603",
+  "completed_utc": "2026-12-08T05:25:54.511989+00:00",
+  "zig": "0.14.1",
+  "compiled_objects": [
+    {
+      "source": "ui_integration08/bridges08.c",
+      "source_sha256": "d577537a10d36c6c5662c57330ace69152fdced835bafe2ec34b9dfb62e71a65",
+      "coff_bytes": 12913
+    },
+    {
+      "source": "ui_integration08/navigation08.c",
+      "source_sha256": "77f673fdc4587d79c44ad54b67828af535e2d1640a7096b01e2528e8b9c95337",
+      "coff_bytes": 12168
+    },
+    {
+      "source": "ui_integration08/observer08.c",
+      "source_sha256": "f932d59f80e4c07920fd316e16d13486f9e01a1af2ea2f89e76e74a570595ebe",
+      "coff_bytes": 48215
+    },
+    {
+      "source": "observer_generation08/revision02/observer08r2.c",
+      "source_sha256": "19f89e5a848258cf2e76b09b035994a82652af3037b4f3885f3d327a303e52c8",
+      "coff_bytes": 45224
+    },
+    {
+      "source": "observer_generation08/revision03/observer08r3.c",
+      "source_sha256": "f39dbba4ba3a6f0279d6ce0d7eee943a46f9b776a4ffbf5603fd885f71d6758b",
+      "coff_bytes": 45368
+    }
+  ],
+  "password_core": {
+    "status": "PASS",
+    "assertions": 1844,
+    "groups": [
+      {
+        "name": "SHA256_HMAC_PBKDF2_known_answers_and_oracles",
+        "status": "PASS",
+        "assertions": 513,
+        "seconds": 1.713
+      },
+      {
+        "name": "record_corruption_versions_and_storage_read_failures",
+        "status": "PASS",
+        "assertions": 1138,
+        "seconds": 0.002
+      },
+      {
+        "name": "actual_session_unlock_cancel_stale_dialog_and_rate_limit",
+        "status": "PASS",
+        "assertions": 48,
+        "seconds": 0.764
+      },
+      {
+        "name": "enrollment_authenticated_change_clear_atomic_failure",
+        "status": "PASS",
+        "assertions": 72,
+        "seconds": 6.986
+      },
+      {
+        "name": "clock_failures_bounds_and_counter_exhaustion",
+        "status": "PASS",
+        "assertions": 43,
+        "seconds": 4.858
+      },
+      {
+        "name": "callback_session_boundaries_reentrancy_and_uncertain_write",
+        "status": "PASS",
+        "assertions": 30,
+        "seconds": 3.001
+      }
+    ],
+    "sources": {
+      "password_core.h": "579061a64ccb714ad9f2a427f58810bbb55a20f623d599f1963f304bb148fa98",
+      "password_core.c": "39deea661699bb28d988c202a13470e306c95e77f5bd15dff07e2dc6908ce2a0",
+      "password_crypto.c": "1574cf4d64d5931b700d70d48adbb03c6fc42d3d1011ba9b48e245e177baff9f"
+    },
+    "dll_import_count": 0,
+    "storage": "in-memory fixture"
+  },
+  "hardware_operations": 0,
+  "complete_firmware_built": false,
+  "native_asus_setup_executed": false
+}
