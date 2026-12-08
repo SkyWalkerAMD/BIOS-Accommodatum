@@ -26,6 +26,23 @@ static ST table;
 static INPUT input;
 static const char *keys;
 
+#ifdef W890_EXISTING_ENROLLMENT
+static RT observed_runtime;
+static SETVAR real_set;
+static unsigned writes;
+static ES EA count_set(C16 *name, GUID *guid, uint32_t attributes, UN length, void *data)
+{
+    ++writes;
+    if (!name || !guid) return ERR(2);
+    UN i = 0;
+    while (name[i] && name[i] == w890_credential_name[i]) ++i;
+    if (name[i] != w890_credential_name[i] ||
+        memcmp(guid, &w890_credential_guid, sizeof(*guid)) || attributes != 3 ||
+        !data || length != AP_RECORD_BYTES || !ap_record_valid(data, length)) return ERR(2);
+    return real_set(name, guid, attributes, length, data);
+}
+#endif
+
 static void log_line(const char *s)
 {
     while (*s) {
@@ -130,6 +147,18 @@ ES EA efi_main(HANDLE image, ST *st)
     UN n = sizeof(record);
     uint32_t attrs = 0;
     ES status = st->rt->get_variable(w890_credential_name, &w890_credential_guid, &attrs, &n, record);
+#ifdef W890_EXISTING_ENROLLMENT
+    check(!status && n == sizeof(record) && attrs == 3 && ap_record_valid(record, n),
+          "Existing private variable read from the preceding boot");
+    uint64_t generation;
+    memcpy(&generation, record + 24, sizeof(generation));
+    int first = generation == 1;
+    check(first || generation == 2, "Existing credential generation is valid for this phase");
+    observed_runtime = *st->rt;
+    real_set = st->rt->set_variable;
+    observed_runtime.set_variable = count_set;
+    table.rt = &observed_runtime;
+#else
     int first = status == ERR(14);
     if (first) {
         check(!st->rt->set_variable(w890_credential_name, &w890_credential_guid, 3, sizeof(seed_a),
@@ -138,6 +167,7 @@ ES EA efi_main(HANDLE image, ST *st)
         check(!status && n == sizeof(record) && attrs == 3 && ap_record_valid(record, n) && record[24] == 2,
               "Cold GetVariable reads the saved generation-2 credential");
     }
+#endif
     W890_SETUP_OWNER owner = {tse_database, native_bs, native_hii, &config, native_register, observe, &selected};
     check(!w890_register_password_change(&owner), "Setup registrar installs the handler using the real HII owner");
     W890_HOST host = {1, sizeof(host), profile, application, w890_menu_owner_caller, w890_menu_owner_active,
@@ -148,6 +178,10 @@ ES EA efi_main(HANDLE image, ST *st)
     selected.generation = 1;
     memcpy(selected.formset, formset, sizeof(formset));
     if (first) {
+#ifdef W890_EXISTING_ENROLLMENT
+        check(!protected_visit(TEST_A "\r") && !*keys && !writes,
+              "Existing menu enrollment authorizes A on a fresh component visit");
+#endif
         selected.form = 0x271d;
         selected.question = W890_SET_QID;
         selected.can_manage = 1;
@@ -166,6 +200,9 @@ ES EA efi_main(HANDLE image, ST *st)
     check(protected_visit(TEST_A "\r!") == ERR(15) && !*keys, "Ai Tweaker visit rejects A");
     check(!native_bs->stall(6500000), "Real firmware retry interval elapsed");
     check(!protected_visit(TEST_B "\r") && !*keys, "Fresh Ai Tweaker visit accepts B");
+#ifdef W890_EXISTING_ENROLLMENT
+    check(writes == (unsigned)first, "One private SetVariable on change and none on the verification boot");
+#endif
     log_line(first ? "END change\n" : "END cold\n");
     stop(0x10);
     return ERR(7);

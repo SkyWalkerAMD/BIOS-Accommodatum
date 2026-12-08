@@ -1,0 +1,256 @@
+{
+  "baseline": "9bdd3f875901b05fbe82dfbbd42e364771e0d853",
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "board_id": "A5709",
+  "stock_readback": {
+    "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+    "stock_setup_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+    "stock_amitse_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+    "startup": {
+      "owning_ffs": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "pe_resource_path": [
+        "HII",
+        1,
+        1033
+      ],
+      "stock_package_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+      "immediate_or_deferred_owner_init": "0x1afc",
+      "installs_config_access": "0x1c77",
+      "new_package_list": "0x1c9f",
+      "class_1_initializer_calls": 28,
+      "class_1_call": "0x1cfc",
+      "sample_index_zero_based": 20,
+      "sample_initializer": "0xf7f0",
+      "sample_register_call": "0xf864",
+      "sample_handler": "0xf4b0",
+      "registrar": "0x7c78",
+      "sample_control": {
+        "qid": "0x2767",
+        "form": "0x2764",
+        "en-US": "CPU Fan Q-Fan Control"
+      },
+      "sample_qid_ranges": [
+        [
+          "0x2767",
+          "0x2790"
+        ],
+        [
+          "0x281c",
+          "0x2845"
+        ],
+        [
+          "0x2894",
+          "0x28bd"
+        ],
+        [
+          "0x290c",
+          "0x2935"
+        ],
+        [
+          "0x2984",
+          "0x29ad"
+        ],
+        [
+          "0x2791",
+          "0x27ba"
+        ],
+        [
+          "0x27bb",
+          "0x27e4"
+        ]
+      ],
+      "sample_distinct_qids": 294,
+      "stock_installs_change_handler": false,
+      "scope": "static call path in the original Setup PE"
+    },
+    "authentication": {
+      "verified_input_path": "AMITSE prompt 0x67964, input 0x68814, credential comparison 0x4d80c",
+      "comparison_return": "0=no match, 1=User slot, 2=Administrator slot",
+      "role_result_events": {
+        "effective_role_2": "541d5a75-95ee-43c7-9e5d-2394dc486249",
+        "effective_role_1": "ab1404ca-4801-4208-98bf-30d521dad4d3",
+        "failure_path": "fdfbbfab-bc61-4961-b917-77445641507b"
+      },
+      "payload": "empty protocol installed and removed by 0x10704",
+      "effective_role_may_differ_from_comparison_result": true,
+      "live_login_id_or_active_form_in_notification": false,
+      "scope": "original code and data flow, no physical credentials read or compared"
+    },
+    "control_dispatch": {
+      "form_close_call": "0x23e00",
+      "form_control_walker": "0x3f414",
+      "per_control_callback": "0x3f511",
+      "qid_alone_attests_selected_control": false
+    },
+    "credential": {
+      "stock_plus_expanded_streams": 44,
+      "recognized_firmware_volumes": 27,
+      "literal_hits": {
+        "name_utf16le": 0,
+        "vendor_guid": 0,
+        "record_magic": 0
+      },
+      "stock_security_private_action_count": 0,
+      "standalone_hii_security_private_action_count": 1,
+      "ai_tweaker_root_ref": "0x0003",
+      "ai_tweaker_root_ref_callback_flag": false,
+      "stock_native_use_of_independent_variable": "not established"
+    }
+  },
+  "inputs": {
+    "owner_library_sha256": "a4fa486f94aeeb4f6855003cda4574ba2c3b4fc05041b56dfdc0c5a8a4de5566",
+    "menu_library_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+    "single_action_hii_sha256": "072bb730760921e192d7f7e63021eda7d611a2dfef7e8e5ecaa22c521fcfbb6b"
+  },
+  "inherited": {
+    "host": 131,
+    "ovmf": 25
+  },
+  "owner_lifecycle_fixture": {
+    "name": "owner-lifecycle",
+    "checks": [
+      "Existing A loaded at startup",
+      "User cannot open change or write B",
+      "Unconfirmed identity cannot open change or write B",
+      "A callback for the change QID while another control is selected is denied",
+      "Logout during pre-write GetVariable prevents SetVariable and success",
+      "Logout leaves A usable on a new component visit",
+      "Switch to User during pre-write GetVariable prevents SetVariable and success",
+      "Switch to User leaves A usable on a new component visit",
+      "Different admin login during pre-write GetVariable prevents SetVariable and success",
+      "Different admin login leaves A usable on a new component visit",
+      "Change selection in Security during pre-write GetVariable prevents SetVariable and success",
+      "Change selection in Security leaves A usable on a new component visit",
+      "Leave Security during pre-write GetVariable prevents SetVariable and success",
+      "Leave Security leaves A usable on a new component visit",
+      "Leave and return with owner close event during pre-write GetVariable prevents SetVariable and success",
+      "Leave and return with owner close event leaves A usable on a new component visit",
+      "Refresh same HII handle during pre-write GetVariable prevents SetVariable and success",
+      "Refresh same HII handle leaves A usable on a new component visit",
+      "All input requests used scripted keys",
+      "Every screen allocation is wiped and returned",
+      "No graphics transfer used a replaced protocol instance",
+      "Text attributes, cursor and framebuffer match the expected browser screen"
+    ],
+    "GetVariable": 8,
+    "SetVariable_attempts": 0,
+    "masked_dialogs": 14
+  },
+  "enroll_change_handoff": {
+    "enrollment_efi_sha256": "03c980909a2440a53561a1c9aa04f14b4c9c3aa90639bab2c4d970c7e6d6d70d",
+    "change_fixture_sha256": "9ded1b18a181e57854c5bed3e32b234b11d6a9c7566fdbb606e090cfc13527e7",
+    "store": "same private OVMF VARS file across three independent QEMU processes",
+    "credential_seed_in_change_fixture": false,
+    "enrollment": {
+      "phase": "existing Security enrollment",
+      "checks": [
+        "TCG guest reads its bounded phase from the private VARS image",
+        "guest opens its removable read-only ESP",
+        "OVMF HII Database and HII String protocols discovered",
+        "install lab ConfigAccess on the package owner",
+        "register the original ASUS 0603 Setup package list in OVMF",
+        "first OVMF export is byte-identical to the entire original HII package list",
+        "HII owner resolves to the installed ConfigAccess instance",
+        "shared board builder sizes the stock Security insertion",
+        "shared board builder installs the three reviewed action IDs",
+        "Management04 binds both original 0603 PE text digests and the real HII owner",
+        "Management04 refuses publication outside the simulated cold window",
+        "real Management04 publishes the checked 0603 menu through the OVMF database",
+        "exported 0603 FORMS bytes equal the verified Security insertion",
+        "submitted x-UEFI-AMI keyword package is byte-identical to stock",
+        "OVMF export preserves every old keyword byte and gives the six new tokens no keyword",
+        "all six Security strings resolve through OVMF in all nine UI languages",
+        "real Management04 rolls back the published HII transaction",
+        "rollback restores every byte of the original HII package list on OVMF",
+        "Management04 disposes snapshots after verified rollback",
+        "OVMF updates the original list and emits a FORM package notification",
+        "exported 0603 FORMS bytes equal the verified Security insertion",
+        "submitted x-UEFI-AMI keyword package is byte-identical to stock",
+        "OVMF export preserves every old keyword byte and gives the six new tokens no keyword",
+        "all six Security strings resolve through OVMF in all nine UI languages",
+        "bind one ConfigAccess and observer to the menu flow",
+        "bind one Runtime02 provider to OVMF variable services",
+        "ordinary Main opens without a credential prompt",
+        "ordinary Security form opens",
+        "simulated platform administrator callback keeps deny status and its output",
+        "simulated platform administrator callback keeps success and its output",
+        "create separate platform-control sentinel",
+        "real OVMF retains the independent platform-control sentinel",
+        "Runtime02 SetVariable uses only the independent credential and its exact schema",
+        "Security ACTION sets the independent password",
+        "real GetVariable returns a valid 128-byte boot-service credential",
+        "CHANGED acknowledgement performs no second write",
+        "Security change rejects the wrong old password",
+        "real GetVariable returns a valid 128-byte boot-service credential",
+        "rejected change preserves the committed credential",
+        "wait out the password retry window through real EFI Stall",
+        "cancel at new-password confirmation leaves the record alone",
+        "Runtime02 SetVariable uses only the independent credential and its exact schema",
+        "refused EFI SetVariable propagates through the Security callback",
+        "real GetVariable returns a valid 128-byte boot-service credential",
+        "refused EFI write preserves the previous OVMF credential",
+        "commit next boot number in the separate test namespace",
+        "Runtime02 SetVariable uses only the independent credential and its exact schema",
+        "power removed before real credential SetVariable"
+      ],
+      "VARS_before": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "VARS_after": "b93ee54182ec3dd7d034436c87173fa3e7603b2f2904d55f66807562bf33092f"
+    },
+    "change_and_cold": [
+      {
+        "phase": "change",
+        "checks": [
+          "OVMF installs owner's ConfigAccess",
+          "NewPackageList publishes the single-action 0603 HII package",
+          "Size and allocate real HII export",
+          "Exported owner and complete Security forms match the build",
+          "GetString resolves Ai Tweaker Password from the installed HII handle",
+          "Existing private variable read from the preceding boot",
+          "Existing credential generation is valid for this phase",
+          "Setup registrar installs the handler using the real HII owner",
+          "Runtime02 binds real EFI variable services",
+          "Existing menu enrollment authorizes A on a fresh component visit",
+          "AMITSE resolves ConfigAccess and Setup dispatches current A, new B, confirmation B",
+          "Independent EFI GetVariable matches every newly committed byte",
+          "Stock AMITSE CHANGED completes with no additional input",
+          "Ai Tweaker visit rejects A",
+          "Real firmware retry interval elapsed",
+          "Fresh Ai Tweaker visit accepts B",
+          "One private SetVariable on change and none on the verification boot"
+        ],
+        "VARS_before": "b93ee54182ec3dd7d034436c87173fa3e7603b2f2904d55f66807562bf33092f",
+        "VARS_after": "048dc0ec0e09f71b1476f6d479a51b47e1ea5eada0804b448fef49c731ab1ddd"
+      },
+      {
+        "phase": "cold",
+        "checks": [
+          "OVMF installs owner's ConfigAccess",
+          "NewPackageList publishes the single-action 0603 HII package",
+          "Size and allocate real HII export",
+          "Exported owner and complete Security forms match the build",
+          "GetString resolves Ai Tweaker Password from the installed HII handle",
+          "Existing private variable read from the preceding boot",
+          "Existing credential generation is valid for this phase",
+          "Setup registrar installs the handler using the real HII owner",
+          "Runtime02 binds real EFI variable services",
+          "Ai Tweaker visit rejects A",
+          "Real firmware retry interval elapsed",
+          "Fresh Ai Tweaker visit accepts B",
+          "One private SetVariable on change and none on the verification boot"
+        ],
+        "VARS_before": "048dc0ec0e09f71b1476f6d479a51b47e1ea5eada0804b448fef49c731ab1ddd",
+        "VARS_after": "97d732c56556fea708bdf8dfd91c6cc7dcccb4247fcf6186284907fac179fb13"
+      }
+    ],
+    "assertions": 78,
+    "principal_and_page_source": "test program",
+    "new_private_setvariable_calls": [
+      1,
+      0
+    ]
+  },
+  "physical_flashback": "not tested",
+  "complete_asus_setup": "not run",
+  "integrated_capsule": null
+}

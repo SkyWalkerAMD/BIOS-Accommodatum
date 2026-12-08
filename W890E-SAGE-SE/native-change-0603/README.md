@@ -5,7 +5,7 @@
 ## 新接入的调用环节
 
 1. 在原厂 FormSet `7b59104a-c00d-4158-87ff-f04d6396a915` 的 Security 页 `0x271d`，生成一个带 CALLBACK 标志的 `EFI_IFR_ACTION`，名称为 **Ai Tweaker Password**，问题 ID 为 `0xffd0`。它位于原厂 Administrator Password 控件同一个 `GRAY_OUT_IF` 范围。九种显示语言均可解析标题和帮助，简体中文帮助提示用户修改已设置的 Ai Tweaker 密码。移除新增动作可逐字节还原原厂 Forms。[表单生成源码](form.py)
-2. Setup 所属模块调用 `w890_register_password_change`。它用 `GetPackageListHandle` 和 `HandleProtocol(EFI_HII_CONFIG_ACCESS_PROTOCOL)` 核对 HII 所有者，并通过 0603 自己的按问题 ID 注册函数登记一个处理函数。原厂回调产生的 48 字节上下文包含 ConfigAccess 实例、浏览器动作、问题 ID、类型、值、输出请求及 HII handle。处理函数核对该上下文，再核对所属浏览器提供的活动 Security 控件、HII 代次和仍有效的平台管理员登录。在输入及提交期间，原有菜单组件通过同一观察接口复核该次会话。[接入源码](change.c) · [所有者接口及生命周期](change.h)
+2. `w890_register_password_change` 是留给 Setup 所有者的注册入口。本版本由测试程序调用它。它用 `GetPackageListHandle` 和 `HandleProtocol(EFI_HII_CONFIG_ACCESS_PROTOCOL)` 核对 HII 所有者，并通过 0603 自己的按问题 ID 注册函数登记一个处理函数。原厂回调产生的 48 字节上下文包含 ConfigAccess 实例、浏览器动作、问题 ID、类型、值、输出请求及 HII handle。处理函数核对该上下文，再核对所属浏览器提供的活动 Security 控件、HII 代次和仍有效的平台管理员登录。在输入及提交期间，原有菜单组件通过同一观察接口复核该次会话。[接入源码](change.c) · [所有者接口及生命周期](change.h)
 3. 在已有启用凭据时，`CHANGING` 调用本板 `w890_menu_callback` 和 Runtime02，顺次提示当前密码、新密码、确认新密码。`ap_set_password` 认证当前密码，`w890_record_persist` 检查写前记录，写入后重新读取并比较完整 128 字节。成功提示 `Done.` 在读回确认后出现。`CHANGED` 只确认动作。变量为 `AiTweakerPasswordW890V1`，GUID 为 `7aa1505b-ef11-4c41-9002-427f826903e6`，属性为 `NV | BS`。缺失或已停用的凭据无法从该动作登记或重新启用。[成功提示与持久化时序测试](tests/boots.py)
 
 ACE 1904 的 `candidate06-menu/hii.c` 由 `config_callback` 在 `CHANGING` 调用 `manage_password`，在 `CHANGED` 返回。`platform_session_owned()` 检查浏览器循环深度、核心会话和服务生命周期。`lock_1904/core/password_core.c` 中的 `ap_set_password` 验旧后提交，`lock_1904/driver/services.c` 中的 `persist_record` 比较写前和写后记录。SE 复用自身已有的同源密码核心、输入和存储代码。SE 额外核对原生 HII 所有者，并在平台授权输入缺失时拒绝改密。
@@ -40,4 +40,4 @@ ACE 1904 的 `candidate06-menu/hii.c` 由 `config_callback` 在 `CHANGING` 调�
 
 ## CAP 封装及签署
 
-本次交付状态为 **Setup 构建输入，尚无修改版 CAP 或待签 CAP**。原厂 0603 的两层 RSA-2048 PSS / SHA-256 验证通过，包含 Setup 与 AMITSE 的 DXE 卷在签名覆盖范围内。取得原生构建后仍需本板认可的 ASUS/OEM 签署或工程更新流程。原厂恢复文件的 SHA-256 为 `c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1`。[原厂签名验证](../capsule-0603/stock-signature.json)
+本次交付状态为 **Setup 构建输入，尚无修改版 CAP 或待签 CAP**。原厂 0603 的两层 RSA-2048 PSS / SHA-256 验证通过，包含 Setup 与 AMITSE 的 DXE 卷在签名覆盖范围内。本板选定入口为 USB BIOS FlashBack，修改件的实际受理需由实板记录。原厂恢复文件的 SHA-256 为 `c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1`。[原厂签名验证](../capsule-0603/stock-signature.json) · [原厂启动注册、认证与登记凭据衔接核查](../owner-0603/README.md)
