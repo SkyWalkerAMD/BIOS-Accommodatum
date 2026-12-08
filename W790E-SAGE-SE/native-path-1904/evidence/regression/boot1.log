@@ -1,0 +1,50 @@
+PASS watchdog disabled for guest-side PBKDF2 checks
+PHASE 1
+PASS open test application's read-only boot volume
+PASS open the 1904 review-image provider
+PASS provider file has exactly the reviewed length
+PASS guest independently verifies provider PE32 SHA-256
+PASS UEFI LoadImage accepts the frozen provider
+PASS UEFI StartImage starts the frozen provider
+PASS frozen provider publishes its named v1 protocol
+PASS frozen provider cold flags agree with previous durable record and contain no owner or grant
+FROZEN_PROVIDER_FLAGS 1
+PASS frozen provider denies Begin from the ordinary test application
+PASS frozen provider denies an unowned request
+PASS frozen provider denies unowned change and clear
+PASS rejected requests leave frozen provider flags unchanged
+PASS UEFI CPU timer is available
+PASS monotonic timer calibrated against UEFI Stall
+PASS frozen lifecycle core initialized from the shared OVMF variable
+PASS a new process inherits no active session or password grant
+PASS new test UI session starts without authentication
+PASS initial unconfigured state denies Ai Tweaker entry
+STEP enroll_a
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE enroll_a
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+STEP unlock_a
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE unlock_a
+PASS first password authorizes this session
+PASS leaving the page revokes the session
+PASS new test UI session starts without authentication
+PASS reentering the protected page requires fresh authorization
+STEP change_to_b
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE change_to_b
+PASS changing a password clears the session grant
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+PASS leaving the page revokes the session
+PASS completion checkpoint persisted in shared OVMF VARS
+CHECKS 40
+SAGE_CYCLE_PASS

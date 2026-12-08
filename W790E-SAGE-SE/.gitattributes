@@ -1,0 +1,4 @@
+# Keep the board index and the published digest list identical on Windows and GitHub.
+/.gitattributes text eol=lf
+/README.md text eol=lf
+/native-path-SHA256SUMS.txt text eol=lf

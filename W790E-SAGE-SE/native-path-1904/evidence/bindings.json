@@ -1,0 +1,360 @@
+{
+  "status": "PASS",
+  "evidence": "static readback of the digest-pinned review image",
+  "review_image_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "pe_sha256": {
+    "Setup": "8639b4369648aaf87e21259a53efa5d2c32bf1dfc4567b4e2b7cb3ec94a2395a",
+    "AMITSE": "620b83adfd75d77f40d7f6e65b1120af733c8fdea56e0b480efaa3feb70ab9df",
+    "Provider": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305"
+  },
+  "security_form": "0x271e",
+  "ai_tweaker_form": "0x2714",
+  "native_security_passwords": {
+    "Administrator Password": "0x0018",
+    "User Password": "0x0019"
+  },
+  "runtime_actions": {
+    "set_or_change": "0xffe0",
+    "clear": "0xffe1"
+  },
+  "checks": {
+    "Setup": [
+      {
+        "rva": "0x5ab",
+        "check": "Setup entry calls initializer",
+        "target_rva": "0x136c"
+      },
+      {
+        "rva": "0x13c4",
+        "check": "protocol notification callback",
+        "target_rva": "0x1078"
+      },
+      {
+        "rva": "0x27e00",
+        "check": "Setup notification GUID"
+      },
+      {
+        "rva": "0x13d2",
+        "check": "register notification helper",
+        "target_rva": "0x1d680"
+      },
+      {
+        "rva": "0x1d6ac",
+        "check": "BootServices.CreateEvent"
+      },
+      {
+        "rva": "0x1d6c6",
+        "check": "BootServices.RegisterProtocolNotify"
+      },
+      {
+        "rva": "0x11fd",
+        "check": "notified routine calls native HII installer",
+        "target_rva": "0xc34"
+      },
+      {
+        "rva": "0x27fc0",
+        "check": "HII Database"
+      },
+      {
+        "rva": "0x27d60",
+        "check": "PE HII Package List"
+      },
+      {
+        "rva": "0x28070",
+        "check": "installed ConfigAccess GUID"
+      },
+      {
+        "rva": "0x27ec0",
+        "check": "installed Device Path GUID"
+      },
+      {
+        "rva": "0xd8e",
+        "check": "native ConfigAccess vtable",
+        "target_rva": "0x2bdd0"
+      },
+      {
+        "rva": "0xda8",
+        "check": "address of native owner handle",
+        "target_rva": "0x2bde8"
+      },
+      {
+        "rva": "0xdaf",
+        "check": "BootServices.InstallMultipleProtocolInterfaces"
+      },
+      {
+        "rva": "0xdc9",
+        "check": "same owner handle supplied to NewPackageList",
+        "target_rva": "0x2bde8"
+      },
+      {
+        "rva": "0xdd7",
+        "check": "HiiDatabase.NewPackageList"
+      },
+      {
+        "rva": "0x2bde0",
+        "check": "installed Setup.Callback"
+      },
+      {
+        "rva": "0x1a7609",
+        "check": "classify QIDs 0xffe0 and 0xffe1"
+      },
+      {
+        "rva": "0x1a7643",
+        "check": "write EFI_BROWSER_ACTION_REQUEST_NONE when output is supplied"
+      },
+      {
+        "rva": "0x1a7657",
+        "check": "require owned browser session"
+      },
+      {
+        "rva": "0x1a765f",
+        "check": "CHANGING selects credential management"
+      },
+      {
+        "rva": "0x1a766a",
+        "check": "CHANGED returns success in owned session"
+      },
+      {
+        "rva": "0x1a76d8",
+        "check": "clear flag from QID; select Provider.Manage"
+      },
+      {
+        "rva": "0x2bdd8",
+        "check": "installed Setup.RouteConfig"
+      },
+      {
+        "rva": "0x152c",
+        "check": "original Setup route body",
+        "target_rva": "0x2568"
+      },
+      {
+        "rva": "0x274d",
+        "check": "HII ConfigToBlock branch 1"
+      },
+      {
+        "rva": "0x27c2",
+        "check": "HII ConfigToBlock branch 2"
+      },
+      {
+        "rva": "0x27ec",
+        "check": "ordinary Setup variable commit"
+      }
+    ],
+    "AMITSE": [
+      {
+        "rva": "0x283c8",
+        "check": "ConfigAccess GUID in browser callback adapter"
+      },
+      {
+        "rva": "0x283d3",
+        "check": "ConfigAccess GUID in browser callback adapter"
+      },
+      {
+        "rva": "0x283dd",
+        "check": "ConfigAccess GUID in browser callback adapter"
+      },
+      {
+        "rva": "0x283e7",
+        "check": "ConfigAccess GUID in browser callback adapter"
+      },
+      {
+        "rva": "0x283eb",
+        "check": "browser resolves HII package owner"
+      },
+      {
+        "rva": "0x2840d",
+        "check": "open ConfigAccess on this handle"
+      },
+      {
+        "rva": "0x28431",
+        "check": "pass question ID to ConfigAccess"
+      },
+      {
+        "rva": "0x28456",
+        "check": "call ConfigAccess.Callback"
+      },
+      {
+        "rva": "0x6ccb8",
+        "check": "EFI_SCAN_F10 hotkey record"
+      },
+      {
+        "rva": "0x6ccc0",
+        "check": "F10 callback"
+      },
+      {
+        "rva": "0x330b1",
+        "check": "F10 invokes save/exit helper",
+        "target_rva": "0x1422c"
+      },
+      {
+        "rva": "0x14237",
+        "check": "call scoped save",
+        "target_rva": "0x1425c"
+      },
+      {
+        "rva": "0x1425c",
+        "check": "NATIVE12 save wrapper",
+        "target_rva": "0xa210f"
+      },
+      {
+        "rva": "0x1484a",
+        "check": "ordinary native varstore iterator",
+        "target_rva": "0x11164"
+      },
+      {
+        "rva": "0x111c7",
+        "check": "routed varstore branch",
+        "target_rva": "0x1d8d8"
+      },
+      {
+        "rva": "0x1dc08",
+        "check": "HII ConfigRouting.RouteConfig"
+      },
+      {
+        "rva": "0x111e8",
+        "check": "direct varstore RuntimeServices.SetVariable branch"
+      },
+      {
+        "rva": "0x6b490",
+        "check": "GUID HOB sought by AMITSE"
+      },
+      {
+        "rva": "0x7a3",
+        "check": "fallback timer port"
+      },
+      {
+        "rva": "0x6afa0",
+        "check": "EFI PCD protocol"
+      },
+      {
+        "rva": "0x6ab70",
+        "check": "board PCD token space"
+      },
+      {
+        "rva": "0x7f1",
+        "check": "PCD token 0x0a"
+      },
+      {
+        "rva": "0x7fd",
+        "check": "PI PCD.Get64"
+      }
+    ],
+    "Provider": [
+      {
+        "rva": "0x7552",
+        "check": "HiiDatabase.GetPackageListHandle"
+      },
+      {
+        "rva": "0x7592",
+        "check": "BootServices.HandleProtocol"
+      },
+      {
+        "rva": "0x75cf",
+        "check": "compare with Setup.Callback"
+      },
+      {
+        "rva": "0x75dc",
+        "check": "compare with Setup.RouteConfig"
+      },
+      {
+        "rva": "0x773c",
+        "check": "insert management ACTION opcodes",
+        "target_rva": "0x7ea0"
+      },
+      {
+        "rva": "0x7773",
+        "check": "HiiDatabase.UpdatePackageList"
+      },
+      {
+        "rva": "0xb030",
+        "check": "Provider.Manage implementation"
+      },
+      {
+        "rva": "0x91a8",
+        "check": "platform prompt hook"
+      },
+      {
+        "rva": "0x53b6",
+        "check": "prompt enters manage_password",
+        "target_rva": "0x6b70"
+      },
+      {
+        "rva": "0x6ead",
+        "check": "authorized clear calls ap_clear_password",
+        "target_rva": "0x23d0"
+      },
+      {
+        "rva": "0x6f76",
+        "check": "authorized set/change calls ap_set_password",
+        "target_rva": "0x1f50"
+      },
+      {
+        "rva": "0x2202",
+        "check": "set/change enters the common commit routine",
+        "target_rva": "0x22b0"
+      },
+      {
+        "rva": "0x24f1",
+        "check": "clear enters the common commit routine",
+        "target_rva": "0x22b0"
+      },
+      {
+        "rva": "0x22c5",
+        "check": "call the credential environment persistence method"
+      },
+      {
+        "rva": "0x9170",
+        "check": "credential storage callback"
+      },
+      {
+        "rva": "0x4694",
+        "check": "capture RuntimeServices.SetVariable"
+      },
+      {
+        "rva": "0x46f0",
+        "check": "save SetVariable pointer",
+        "target_rva": "0xb490"
+      },
+      {
+        "rva": "0x490d",
+        "check": "read original credential using GetVariable"
+      },
+      {
+        "rva": "0x49d5",
+        "check": "write credential name",
+        "target_rva": "0xb050"
+      },
+      {
+        "rva": "0x49dc",
+        "check": "write credential GUID",
+        "target_rva": "0xb040"
+      },
+      {
+        "rva": "0xb050",
+        "check": "credential name"
+      },
+      {
+        "rva": "0xb040",
+        "check": "credential namespace"
+      },
+      {
+        "rva": "0x49e3",
+        "check": "write 128 bytes; NV | BOOTSERVICE_ACCESS"
+      },
+      {
+        "rva": "0x49ef",
+        "check": "invoke the captured SetVariable",
+        "target_rva": "0xb490"
+      },
+      {
+        "rva": "0x4a8d",
+        "check": "read the result using GetVariable"
+      },
+      {
+        "rva": "0x4bb9",
+        "check": "compare readback with candidate bytes",
+        "target_rva": "0x2680"
+      }
+    ]
+  }
+}

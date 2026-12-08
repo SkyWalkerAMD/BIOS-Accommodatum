@@ -1,0 +1,314 @@
+{
+  "stock_cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+  "drivers": {
+    "Setup": {
+      "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "pe_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "depex_protocols_in_bit_order": [
+        "6441f818-6362-4e44-b570-7dba31dd2453",
+        "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+        "fd480a76-b134-4ef7-adfe-b0e054639807",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+        "83e72b1e-6842-407c-96c3-6bdee8255034",
+        "07e53e7b-e480-480d-b74d-21ae179b7178",
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "ef9fc172-a1b2-4693-b327-6d32fc416042",
+        "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+        "9851740c-22e0-440d-9090-ef2d71c251c9"
+      ]
+    },
+    "PasswordSupport": {
+      "ffs_guid": "af1450c2-70de-44d5-80b1-b90d44277990",
+      "pe_sha256": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4",
+      "depex_protocols_in_bit_order": [
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "33381f15-15ed-467a-a6c9-cc1b86cad8d8",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+      ]
+    },
+    "AMITSE": {
+      "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "pe_sha256": "9ac97088dbbec397a73a198154f3a02e57b2587a9116b7e5c651df67dd4511c6",
+      "depex_protocols_in_bit_order": []
+    }
+  },
+  "board_layout": {
+    "ffs_guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+    "ffs_sha256": "abcef0ad181d00616461131809770b9ceaa3556db9fb7bfbe5644b126fed358f",
+    "section_bytes": 1097904,
+    "section_sha256": "e4488533237621d2df5924ce5c5a51abcb06d4033e415bb3ed7841a609853a87",
+    "data_only_fixture_fv_sha256": "9e814e430b8682e970b2162c04ca3b3f733c0edc0c4d949a25a27de63c5bda51"
+  },
+  "static": {
+    "evidence": "stock 2003 PE and IFR, static",
+    "security_form": "0x271e",
+    "ai_tweaker_form": "0x2714",
+    "incoming_ai_tweaker_refs": [
+      {
+        "from_form": "0x2710",
+        "to_form": "0x2714",
+        "prompt": "Ai Tweaker"
+      }
+    ],
+    "independent_management_actions_in_stock_ifr": false,
+    "hii_installer": "Setup 0xc88",
+    "install_device_path_config_access": "Setup 0xe03",
+    "new_package_list_same_owner": "Setup 0xe2b",
+    "installation_notification": "Setup 0x10cc",
+    "extract_route_callback": [
+      "0x1578",
+      "0x1580",
+      "0x1588"
+    ],
+    "fixed_callback_table": {
+      "start": "0x28260",
+      "entries": 952,
+      "security_qid_to_row_and_handler": {
+        "0x271f": [
+          [
+            "0x28270",
+            "0x9268"
+          ]
+        ],
+        "0x2720": [
+          [
+            "0x28280",
+            "0x9268"
+          ]
+        ],
+        "0x18": [],
+        "0x19": []
+      }
+    },
+    "native_security_actions": "0x9268 looks up 451175cf-377b-4bbc-b0c3-f592c4920871 and passes AMITSESetup at 0x930e",
+    "exit_references": [
+      {
+        "prompt": "Save Changes",
+        "qid": "0x68f",
+        "callback_flag": false,
+        "target_form": "0x271a"
+      },
+      {
+        "prompt": "Discard Changes",
+        "qid": "0x690",
+        "callback_flag": false,
+        "target_form": "0x271a"
+      },
+      {
+        "prompt": "Save Changes & Reset",
+        "qid": "0x692",
+        "callback_flag": false,
+        "target_form": "0x271a"
+      },
+      {
+        "prompt": "Discard Changes & Exit",
+        "qid": "0x693",
+        "callback_flag": false,
+        "target_form": "0x271a"
+      }
+    ],
+    "f10_save_exit_help_tokens": [
+      "0x1a",
+      "0xa5"
+    ],
+    "f10_static_path": {
+      "hotkey_table": "AMITSE 0x6d150; scan 0x14 at row 0x6d168 -> 0x331a8",
+      "handler_calls": [
+        "0x331b1 -> 0x1432c",
+        "0x14337 -> 0x1435c",
+        "0x1494a -> 0x11264"
+      ],
+      "direct_store": "0x112e8 RuntimeServices.SetVariable",
+      "routed_store": "0x112c7 -> 0x1d9d8; 0x1dd08 HiiConfigRouting.RouteConfig",
+      "write_status": "0x112eb keeps status; outer general-store loop at 0x1494f advances without testing RAX"
+    },
+    "normal_varstore_route": {
+      "implementation": "0x25bc",
+      "GetVariable": [
+        "0x2709",
+        "0x2753"
+      ],
+      "ConfigToBlock": [
+        "0x27a1",
+        "0x2816"
+      ],
+      "SetVariable": "0x2840",
+      "return_write_status": [
+        "0x284a",
+        "0x2854"
+      ]
+    },
+    "tse_startup": {
+      "open_image_hii": "0x11f5",
+      "locate_database": "0x1214",
+      "new_package_list": "0x1234",
+      "load_layout": "0x124f -> 0x45964 -> 0xda60",
+      "FV2_ReadSection": "0xdb2c"
+    }
+  },
+  "tool_sha256": {
+    "ovmf_code": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "ovmf_vars_template": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "zig": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd"
+  },
+  "plain_ovmf": {
+    "probe_sha256": "eb99c0c7f9bd84c9ba9727e82ec0ba2c1e27a5ef0a806679e812b93cf0592367",
+    "modules": {
+      "Setup": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 564,
+        "unload_unstarted_image": 0
+      },
+      "PasswordSupport": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 2,
+        "unload_unstarted_image": 0
+      },
+      "AMITSE": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 0,
+        "enter_start_image": 1,
+        "tcg_translated_stock_instruction_rvas": [
+          "0x6a0",
+          "0x6b0",
+          "0x87f",
+          "0x8aa",
+          "0x8ba",
+          "0x8ce"
+        ],
+        "bounded_stop": "RIP in AMITSE timer poll or its PAUSE helper, RDX=0x508, RAX=0xffffffff, RDI=0xffffff",
+        "normal_browser_entered": false
+      }
+    },
+    "begin": 1,
+    "observe_new_strings": 0,
+    "pcd.locate": 0,
+    "pcd.namespaces": 1,
+    "pcd.board_namespace_matches": 0,
+    "pcd.enumeration_end": 9223372036854775822,
+    "layout.before": 0,
+    "layout.ready": 0
+  },
+  "timer_control": {
+    "probe_sha256": "cfe30c7b196e1422884db6653b4e86cc7051a6d7b3ec68ae23f469fb0cbdb59a",
+    "modules": {
+      "Setup": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 564,
+        "unload_unstarted_image": 0
+      },
+      "PasswordSupport": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 2,
+        "unload_unstarted_image": 0
+      },
+      "AMITSE": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 0,
+        "enter_start_image": 1,
+        "tcg_translated_stock_instruction_rvas": [
+          "0x6a0",
+          "0x6b0",
+          "0x87f",
+          "0x8aa",
+          "0x8ba",
+          "0x8d0",
+          "0x8ec",
+          "0x3ff37",
+          "0x8fd"
+        ],
+        "bounded_stop": "OVMF PCD/Dxe/Service.c(1623): MatchGuid != ((void *) 0)",
+        "normal_browser_entered": false
+      }
+    },
+    "begin": 1,
+    "observe_new_strings": 0,
+    "pcd.locate": 0,
+    "pcd.namespaces": 1,
+    "pcd.board_namespace_matches": 0,
+    "pcd.enumeration_end": 9223372036854775822,
+    "layout.before": 0,
+    "layout.ready": 0,
+    "q35.original_pmbase": 1536,
+    "q35.test_pmbase": 1280,
+    "q35.timer_advances": 1,
+    "q35.configure": 0
+  },
+  "timer_and_board_layout": {
+    "probe_sha256": "c35ecf559c34fcd814529c128db8d613f5cf154c4b15c62cc404d23ab7e63513",
+    "modules": {
+      "Setup": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 564,
+        "unload_unstarted_image": 0
+      },
+      "PasswordSupport": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 2,
+        "unload_unstarted_image": 0
+      },
+      "AMITSE": {
+        "load_image": 0,
+        "loaded_image_device_path": 0,
+        "hii_package_on_image": 0,
+        "package_list_guid_matches": 1,
+        "missing_depex_mask": 0,
+        "enter_start_image": 1,
+        "tcg_translated_stock_instruction_rvas": [
+          "0x6a0",
+          "0x6b0",
+          "0x87f",
+          "0x8aa",
+          "0x8ba",
+          "0x8d0",
+          "0x8ec",
+          "0x3ff37",
+          "0x8fd"
+        ],
+        "bounded_stop": "OVMF PCD/Dxe/Service.c(1623): MatchGuid != ((void *) 0)",
+        "normal_browser_entered": false
+      }
+    },
+    "begin": 1,
+    "observe_new_strings": 0,
+    "pcd.locate": 0,
+    "pcd.namespaces": 1,
+    "pcd.board_namespace_matches": 0,
+    "pcd.enumeration_end": 9223372036854775822,
+    "layout.before": 0,
+    "layout.process_fv": 0,
+    "layout.section_size": 1097904,
+    "layout.section_crc32": 2752116956,
+    "layout.ready": 1,
+    "q35.original_pmbase": 1536,
+    "q35.test_pmbase": 1280,
+    "q35.timer_advances": 1,
+    "q35.configure": 0
+  },
+  "physical_board_tested": false
+}

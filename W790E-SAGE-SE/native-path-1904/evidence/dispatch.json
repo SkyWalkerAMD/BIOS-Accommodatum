@@ -1,0 +1,234 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "review_image_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "base_commit": "40270c1e5cd46860e49f1776af124b22318399f9",
+  "original_ffs_sha256": {
+    "Provider": "d810a6f93397856044132b6f16d17a397f5e01cfd2119fb70bdc8dd77598aff8",
+    "Setup": "1483ae95fb4cf6f337ee6509e5b3c05226b779d5513e4060d61d8b02a4ab6650",
+    "AMITSE": "321fbda0242af28b157b8bdba3d5a1dfc0ccbac78bf70c6ae6f9f3ca893bd8cf"
+  },
+  "original_pe_sha256": {
+    "Setup": "8639b4369648aaf87e21259a53efa5d2c32bf1dfc4567b4e2b7cb3ec94a2395a",
+    "AMITSE": "620b83adfd75d77f40d7f6e65b1120af733c8fdea56e0b480efaa3feb70ab9df",
+    "Provider": "d71f2891d25f52ddf19a7b8b86222b3d7df498ebdbc8c8c05fe7cafa0f49a305"
+  },
+  "tools_sha256": {
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+    "zig": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd",
+    "code": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "vars": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+  },
+  "setup_depex_in_bit_order": [
+    "6441f818-6362-4e44-b570-7dba31dd2453",
+    "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+    "fd480a76-b134-4ef7-adfe-b0e054639807",
+    "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+    "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "07e53e7b-e480-480d-b74d-21ae179b7178",
+    "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+    "ef9fc172-a1b2-4693-b327-6d32fc416042",
+    "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+    "9851740c-22e0-440d-9090-ef2d71c251c9"
+  ],
+  "status": "PASS: observed dispatch boundary",
+  "runs": [
+    {
+      "run": "provider-setup",
+      "guest_efi_sha256": "176cb4c08472b192a1a788e3ee69369e721d2a76587a9d0205c9d4a27022a600",
+      "events": [
+        "INITIAL 0000000000000000",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000000",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_ABSENT 800000000000000e",
+        "READ_CREDENTIAL_STATUS 800000000000000e",
+        "PCD_NAMESPACES 0000000000000001",
+        "BOARD_PCD_NAMESPACE 0000000000000000",
+        "PROCESS_FV 0000000000000000",
+        "READ_SECTION PROVIDER 0000000000000000 0000000000009800",
+        "READ_SECTION SETUP 0000000000000000 00000000001a93c0",
+        "DISPATCH_BEGIN 0000000000000003",
+        "DISPATCH_RETURN 0000000000000000",
+        "DISPATCH_SETTLED 800000000000000e",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000001",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_FLAGS 0000000000000001",
+        "READ_CREDENTIAL_STATUS 800000000000000e",
+        "COMPLETE 0000000000000000"
+      ],
+      "qemu_debug_exit": 33,
+      "guest_cpu_exception_or_assert_observed": false,
+      "vars_before_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "vars_after_sha256": "6d9306dca08e2ea2d55689688e4876418924e970da943ab1f77ea74c5c5890d7",
+      "active_credential": {
+        "state": "absent",
+        "generation": null
+      },
+      "active_credential_bytes_unchanged": true
+    },
+    {
+      "run": "with-browser",
+      "guest_efi_sha256": "17328771945b0c29008392c9bd28fc8786c540f092178147de60ebb89ca97145",
+      "events": [
+        "INITIAL 0000000000000000",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000000",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_ABSENT 800000000000000e",
+        "READ_CREDENTIAL_STATUS 0000000000000000",
+        "CREDENTIAL_ENABLED 0000000000000001",
+        "PCD_NAMESPACES 0000000000000001",
+        "BOARD_PCD_NAMESPACE 0000000000000000",
+        "PROCESS_FV 0000000000000000",
+        "READ_SECTION PROVIDER 0000000000000000 0000000000009800",
+        "READ_SECTION SETUP 0000000000000000 00000000001a93c0",
+        "DISPATCH_BEGIN 0000000000000003",
+        "DISPATCH_RETURN 0000000000000000",
+        "DISPATCH_SETTLED 800000000000000e",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000001",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_FLAGS 0000000000000001",
+        "READ_CREDENTIAL_STATUS 0000000000000000",
+        "CREDENTIAL_ENABLED 0000000000000001",
+        "PROCESS_FV 0000000000000000",
+        "READ_SECTION AMITSE 0000000000000000 00000000000a6020",
+        "DISPATCH_BEGIN 0000000000000004"
+      ],
+      "qemu_debug_exit": null,
+      "guest_cpu_exception_or_assert_observed": false,
+      "vars_before_sha256": "65c4b8e79a03d9b250f4ff92fc58cc2d377538ead3118d5d6e1374a0e3f21096",
+      "vars_after_sha256": "ff16d7b8e2f94e0a9e9bbec55eb8a569d885d9d06caa91b49b6f0b61b74a88d9",
+      "active_credential": {
+        "state": "enabled",
+        "generation": 2
+      },
+      "active_credential_bytes_unchanged": true,
+      "browser": {
+        "entry_rva": "0x5a0",
+        "entry_translated": true,
+        "translated_instruction_addresses_in_image": 219,
+        "translated_rvas": {
+          "0x5a0": true,
+          "0x5f8": true,
+          "0x786": true,
+          "0xc40": true,
+          "0x790": true,
+          "0x7aa": true,
+          "0x7ba": true,
+          "0x3f0": true,
+          "0x7ec": false,
+          "0x3f970": false,
+          "0x7fd": false,
+          "0x800": false,
+          "0x1034": false
+        },
+        "register_samples": [
+          {
+            "in_amitse": true,
+            "rva": "0x3f2",
+            "io_port_0508": true,
+            "io_read_all_ones": true
+          },
+          {
+            "in_amitse": true,
+            "rva": "0x7b8",
+            "io_port_0508": true,
+            "io_read_all_ones": true
+          },
+          {
+            "in_amitse": true,
+            "rva": "0x3f2",
+            "io_port_0508": true,
+            "io_read_all_ones": true
+          },
+          {
+            "in_amitse": true,
+            "rva": "0x3f2",
+            "io_port_0508": true,
+            "io_read_all_ones": true
+          }
+        ],
+        "sample_seconds_from_load": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "ovmf_assert": null
+      }
+    },
+    {
+      "run": "with-q35-timer",
+      "guest_efi_sha256": "1e9c482e770a66f4177b8f18b09f652d4312903faafdf5af7bcb001e5f1da900",
+      "events": [
+        "INITIAL 0000000000000000",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000000",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_ABSENT 800000000000000e",
+        "READ_CREDENTIAL_STATUS 0000000000000000",
+        "CREDENTIAL_ENABLED 0000000000000001",
+        "PCD_NAMESPACES 0000000000000001",
+        "BOARD_PCD_NAMESPACE 0000000000000000",
+        "PROCESS_FV 0000000000000000",
+        "READ_SECTION PROVIDER 0000000000000000 0000000000009800",
+        "READ_SECTION SETUP 0000000000000000 00000000001a93c0",
+        "DISPATCH_BEGIN 0000000000000003",
+        "DISPATCH_RETURN 0000000000000000",
+        "DISPATCH_SETTLED 800000000000000e",
+        "SETUP_DEPENDENCY_MASK 00000000000001cb",
+        "LOADED_FFS_MASK 0000000000000001",
+        "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+        "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+        "PROVIDER_FLAGS 0000000000000001",
+        "READ_CREDENTIAL_STATUS 0000000000000000",
+        "CREDENTIAL_ENABLED 0000000000000001",
+        "PROCESS_FV 0000000000000000",
+        "READ_SECTION AMITSE 0000000000000000 00000000000a6020",
+        "Q35_PMBASE_BEFORE 0000000000000601",
+        "Q35_PMBASE_AFTER 0000000000000501",
+        "Q35_TIMER_ADVANCES 0000000000000001",
+        "DISPATCH_BEGIN 0000000000000004"
+      ],
+      "qemu_debug_exit": null,
+      "guest_cpu_exception_or_assert_observed": true,
+      "vars_before_sha256": "65c4b8e79a03d9b250f4ff92fc58cc2d377538ead3118d5d6e1374a0e3f21096",
+      "vars_after_sha256": "ff16d7b8e2f94e0a9e9bbec55eb8a569d885d9d06caa91b49b6f0b61b74a88d9",
+      "active_credential": {
+        "state": "enabled",
+        "generation": 2
+      },
+      "active_credential_bytes_unchanged": true,
+      "browser": {
+        "entry_rva": "0x5a0",
+        "entry_translated": true,
+        "translated_instruction_addresses_in_image": 239,
+        "translated_rvas": {
+          "0x5a0": true,
+          "0x5f8": true,
+          "0x786": true,
+          "0xc40": true,
+          "0x790": true,
+          "0x7aa": true,
+          "0x7ba": true,
+          "0x3f0": false,
+          "0x7ec": true,
+          "0x3f970": true,
+          "0x7fd": true,
+          "0x800": false,
+          "0x1034": false
+        },
+        "register_samples": [],
+        "sample_seconds_from_load": [],
+        "ovmf_assert": "PCD/Dxe/Service.c(1623): MatchGuid != NULL"
+      }
+    }
+  ]
+}

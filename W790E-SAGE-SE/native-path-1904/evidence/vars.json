@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "initial_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "initial_state": "absent",
+  "snapshots": [
+    {
+      "after_boot": 1,
+      "vars_sha256": "65c4b8e79a03d9b250f4ff92fc58cc2d377538ead3118d5d6e1374a0e3f21096",
+      "state": "enabled",
+      "generation": 2
+    },
+    {
+      "after_boot": 2,
+      "vars_sha256": "081fea8a689706725e932ced46d2472c045dd24151546a17db721fde8933debf",
+      "state": "cleared",
+      "generation": 3,
+      "credential_fields_zero": true
+    },
+    {
+      "after_boot": 3,
+      "vars_sha256": "50f902dc63e9712dc29ca1b24fe85029b6d5a829325bbb43ba10ea3e69998374",
+      "state": "enabled",
+      "generation": 4
+    },
+    {
+      "after_boot": 4,
+      "vars_sha256": "58adc7e72934109156e65c51ad3c72eba720a257eaba7a34a711cb2836c902bb",
+      "state": "enabled",
+      "generation": 4
+    }
+  ],
+  "re_enrolled_record_identical_after_boots_3_and_4": true
+}
