@@ -9,6 +9,9 @@
 | ROG MAXIMUS Z790 HERO | [3107 S25 Inventory R8 公开测试镜像](Z790-HERO/Z790-HERO-3107-S25-INVENTORY-R8-PUBLIC-FIXTURE.zip?raw=true) · [本地配对构建工具](Z790-HERO/Z790-HERO-3107-S25-INVENTORY-R8-PAIRING-KIT.zip?raw=true) | 该镜像绑定模拟主机、测试 MAC 和测试证书。6 项网卡选择检查、24 项库存驱动模拟通过。工具包可复现相同的 CAP，或使用自有设备的资料本地构建。真实主机的库存上报需要匹配该主机与 BMC 的配对镜像。 |
 | Pro WS W790E-SAGE SE | [1904 NATIVE12 完整审查镜像](W790E-SAGE-SE/W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED.zip?raw=true) · [NATIVE13 RAMTEST09、Provider15 测试组件](W790E-SAGE-SE/W790E-SAGE-SE-NATIVE13-TEST-COMPONENTS.zip?raw=true) | NATIVE12 为内部未签名审查镜像，主板启动和密码流程待实机验收。NATIVE13 包含 RAM 测试 EFI、NOFLASH ISO 和诊断组件。 |
 | Pro WS W890E-SAGE SE | [0603 工程测试组件](W890E-SAGE-SE/W890E-SAGE-SE-0603-TEST-COMPONENTS.zip?raw=true) | 本次交付包含诊断、密码运行时、只读恢复、管理和 TCG 模拟安装器 5 项组件。完整修改版 BIOS 尚无交付。 |
+| Pro WS W890-SAGE | [0603 原厂基线与只读校验器](W890-SAGE/) | 已核对本板 Security 和 Ai Tweaker 的表单与跳转，并验证同版本的 W890E-SAGE SE 镜像会被拒绝。独立密码集成待完成。 |
+
+[三条 Ai Tweaker 密码工程审查（2026-12-08）](docs/ai-tweaker-review-20261208.md)
 
 [下载包 SHA-256 清单](SHA256SUMS.txt)。解包后可使用各包内的清单核对 CAP、EFI 或 ISO。R8 包内另附同一驱动的模拟结果和公开版脱敏复核记录。
 

@@ -1,0 +1,63 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "release_date": "2026-08-21",
+  "stock_checked_on": "2026-12-08",
+  "firmware": {
+    "zip_name": "Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+    "zip_bytes": 19883441,
+    "zip_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+    "cap_name": "Pro-WS-W890-SAGE-ASUS-0603.CAP",
+    "cap_bytes": 67112960,
+    "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "factory_flashback_name": "A5710.CAP"
+  },
+  "sources": {
+    "support": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE",
+    "download": "https://dlcdnets.asus.com/pub/ASUS/mb/BIOS/Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+    "specifications": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/techspec/"
+  },
+  "setup": {
+    "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+    "formset_guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "guided_section_cap_offset": 25432208,
+    "guided_section_bytes": 4450537,
+    "compression_guid": "ee4e5898-3914-4259-9d6e-dc7bd79403cf",
+    "expanded_bytes": 27873296,
+    "pe_offset_in_expanded": 1338036,
+    "pe_bytes": 2099200,
+    "pe_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+    "form_package": {
+      "pe_offset": 353908,
+      "bytes": 183110,
+      "sha256": "15aea752b8d551814dc6f8be338e2e7247be742cf908f098c01b6e9e773e5408"
+    },
+    "english_package": {
+      "pe_offset": 537018,
+      "bytes": 447774,
+      "sha256": "82e5a1048faf87a919709553c5f674278cb0f33014e9a78e669e27880bdb7a06"
+    },
+    "menus": [
+      {
+        "title": "Security",
+        "form_id": 10013,
+        "title_token": 59,
+        "ref_question_id": 18,
+        "declaration_pe_offset": 357648,
+        "reference_pe_offset": 357362,
+        "english_ifr_declaration_line": 289,
+        "english_ifr_ref_line": 236
+      },
+      {
+        "title": "Ai Tweaker",
+        "form_id": 10003,
+        "title_token": 1663,
+        "ref_question_id": 3,
+        "declaration_pe_offset": 358355,
+        "reference_pe_offset": 356415,
+        "english_ifr_declaration_line": 441,
+        "english_ifr_ref_line": 72
+      }
+    ]
+  }
+}
