@@ -1,0 +1,172 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "firmware": "0603",
+  "starting_commit": "7bcbe0b82ced0732c13f7a891b0fe957a9ab8b26",
+  "snapshot_date": "2026-12-08",
+  "prior_scope": {
+    "roots": 8,
+    "regular_files": 35931,
+    "archive_members": 33408,
+    "evidence": "../platform-inputs/archive-inventory.json",
+    "reuse": true
+  },
+  "additional_filesystem_search": {
+    "root": "F:/OpenAI/Codex",
+    "regular_files_metadata_snapshot": 465737,
+    "metadata_io_errors": 0,
+    "loose_image_candidates_read": 240,
+    "matching_a5710_files": 7,
+    "complete_target_caps": 1,
+    "exported_ranges_of_stock": 6,
+    "other_project_sets_with_image_candidates": [
+      "octool",
+      "octool-graph",
+      "octool-windows"
+    ],
+    "working_source_search": {
+      "matching_files": 518,
+      "max_file_bytes": 33554432,
+      "data": "file names only for board-related source/configuration matches in projects, dated work and attachments"
+    },
+    "migration_manifest": {
+      "references": 379,
+      "distinct_objects": 163,
+      "w890_named_references": 5,
+      "largest_object_bytes": 635336,
+      "data": "manifest and preserved filenames; private key contents not collected"
+    },
+    "conversation_route_search": {
+      "file_occurrences": 1097,
+      "distinct_input_bytesets": 978,
+      "distinct_zstd_streams": 17,
+      "reported_material": "only firmware/source filename leads; source of an A5710 custom image was not established",
+      "historic_cutoff_utc": "2026-12-08T09:54:11Z"
+    },
+    "archives": {
+      "first_pass_counts": {
+        "outer_unique": 484,
+        "member_entries": 120379,
+        "nested_unique": 286,
+        "duplicate_containers": 200,
+        "tool_zip_dirs": 347,
+        "tool_zip_names": 134260,
+        "image_reads": 44
+      },
+      "formats_recognized": {
+        "zip": 151,
+        "gzip-tar": 239,
+        "bzip2-stream": 9,
+        "gzip-stream": 267,
+        "tar": 46,
+        "bzip2-tar": 2,
+        "git_bundle_examined_in_git_audit": 1,
+        "7z": 1,
+        "lzma/xz-tar": 6,
+        "lzma/xz-stream": 4,
+        "ISO9660": 12,
+        "FAT": 13
+      },
+      "deepest_observed_nested_level": 2,
+      "a5710_cap_digests_seen": [
+        "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e"
+      ],
+      "followup": {
+        "resolved_inputs": 15,
+        "counts": {
+          "outer_unique": 2,
+          "member_entries": 220,
+          "nested_unique": 27,
+          "image_reads": 4
+        },
+        "remaining_malformed_go_fixtures": 10
+      },
+      "max_member_bytes": 314572800,
+      "depth_cap": 7,
+      "directory_name_only_for_upstream_tool_packages": true
+    }
+  },
+  "git": {
+    "valid_checkout_or_bare_locations_including_copies_and_linked_worktrees": 17,
+    "other_git_marker": "uv cache marker, invalid gitfile",
+    "candidate_blobs_read_once_by_object_id": 4900,
+    "source_marker_hits": 91,
+    "containers_opened_from_selected_git_blobs": 25,
+    "firmware_like_git_inputs_read": 8,
+    "matching_a5710_firmware_blobs": 0,
+    "direct_build_descriptor_paths_in_history": 0,
+    "unmapped_bundle": {
+      "head": "6b7bcf14a71fe79b59beb9afb1f006d095a24d9a",
+      "commits": 1,
+      "historical_paths": 215,
+      "board_matching_paths": 0
+    },
+    "publication_history": {
+      "head_at_search": "7bcbe0b82ced0732c13f7a891b0fe957a9ab8b26",
+      "reachable_commits": 21,
+      "board_commits": [
+        "7bcbe0b82ced0732c13f7a891b0fe957a9ab8b26",
+        "b5112da12b42cbdcad47fabdf5ff3c17c79cb803",
+        "ffb7c115358e619dfa603b870275c2511519183f",
+        "a04140310f8ff76ebbcbdca417b6e4996a68cac0",
+        "63cb18b44b39e2b532c87934fce7604c66c8c23f",
+        "22d8cb853620367259d5acf8d5f91cfc5b15415b",
+        "180321282ac29b3b7fd7fbf237c0fb9d9b611215"
+      ]
+    }
+  },
+  "remote_refs_at_search": {
+    "SkyWalkerAMD/BIOS-Accommodatum": {
+      "heads": [
+        [
+          "main",
+          "7bcbe0b82ced0732c13f7a891b0fe957a9ab8b26"
+        ]
+      ],
+      "tag_count": 0,
+      "release_count": 0,
+      "assets": 0
+    },
+    "SkyWalkerAMD/BIOS": {
+      "heads": [
+        [
+          "main",
+          "fa406563c0691ab7157916f6c448d8871d846211"
+        ]
+      ],
+      "tag_count": 1,
+      "release_count": 1,
+      "assets": 9
+    },
+    "SkyWalkerAMD/BIOS-Parametrorum-Praedefinitorum": {
+      "heads": [
+        [
+          "main",
+          "340c572702120decb30e8198423ef4d860664c21"
+        ]
+      ],
+      "tag_count": 0,
+      "release_count": 0,
+      "assets": 0
+    }
+  },
+  "limits": [
+    "Installed tools and unrelated upstream package directories were screened by name. Guest filesystems in general-purpose Rocky/Ubuntu VM disks were not mounted.",
+    "Project and Git byte searches targeted plausible firmware, recognized containers and candidate source types. Ten malformed Go test fixtures were checked for raw board markers.",
+    "The historical Claude archive path was absent. The configured OpenViking loopback service refused the optional query. No semantic memory result was used."
+  ],
+  "continuity": {
+    "factory_dispatch_rerun_sha256": "e67b27069a0b66f1d4ace38599785d49e730dbd8ed34fd9431bfe094c40e8f6c",
+    "oem_manifest_entries_verified": 23,
+    "retained_library_checks": 44,
+    "retained_vm_groups": 37,
+    "retained_foreign_rejection_exit_code": 1
+  },
+  "first_milestone": {
+    "visible_0x70f2_in_target_owned_security": false,
+    "selection_reaching_new_handler_observed": false,
+    "board_build_or_registration_interface_found": false,
+    "complete_modified_cap": false,
+    "flashback_acceptance": "unmeasured"
+  }
+}

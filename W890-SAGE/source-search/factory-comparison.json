@@ -1,0 +1,182 @@
+[
+  {
+    "fid_project": "A5710",
+    "version": "0507",
+    "archive_members": [
+      "BIOSRenamer.exe",
+      "MeFwUpdate_19.10.0.1413_Coporate_BootGuard.bin",
+      "Pro-WS-W890-SAGE-ASUS-0507.CAP",
+      "Pro-WS-W890-SAGE-ASUS-0507.CFG"
+    ],
+    "zip_cfg_fields": [
+      "BIOS",
+      "CFG",
+      "MEFILE",
+      "TOOL",
+      "ZipFileName"
+    ],
+    "zip_sha256": "06b99b4a2eb1dd52109f2af6c9583378367cc872291198d5bea9633276b241b3",
+    "cap_bytes": 67112960,
+    "cap_sha256": "15fff3a05bfd00c24c545c6c5f2d5c99cb5b64c048339ec8012d504f6ed7c924",
+    "issuer_signature_valid": true,
+    "firmware_signature_valid": true,
+    "setup_sha256": "8a5925ba6a4833e95f90f7fc0e96564810237563517cbb47580cc1de4b207aa2",
+    "amitse_sha256": "f402f9f212f6767f1d0723b06d09bb62c885dbf83f295ceacbc20f7c12e28f81",
+    "amitse_setup_data_sha256": "c77afe9c462c6b55af21252fb4bb80c1892d4c02eb19d9940252d1add6830e82",
+    "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "security": "0x271d",
+    "native_security_controls": 15,
+    "keyed_security_controls": [
+      {
+        "qid": "0x17",
+        "label": "Administrator Password",
+        "native_type": 13,
+        "hii_callback": false,
+        "suppressed_by_true": false
+      },
+      {
+        "qid": "0x18",
+        "label": "User Password",
+        "native_type": 13,
+        "hii_callback": false,
+        "suppressed_by_true": false
+      },
+      {
+        "qid": "0x271e",
+        "label": "Administrator Password",
+        "native_type": 27,
+        "hii_callback": true,
+        "suppressed_by_true": true
+      },
+      {
+        "qid": "0x271f",
+        "label": "User Password",
+        "native_type": 27,
+        "hii_callback": true,
+        "suppressed_by_true": true
+      }
+    ],
+    "extension_opcodes": {
+      "guid_opcodes_in_package": 6,
+      "guid_opcodes_in_security": 0,
+      "tiano_labels_in_security": 0
+    },
+    "text_profiles": {
+      "Setup": {
+        "text_crc32": 671981148,
+        "text_rva": 4096,
+        "text_bytes": 176335,
+        "entry_rva": 4816,
+        "image_bytes": 2117632
+      },
+      "AMITSE": {
+        "text_crc32": 1610961806,
+        "text_rva": 4096,
+        "text_bytes": 602077,
+        "entry_rva": 25728,
+        "image_bytes": 917504
+      }
+    },
+    "tweaker_root_ref": {
+      "qid": "0x3",
+      "target": "0x2713",
+      "hii_callback": false
+    },
+    "native_callback_rvas_by_type": {
+      "14": "0x22e64",
+      "1": "0x22d2c",
+      "13": "0x230c4"
+    },
+    "credential_name_or_guid_in_three_components": false
+  },
+  {
+    "fid_project": "A5710",
+    "version": "0603",
+    "archive_members": [
+      "BIOSRenamer.exe",
+      "MeFwUpdate_19.10.6.1494_Coporate_BootGuard.bin",
+      "Pro-WS-W890-SAGE-ASUS-0603.CAP",
+      "Pro-WS-W890-SAGE-ASUS-0603.CFG"
+    ],
+    "zip_cfg_fields": [
+      "BIOS",
+      "CFG",
+      "MEFILE",
+      "TOOL",
+      "ZipFileName"
+    ],
+    "zip_sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+    "cap_bytes": 67112960,
+    "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "issuer_signature_valid": true,
+    "firmware_signature_valid": true,
+    "setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+    "amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+    "amitse_setup_data_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+    "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "security": "0x271d",
+    "native_security_controls": 15,
+    "keyed_security_controls": [
+      {
+        "qid": "0x17",
+        "label": "Administrator Password",
+        "native_type": 13,
+        "hii_callback": false,
+        "suppressed_by_true": false
+      },
+      {
+        "qid": "0x18",
+        "label": "User Password",
+        "native_type": 13,
+        "hii_callback": false,
+        "suppressed_by_true": false
+      },
+      {
+        "qid": "0x271e",
+        "label": "Administrator Password",
+        "native_type": 27,
+        "hii_callback": true,
+        "suppressed_by_true": true
+      },
+      {
+        "qid": "0x271f",
+        "label": "User Password",
+        "native_type": 27,
+        "hii_callback": true,
+        "suppressed_by_true": true
+      }
+    ],
+    "extension_opcodes": {
+      "guid_opcodes_in_package": 6,
+      "guid_opcodes_in_security": 0,
+      "tiano_labels_in_security": 0
+    },
+    "text_profiles": {
+      "Setup": {
+        "text_crc32": 3588923565,
+        "text_rva": 4096,
+        "text_bytes": 176339,
+        "entry_rva": 4816,
+        "image_bytes": 2117632
+      },
+      "AMITSE": {
+        "text_crc32": 1539001975,
+        "text_rva": 4096,
+        "text_bytes": 602077,
+        "entry_rva": 25728,
+        "image_bytes": 917504
+      }
+    },
+    "tweaker_root_ref": {
+      "qid": "0x3",
+      "target": "0x2713",
+      "hii_callback": false
+    },
+    "native_callback_rvas_by_type": {
+      "14": "0x22e64",
+      "1": "0x22d2c",
+      "13": "0x230c4"
+    },
+    "credential_name_or_guid_in_three_components": false
+  }
+]

@@ -1,0 +1,172 @@
+{
+  "release": {
+    "tag": "local-bios-progress-20261115",
+    "assets_checked": [
+      "BIOS-latest-test-components.zip",
+      "COMPONENTS-MANIFEST.json",
+      "FIRMWARE-MANIFEST.json",
+      "ProArt-Z790-CREATOR-WIFI-latest-local-progress.zip",
+      "TEST-COMPONENTS-PACKAGE.json",
+      "W790-ACE-latest-local-progress.zip",
+      "W790E-SAGE-SE-latest-local-progress.zip",
+      "W890E-SAGE-SE-latest-local-progress.zip",
+      "Z790-HERO-latest-local-progress.zip"
+    ],
+    "images": [
+      {
+        "archive": "ProArt-Z790-CREATOR-WIFI-latest-local-progress.zip",
+        "member": "ProArt-Z790-CREATOR-WIFI-ASUS-IPMI-3002.CAP",
+        "project": "A5403",
+        "version": "3002",
+        "bytes": 33558528,
+        "sha256": "4545835f46e6b499a19f4ea73a21f2aa6baf61b6bbed5118bd56cf51cdeea205"
+      },
+      {
+        "archive": "W790-ACE-latest-local-progress.zip",
+        "member": "01-CANDIDATE05-USB/PWW790A.CAP",
+        "project": "A5336",
+        "version": "1904",
+        "bytes": 67112960,
+        "sha256": "9b038c4eae111a985c5c5fef460f0874338d16764b0ead6f89a3e55c775f5455"
+      },
+      {
+        "archive": "W790-ACE-latest-local-progress.zip",
+        "member": "02-OFFICIAL1904-RECOVERY/PWW790A.CAP",
+        "project": "A5336",
+        "version": "1904",
+        "bytes": 67112960,
+        "sha256": "03e4330430b2510d5e9e5c9868ca64c730844992b82c6a272b815aef3d20bf29"
+      },
+      {
+        "archive": "W790E-SAGE-SE-latest-local-progress.zip",
+        "member": "W790E-SAGE-SE-1904-NATIVE12-INTERNAL-UNSIGNED-NOT-RELEASE-READY.review.bin",
+        "project": "A5335",
+        "version": "1904",
+        "bytes": 67112960,
+        "sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02"
+      },
+      {
+        "archive": "W890E-SAGE-SE-latest-local-progress.zip",
+        "member": "Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP",
+        "project": "A5709",
+        "version": "0603",
+        "bytes": 67112960,
+        "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1"
+      },
+      {
+        "archive": "Z790-HERO-latest-local-progress.zip",
+        "member": "HERO-3107-IPMI-RC5-IPMI-ONLY-R5-S23-CANDIDATE05-UNSIGNED.CAP",
+        "project": "A5352",
+        "version": "3107",
+        "bytes": 33558528,
+        "sha256": "68cfc48a76d41f23edf093984818b64a6b13a686956666339733fe0a84e287f9"
+      }
+    ],
+    "component_archive_sha256": "103f8332a8a5fddf9077dad639374b43c4604d842b492b5458d983e51e3dafa5",
+    "component_files_verified": 11,
+    "archived_source_files": 2465,
+    "component_board_labels": [
+      "W790-ACE",
+      "W790E-SAGE-SE",
+      "W890E-SAGE-SE",
+      "Z790-HERO"
+    ]
+  },
+  "diagnostic_probe": {
+    "legacy_profile": "W890_SAGE_0603",
+    "declared": {
+      "AMITSE": {
+        "text_crc32": 1066856914,
+        "text_rva": 4096,
+        "text_bytes": 597466,
+        "entry_rva": 25728,
+        "image_bytes": 909312
+      },
+      "Setup": {
+        "text_crc32": 805231191,
+        "text_rva": 4096,
+        "text_bytes": 174073,
+        "entry_rva": 4816,
+        "image_bytes": 2154496
+      }
+    },
+    "actual_stock_inputs": {
+      "A5710": {
+        "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+        "profiles": {
+          "Setup": {
+            "text_crc32": 3588923565,
+            "text_rva": 4096,
+            "text_bytes": 176339,
+            "entry_rva": 4816,
+            "image_bytes": 2117632
+          },
+          "AMITSE": {
+            "text_crc32": 1539001975,
+            "text_rva": 4096,
+            "text_bytes": 602077,
+            "entry_rva": 25728,
+            "image_bytes": 917504
+          }
+        },
+        "matches_header": {
+          "AMITSE": false,
+          "Setup": false
+        }
+      },
+      "A5709": {
+        "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+        "profiles": {
+          "Setup": {
+            "text_crc32": 805231191,
+            "text_rva": 4096,
+            "text_bytes": 174073,
+            "entry_rva": 4816,
+            "image_bytes": 2154496
+          },
+          "AMITSE": {
+            "text_crc32": 1066856914,
+            "text_rva": 4096,
+            "text_bytes": 597466,
+            "entry_rva": 25728,
+            "image_bytes": 909312
+          }
+        },
+        "matches_header": {
+          "AMITSE": true,
+          "Setup": true
+        }
+      }
+    }
+  },
+  "parameter_project_dump": {
+    "board_identified_files": 6,
+    "exact_ranges_by_sha256": {
+      "1d1211567e7dea37ea912b3475661a3bdafccd87a7155248947fb8aea6f0a62d": {
+        "parent": "decompressed stock FV image",
+        "offset": "0x0",
+        "bytes": 27873296
+      },
+      "62853df5bfd8e3d993443e683c55e0e1aaf24680a9f32d24a301302aeb037131": {
+        "parent": "stock CAP",
+        "offset": "0x1000",
+        "bytes": 67108864
+      },
+      "749ec613464329ae56d77becbd9f5583fa5699f6b50f188db121f2b33ed69eed": {
+        "parent": "stock CAP",
+        "offset": "0x1001000",
+        "bytes": 50331648
+      },
+      "da41f0338a8429ec66c45264370765c61520551e265b5221b1abe92ef514c37d": {
+        "parent": "decompressed stock FV image",
+        "offset": "0x88",
+        "bytes": 27873160
+      },
+      "e1a5dba2f917959aa219a56c5f5aa996e5c9481cbe4b5a1f47a5feb566af544b": {
+        "parent": "decompressed stock FV image",
+        "offset": "0x10",
+        "bytes": 27873280
+      }
+    }
+  }
+}

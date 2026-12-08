@@ -1,6 +1,8 @@
 # ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码
 
-原厂 Setup 在实际登记 353 个动态处理项后，仍对 Security 新动作 `0x70F2` 返回 `EFI_UNSUPPORTED`。原厂 Ai Tweaker 的普通入口和页签在选页时也没有读取独立凭据。现有 x64 密码库在 OVMF 测试所有者下完成 A 改 B，完全重开测试会话和另一次冷启动均拒 A、接受 B。原 40 项库检查及新增 4 项均通过，既有两份 EFI 的 37 组回归和异板拒绝复验通过。接通新动作需要本板可构建的原厂 Security ACTION 扩展示例，目前没有 FlashBack 候选 CAP。[原厂回调、两端核查与最小材料](oem-integration/factory-session.md) · [原厂签名与恢复包](oem-integration/README.md)
+本板原厂 0507 和 0603 的 Security 页都只有 Administrator/User 两个可见密码项。对 0603 的回放中，原厂 Setup 在登记 353 项后收到测试输入 `0x70F2`，返回 `EFI_UNSUPPORTED`。旧工程、迁移备份、Git 历史及 Releases 也未找到能为这个 Setup 登记新动作的板级构建目标。目前没有可供 USB BIOS FlashBack 测试的修改版 CAP。[候选来源、排除依据与所缺接口](source-search/README.md) · [原厂签名与恢复包](oem-integration/README.md)
+
+现有 x64 密码库在 OVMF 测试所有者下完成 A 改 B，重开测试会话和另一次冷启动均拒 A、接受 B。原厂 Ai Tweaker 的普通入口和页签截至选页均未读取独立凭据。本轮沿用 40＋4 项库检查、37 组 VM 回归和异板拒绝记录。[原厂回调及两端执行范围](oem-integration/factory-session.md)
 
 已核查本地镜像、保存状态、归档与构建描述。直接从本板原厂 BIOS 区启动 Q35，两次冷启动均停在 SEC 的首次临时内存写后读回检查，POST 为 `D1`。当前输入仍未让本板 PCD 和原厂 DXE 在同一 QEMU 来宾完成协作。[平台清单、原厂复位实测与下一验收事件](platform-inputs/README.md)
 
