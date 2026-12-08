@@ -1,0 +1,482 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "2003",
+  "baseline_commit": "ba967f673bfa351ad9e0169d2e38fc2792550b66",
+  "original_input_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+  "tool_sha256": {
+    "zig": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd"
+  },
+  "stock": {
+    "version": "2003",
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "namespace": "914aebe7-4635-459b-aa1c-11e219b03a10",
+    "ex_token": 10,
+    "pcd_name": "PcdPciExpressBaseAddress",
+    "datum": "UINT64",
+    "databases": [
+      {
+        "fv_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+        "driver_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+        "pe_or_te_sha256": "27641ead80a10f8e911de13f405e653019c309d251233f3a9183b9144b5d713f",
+        "database_sha256": "99c3160c3442afd07eb2fdb504c25f63b92b47019e211f2ef590b9b39504974f",
+        "database_bytes": 4232,
+        "mapping": [
+          {
+            "map_offset": 704,
+            "guid_index": 11,
+            "local_token": 64,
+            "data_offset": 104,
+            "value": 2147483648
+          }
+        ]
+      },
+      {
+        "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+        "driver_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+        "pe_or_te_sha256": "fdc251b733959921f619a1edc811c8073a4c2105bbab5a27e4e3979dac3b8bca",
+        "database_sha256": "752b4896d13fb5f09ad5aa9bae1705a1cd71a09195a5a7dbbfc34c7562c9cc5c",
+        "database_bytes": 1456,
+        "mapping": [
+          {
+            "map_offset": 276,
+            "guid_index": 4,
+            "local_token": 20,
+            "data_offset": 96,
+            "value": 2147483648
+          }
+        ]
+      },
+      {
+        "fv_guid": "5c60f367-a505-419a-859e-2a4ff6ca6fe5",
+        "driver_guid": "80cf7257-87ab-47f9-a3fe-d50b76d89541",
+        "pe_or_te_sha256": "0b5d99d45227ae7f4c7d411bc337e9515a475428fff33f9f64d5a97c25dfb039",
+        "database_sha256": "9c56e80b18e3ccdbb8451a5f033711d157e211dad80f759ce36acc8f7a625949",
+        "database_bytes": 3336,
+        "mapping": []
+      }
+    ]
+  },
+  "OVMF_fixture": {
+    "base_ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "test_ovmf_code_sha256": "c5f491455c4fc14890687d077b46880843a2c8ab679de451e6c4c56a204ca44b",
+    "old_ovmf_dxe_database_sha256": "9d43f7aa3f71212e5c6266de1f35ab0010e0dba1c496e22f3f1704cf81e0794d",
+    "new_ovmf_dxe_database_sha256": "cba14acb765d13e7ca3251448eb3a174a5bf0bc942fdb2e486a9f6120b784eac",
+    "ovmf_pei_local_token_count": 30,
+    "ovmf_dxe_mapping": {
+      "map_offset": 580,
+      "guid_index": 1,
+      "local_token": 61,
+      "data_offset": 448,
+      "value": 2147483648
+    }
+  },
+  "VARS_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "factory_drivers": {
+    "Setup": {
+      "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "pe_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "depex_protocols_in_bit_order": [
+        "6441f818-6362-4e44-b570-7dba31dd2453",
+        "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+        "fd480a76-b134-4ef7-adfe-b0e054639807",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+        "83e72b1e-6842-407c-96c3-6bdee8255034",
+        "07e53e7b-e480-480d-b74d-21ae179b7178",
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "ef9fc172-a1b2-4693-b327-6d32fc416042",
+        "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+        "9851740c-22e0-440d-9090-ef2d71c251c9"
+      ]
+    },
+    "PasswordSupport": {
+      "ffs_guid": "af1450c2-70de-44d5-80b1-b90d44277990",
+      "pe_sha256": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4",
+      "depex_protocols_in_bit_order": [
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "33381f15-15ed-467a-a6c9-cc1b86cad8d8",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+      ]
+    },
+    "AMITSE": {
+      "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "pe_sha256": "9ac97088dbbec397a73a198154f3a02e57b2587a9116b7e5c651df67dd4511c6",
+      "depex_protocols_in_bit_order": []
+    }
+  },
+  "layout": {
+    "ffs_guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+    "ffs_sha256": "abcef0ad181d00616461131809770b9ceaa3556db9fb7bfbe5644b126fed358f",
+    "section_bytes": 1097904,
+    "section_sha256": "e4488533237621d2df5924ce5c5a51abcb06d4033e415bb3ed7841a609853a87",
+    "data_only_fixture_fv_sha256": "9e814e430b8682e970b2162c04ca3b3f733c0edc0c4d949a25a27de63c5bda51"
+  },
+  "mixed": {
+    "stock_cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "Debian_package_sha256": "e73d3d1a8799f7f6fc16b73501d913edcdd86237556fbff30693e747e6dc262e",
+    "mixed_base_code_sha256": "b157d97b1f69729514feb7f201d2cbe4957f23ab77920e361fe9f822ba49ca4c",
+    "mixed_VARS_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "test_OVMF_CODE_sha256": "3f53d155d4766d3e70f072e279133b0262079cdfd687d68d56c7ff01850ecf4b",
+    "observer_efi_sha256": "63e03507a8a15314d1c32d9e5b872fc708f50d736affe5844b28ac3d20d5dcd7",
+    "PCD_pointer_from_2003": {
+      "namespace": "e7ccb2db-c180-4b42-8604-4689a7f610ad",
+      "token": 2,
+      "type": "STRING / VOID*",
+      "file_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "volume_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+      "ffs_sha256": "53ed7ba1d49b41ccbfe6581376c698400d40c203b0688a41be2fbd0d1564c3f9",
+      "raw_sha256": "99c3160c3442afd07eb2fdb504c25f63b92b47019e211f2ef590b9b39504974f",
+      "external_map_row": 0,
+      "local_token": 1,
+      "max_size": 152,
+      "current_size": 152,
+      "payload_sha256": "85ada57e1f601e962d705f389285adb4e74f450bc00672240dfef7399d82457f",
+      "scope": "Factory default before any server PEIM populates discovery data."
+    },
+    "PEI": {
+      "SiliconDataInitPeim": {
+        "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+        "ffs_sha256": "ce319fd463445ed6563069aebb0bd47cb4d7e5a0b435c379a8943e5c03d4ace5",
+        "te_sha256": "a3459f6d835cc84ed850507e19795c123a62bf9aa3db8f5785ada8037336c22f"
+      },
+      "CsrPseudoOffsetInitPeim": {
+        "ffs_guid": "8f7f3d20-9823-42dd-9ff7-53dac93ef407",
+        "ffs_sha256": "3da9ea23dca9bd03f6eca032326db5758daeb0d5a96c24510fcd467795a99140",
+        "te_sha256": "2298d8ae654e4cc66bf28023df6332dc3f4c1b8e2a1ba6e5cf2ae53e938d02d7"
+      }
+    },
+    "PI_guid_HOBs_present": [
+      "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+      "5921e6f4-d672-45ca-bff1-3447a41e214a"
+    ],
+    "phase_contents": {
+      "service": [
+        "CmosDxe",
+        "SiliconDataInitDxe",
+        "CsrPseudoOffsetInitDxe",
+        "RegAccessDxe"
+      ],
+      "browser": [
+        "AMITSE"
+      ],
+      "setup": [
+        "Setup"
+      ],
+      "password": [
+        "Upstream",
+        "PasswordSupport dependency installer",
+        "NativeFallbackService"
+      ],
+      "consumer": [
+        "PasswordSupport"
+      ]
+    },
+    "phase_FV_sha256": {
+      "service": "e5bf75d9c9f0bf584e58ac8cf0134588c53161de11a2de53fd951ef467c7b1b0",
+      "browser": "0dd9c05bc12fd0592a3cfcbb8ee5d94a5a6bce7441324b0c487a95f11e2c650b",
+      "setup": "f3c316416d4e465df3de5f3fd7b828022ebbd7f965098bd7756ca2203609bc09",
+      "password": "1767bd435a31db242ed0c6dfebd9fdb581678a354a18d9afe9b7318538d78191",
+      "consumer": "5b9c43a1168a78f8c6070ca4cdd4312cb9a1bbc45c5d02832a26023cea9c84fd"
+    },
+    "original_component_sha256": {
+      "RegAccessDxe": {
+        "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+        "ffs": "8d7f8c982ab80a0efab5351534a9a202af8fd615471189dd820c8a8c3d94b28f",
+        "pe": "2808bb039f6030778b25a972bcfaff5ef945ddb7fe2f123c1b37e78472f65c80"
+      },
+      "SiliconDataInitDxe": {
+        "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "ffs": "72c385e9488277daf20116eca37d4ce7d22930cd44246b8be3cb582e3bf2a43a",
+        "pe": "ddaafd64cbbd4c2f42d1a5854021f83a5441ddf4dce17cb411896f7dde7318ad"
+      },
+      "CsrPseudoOffsetInitDxe": {
+        "guid": "41fa68ea-3af0-458b-afd5-1eefe9dd6f66",
+        "ffs": "006ee426a9e377b566ae5acf54ea3ef1c0a9dc30c9333aef61ab2d259283bcaa",
+        "pe": "35562ce4778ccda0e14d639c385aeeccde1a5648572bc264c3e78bf44ab038cc"
+      },
+      "CmosDxe": {
+        "guid": "3237418a-478c-4700-b59f-768e2ccbc726",
+        "ffs": "ff1270ad886bd7dfbadf314816306e86abff431621ef4adc9b437350f8fe09af",
+        "pe": "b588b954dc7422af35cd5f59936c8c9d17a94730096826b597ea97a489ca1630"
+      },
+      "PasswordSupport dependency installer": {
+        "guid": "98584c0b-49d6-4baf-b542-ecee2582409c",
+        "ffs": "ab059db4793d15c23d064f1475f0becd6b928ac5fb348470ae761be6ce0ada3e",
+        "pe": "138ea8006099690732e1a18e9a363d3bb5c4f06298a5570def10d9a1c902b946"
+      },
+      "Setup": {
+        "guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+        "ffs": "da6b334fbc00540b4019148ce8351209d8745955efe050c2c1781998ac49d44d",
+        "pe": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1"
+      },
+      "PasswordSupport": {
+        "guid": "af1450c2-70de-44d5-80b1-b90d44277990",
+        "ffs": "04c0f10622b79b510cdd70ee1456df610608092268048a90be18b0c349be6551",
+        "pe": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4"
+      },
+      "AMITSE": {
+        "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+        "ffs": "eb8ed2729ce44fd62611f494a592598ebce437ea435a6fc26ba03180180548d6",
+        "pe": "9ac97088dbbec397a73a198154f3a02e57b2587a9116b7e5c651df67dd4511c6"
+      },
+      "Upstream": {
+        "guid": "cbc59c4a-383a-41eb-a8ee-4498aea567e4",
+        "ffs": "28da8f9217eb7d0da4802ecac756995c10c39fb9350db3b160d81e10a5ffce4e",
+        "pe": "157bd95ea06bdcfa7f8715270b2347382b0ceca2cb4d83850dac691c8dd81c7c"
+      },
+      "NativeFallbackService": {
+        "guid": "b11e930d-a082-42e2-a7f2-c63767a4d3e7",
+        "ffs": "040b9aababd82070a5d94a0e77cfeb314916646876c67bcae996041a53c7caf4",
+        "pe": "a52c8830fe0667bbe51e07963bcb4476eda50a95b2c39f0c67d60d53b3e8f0a8"
+      }
+    },
+    "actual_protocol_notifications": [
+      "9851740c-22e0-440d-9090-ef2d71c251c9",
+      "83e72b1e-6842-407c-96c3-6bdee8255034",
+      "07e53e7b-e480-480d-b74d-21ae179b7178",
+      "fd480a76-b134-4ef7-adfe-b0e054639807",
+      "755b6596-6896-4ba3-b3dd-1c629fd1ea88",
+      "33381f15-15ed-467a-a6c9-cc1b86cad8d8"
+    ],
+    "actual_guest_services": {
+      "services.before": {
+        "resident": [],
+        "services.setup_missing": 564,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 255,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 0,
+        "services.TseResident": 0,
+        "services.TseFormBrowser2": 0
+      },
+      "services.after": {
+        "resident": [
+          "CmosDxe",
+          "CsrPseudoOffsetInitDxe",
+          "RegAccessDxe"
+        ],
+        "services.setup_missing": 0,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 240,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 0,
+        "services.TseResident": 0,
+        "services.TseFormBrowser2": 0
+      },
+      "services.after_amitse": {
+        "resident": [
+          "CmosDxe",
+          "CsrPseudoOffsetInitDxe",
+          "RegAccessDxe",
+          "AMITSE"
+        ],
+        "services.setup_missing": 0,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 240,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 1,
+        "services.TseResident": 1,
+        "services.TseFormBrowser2": 1
+      },
+      "services.after_setup": {
+        "resident": [
+          "CmosDxe",
+          "CsrPseudoOffsetInitDxe",
+          "RegAccessDxe",
+          "AMITSE",
+          "Setup"
+        ],
+        "services.setup_missing": 0,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 240,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 1,
+        "services.TseResident": 1,
+        "services.TseFormBrowser2": 1
+      },
+      "services.after_password_chain": {
+        "resident": [
+          "CmosDxe",
+          "CsrPseudoOffsetInitDxe",
+          "RegAccessDxe",
+          "AMITSE",
+          "Setup",
+          "Upstream",
+          "PasswordSupport dependency installer",
+          "NativeFallbackService"
+        ],
+        "services.setup_missing": 0,
+        "services.passwordsupport_missing": 0,
+        "services.provider_missing": 192,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 1,
+        "services.TseResident": 1,
+        "services.TseFormBrowser2": 1
+      },
+      "services.after_credential_consumer": {
+        "resident": [
+          "CmosDxe",
+          "CsrPseudoOffsetInitDxe",
+          "RegAccessDxe",
+          "AMITSE",
+          "Setup",
+          "Upstream",
+          "PasswordSupport dependency installer",
+          "NativeFallbackService"
+        ],
+        "services.setup_missing": 0,
+        "services.passwordsupport_missing": 0,
+        "services.provider_missing": 192,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 1,
+        "services.TseResident": 1,
+        "services.TseFormBrowser2": 1
+      }
+    },
+    "resident_original_code": {
+      "CmosDxe": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x74b",
+          "0xe58",
+          "0x6ef",
+          "0xda1",
+          "0xdb9"
+        ]
+      },
+      "CsrPseudoOffsetInitDxe": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x129e",
+          "0x13a8",
+          "0x13ba"
+        ]
+      },
+      "RegAccessDxe": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x11a4",
+          "0x11b2"
+        ]
+      },
+      "AMITSE": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x8fd",
+          "0x900",
+          "0x907",
+          "0xa07",
+          "0xa0a",
+          "0xa1b",
+          "0xa1e",
+          "0x11f5",
+          "0x1234"
+        ]
+      },
+      "Setup": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x1418",
+          "0x141f",
+          "0x1426"
+        ]
+      },
+      "Upstream": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x12e4",
+          "0x12fd"
+        ]
+      },
+      "PasswordSupport dependency installer": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x2015",
+          "0x204a",
+          "0x20cc"
+        ]
+      },
+      "NativeFallbackService": {
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x74c",
+          "0x757",
+          "0x75a",
+          "0x75d",
+          "0x83a"
+        ]
+      },
+      "PasswordSupport": {
+        "entry_seen": true,
+        "resident": false,
+        "translated_original_rvas": [
+          "0x564",
+          "0xf50",
+          "0xfce",
+          "0x8c3",
+          "0x8ce",
+          "0x8d0",
+          "0x1338"
+        ]
+      }
+    },
+    "Setup_deferred_notification": {
+      "protocol": "dbc9fd21-fad8-45b0-9e78-27158867cc93",
+      "callback_rva": "0x10cc",
+      "registration_call": "0x1426",
+      "published_by_platform": false
+    },
+    "auxiliary_service": {
+      "protocol": "17843a87-5ec9-4ad4-be5e-e9eeea706525",
+      "stock_installer": "b11e930d-a082-42e2-a7f2-c63767a4d3e7",
+      "required_board_variable": "SIBoardItemControl",
+      "stock_GetVariable": "0x757",
+      "registered": false
+    },
+    "original_backup_flash": {
+      "version": "2003",
+      "storage": "QEMU PC default ROM device, read-only; stock lower 60 MiB plus mixed OVMF top 4 MiB",
+      "stock_flash_base": "0xfc000000",
+      "stock_backup_block_base": "0xff110000",
+      "stock_backup_block_size": 65536,
+      "stock_backup_block_sha256": "cdcc3c8b02c1414b61c5365fcd2db3464b11b717cb9fed32174178b331be1ddf",
+      "original_region_sha256": "5284ce2178e775c74dd3043dcd398fe21563869ee461f43e99a9552bde3aae42",
+      "region_start": "0xfc000000",
+      "region_end": "0xffbfffff",
+      "test_rom_sha256": "6557b00569ee575acf454e9907026048f8a272c34385ac4fbfc25c64550acf6f",
+      "guest_backup_header_matches_original": true,
+      "QMP_qword_sha256": "106a3822affe817bb1ec5ab09692d14b1ab64db88e5209c74dac1a10b8e3e11f",
+      "guest_readonly_FD_range": "0xfc000000-0xffffffff, pc.bios ROM",
+      "native_installer_translated_rvas": [
+        "0x4d4",
+        "0x1f38",
+        "0x1ff0",
+        "0x2240",
+        "0x2245",
+        "0x224f",
+        "0x2252",
+        "0x2255",
+        "0x2257",
+        "0x225a",
+        "0x2270",
+        "0x1ff5",
+        "0x1ff8",
+        "0x200e",
+        "0x2015",
+        "0x204a",
+        "0x20cc",
+        "0x216d"
+      ]
+    },
+    "AMITSE_native_store_QMP_readback": "0x0000000080000000",
+    "stop": "guest reached final observation",
+    "exceptions": [],
+    "sampled_native_RIP": {}
+  }
+}

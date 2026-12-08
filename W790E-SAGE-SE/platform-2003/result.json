@@ -1,0 +1,522 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "2003",
+  "baseline_commit": "ba967f673bfa351ad9e0169d2e38fc2792550b66",
+  "original_input_sha256": "d093fb2a045633eb7285a45606ea1548d9250982e266f7480193296ed8231845",
+  "tool_sha256": {
+    "zig": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd",
+    "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd"
+  },
+  "stock": {
+    "version": "2003",
+    "cap_sha256": "a3af82847942227c11755db9ff5087cc4ef0f072ccfe421f1ed05d77446b5cc4",
+    "namespace": "914aebe7-4635-459b-aa1c-11e219b03a10",
+    "ex_token": 10,
+    "pcd_name": "PcdPciExpressBaseAddress",
+    "datum": "UINT64",
+    "databases": [
+      {
+        "fv_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+        "driver_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+        "pe_or_te_sha256": "27641ead80a10f8e911de13f405e653019c309d251233f3a9183b9144b5d713f",
+        "database_sha256": "99c3160c3442afd07eb2fdb504c25f63b92b47019e211f2ef590b9b39504974f",
+        "database_bytes": 4232,
+        "mapping": [
+          {
+            "map_offset": 704,
+            "guid_index": 11,
+            "local_token": 64,
+            "data_offset": 104,
+            "value": 2147483648
+          }
+        ]
+      },
+      {
+        "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+        "driver_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+        "pe_or_te_sha256": "fdc251b733959921f619a1edc811c8073a4c2105bbab5a27e4e3979dac3b8bca",
+        "database_sha256": "752b4896d13fb5f09ad5aa9bae1705a1cd71a09195a5a7dbbfc34c7562c9cc5c",
+        "database_bytes": 1456,
+        "mapping": [
+          {
+            "map_offset": 276,
+            "guid_index": 4,
+            "local_token": 20,
+            "data_offset": 96,
+            "value": 2147483648
+          }
+        ]
+      },
+      {
+        "fv_guid": "5c60f367-a505-419a-859e-2a4ff6ca6fe5",
+        "driver_guid": "80cf7257-87ab-47f9-a3fe-d50b76d89541",
+        "pe_or_te_sha256": "0b5d99d45227ae7f4c7d411bc337e9515a475428fff33f9f64d5a97c25dfb039",
+        "database_sha256": "9c56e80b18e3ccdbb8451a5f033711d157e211dad80f759ce36acc8f7a625949",
+        "database_bytes": 3336,
+        "mapping": []
+      }
+    ]
+  },
+  "OVMF_fixture": {
+    "base_ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "test_ovmf_code_sha256": "c5f491455c4fc14890687d077b46880843a2c8ab679de451e6c4c56a204ca44b",
+    "old_ovmf_dxe_database_sha256": "9d43f7aa3f71212e5c6266de1f35ab0010e0dba1c496e22f3f1704cf81e0794d",
+    "new_ovmf_dxe_database_sha256": "cba14acb765d13e7ca3251448eb3a174a5bf0bc942fdb2e486a9f6120b784eac",
+    "ovmf_pei_local_token_count": 30,
+    "ovmf_dxe_mapping": {
+      "map_offset": 580,
+      "guid_index": 1,
+      "local_token": 61,
+      "data_offset": 448,
+      "value": 2147483648
+    }
+  },
+  "VARS_template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "factory_drivers": {
+    "Setup": {
+      "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "pe_sha256": "7bd6744310d554bbaea2f07eee2a7479687eb1ba85b9139d43186ab7314e7ab1",
+      "depex_protocols_in_bit_order": [
+        "6441f818-6362-4e44-b570-7dba31dd2453",
+        "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+        "fd480a76-b134-4ef7-adfe-b0e054639807",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+        "83e72b1e-6842-407c-96c3-6bdee8255034",
+        "07e53e7b-e480-480d-b74d-21ae179b7178",
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "ef9fc172-a1b2-4693-b327-6d32fc416042",
+        "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+        "9851740c-22e0-440d-9090-ef2d71c251c9"
+      ]
+    },
+    "PasswordSupport": {
+      "ffs_guid": "af1450c2-70de-44d5-80b1-b90d44277990",
+      "pe_sha256": "28e7578683755a26027bb1a0e171e1895a7ce46a4ad2d261fc1c8b34d957b3c4",
+      "depex_protocols_in_bit_order": [
+        "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+        "33381f15-15ed-467a-a6c9-cc1b86cad8d8",
+        "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+      ]
+    },
+    "AMITSE": {
+      "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "pe_sha256": "9ac97088dbbec397a73a198154f3a02e57b2587a9116b7e5c651df67dd4511c6",
+      "depex_protocols_in_bit_order": []
+    }
+  },
+  "layout": {
+    "ffs_guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+    "ffs_sha256": "abcef0ad181d00616461131809770b9ceaa3556db9fb7bfbe5644b126fed358f",
+    "section_bytes": 1097904,
+    "section_sha256": "e4488533237621d2df5924ce5c5a51abcb06d4033e415bb3ed7841a609853a87",
+    "data_only_fixture_fv_sha256": "9e814e430b8682e970b2162c04ca3b3f733c0edc0c4d949a25a27de63c5bda51"
+  },
+  "native": {
+    "evidence": "original 2003 AMITSE ran on Q35 with fixture OVMF PCD database",
+    "q35_timer_advances": true,
+    "depex_missing_mask": {
+      "Setup": "0x234",
+      "PasswordSupport": "0x2",
+      "AMITSE": "0x0"
+    },
+    "native_TCG_instruction_rvas": [
+      "0x6a0",
+      "0x8ba",
+      "0x8d0",
+      "0x8ec",
+      "0x3ff37",
+      "0x8fd",
+      "0x900",
+      "0x907",
+      "0x9f4",
+      "0x9f9",
+      "0x9fe",
+      "0xa05",
+      "0xa07"
+    ],
+    "Get64": {
+      "call": "0x8fd",
+      "returned_to": "0x900",
+      "store_instruction": "0x907",
+      "storage_rva": "0x838c0",
+      "QMP_physical_memory_readback": "0x0000000080000000"
+    },
+    "next_query": {
+      "call": "0xa07",
+      "method": "GetPtr",
+      "namespace": "e7ccb2db-c180-4b42-8604-4689a7f610ad",
+      "token": 2,
+      "assertion": "OVMF PcdDxe MatchGuid != NULL",
+      "returned_to_0xa0a": false,
+      "following_GetSize_static": "0xa1b"
+    },
+    "Setup_own_HII_install_observed": false,
+    "Security_keyboard_observed": false,
+    "probe_sha256": "c35ecf559c34fcd814529c128db8d613f5cf154c4b15c62cc404d23ab7e63513"
+  },
+  "credential": {
+    "evidence": "2003-specific test program initiates its own HII ConfigAccess callback; separate real OVMF processes, same VARS",
+    "native_controls": "read from the actual 2003 Setup image through EFI_HII_PACKAGE_LIST_PROTOCOL before the test",
+    "native_Security_keypress": false,
+    "fixture_formset_and_variable_vendor": "9e66dad5-19f3-4285-a712-cce74a8f96b0",
+    "fixture_variable": "AiTweakerPassword2003Test",
+    "stock_store": "AMITSESetup / c811fa38-42c8-4579-a9bb-60e94eddfb34, 0xf013 (81 bytes), absent before and after on Q35",
+    "fixture_action": "0xffe0",
+    "stock_Security_form": "0x271e",
+    "stock_Ai_Tweaker_form": "0x2714",
+    "guest_sha256": "89cd686b398cc35da1e73ed3ee9734a325f5402ba54e2e9a42385e831646e357",
+    "fixture_binding": "separate formset, actual 2003 Security FORM and Administrator ACTION headers, replacement test strings and QID",
+    "test_hii_sha256": "e766071cdde890046b77bf1bd69d0293a3c81c864d4559fe6f95535668dffe46",
+    "generic_core_source_archive_sha256": "237427539bfbb4d3883dc56d719b1e341ed9c34adf8aa227b08aec5c29a09d5c",
+    "boots": [
+      {
+        "boot": 1,
+        "successful_checks": [
+          "credential.application",
+          "stock.path",
+          "stock.LoadImage",
+          "stock.image_package",
+          "stock.package_size",
+          "stock.package_header",
+          "stock.package_bounds",
+          "stock.closed_scopes",
+          "stock.one_forms_package",
+          "stock.admin_action",
+          "stock.user_action",
+          "stock.admin_password",
+          "stock.user_password",
+          "stock.native_store_binding",
+          "stock.UnloadImage",
+          "stock.native_store_before",
+          "test.hii_database",
+          "test.install_own_ConfigAccess",
+          "test.NewPackageList",
+          "test.readback_2003_Security_action",
+          "test.resolve_own_callback",
+          "test.monotonic_clock",
+          "test.initialize_core",
+          "test.session_open",
+          "test.set_A",
+          "test.generation_one",
+          "test.authorized_change_A_to_B",
+          "test.two_own_callbacks",
+          "test.generation_two",
+          "test.B_accepted",
+          "test.A_rejected",
+          "stock.native_store_after",
+          "credential.complete"
+        ],
+        "assertions_including_package_bounds": 55
+      },
+      {
+        "boot": 2,
+        "successful_checks": [
+          "credential.application",
+          "stock.path",
+          "stock.LoadImage",
+          "stock.image_package",
+          "stock.package_size",
+          "stock.package_header",
+          "stock.package_bounds",
+          "stock.closed_scopes",
+          "stock.one_forms_package",
+          "stock.admin_action",
+          "stock.user_action",
+          "stock.admin_password",
+          "stock.user_password",
+          "stock.native_store_binding",
+          "stock.UnloadImage",
+          "stock.native_store_before",
+          "test.hii_database",
+          "test.install_own_ConfigAccess",
+          "test.NewPackageList",
+          "test.readback_2003_Security_action",
+          "test.resolve_own_callback",
+          "test.monotonic_clock",
+          "test.initialize_core",
+          "test.session_open",
+          "test.cold_starts_locked",
+          "test.generation_two",
+          "test.B_accepted",
+          "test.A_rejected",
+          "stock.native_store_after",
+          "credential.complete"
+        ],
+        "assertions_including_package_bounds": 52
+      }
+    ]
+  },
+  "services": {
+    "static_installers": {
+      "RegAccessDxe": {
+        "source": "2003 stock CAP",
+        "ffs_guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+        "pe_sha256": "2808bb039f6030778b25a972bcfaff5ef945ddb7fe2f123c1b37e78472f65c80",
+        "ffs_sha256": "8d7f8c982ab80a0efab5351534a9a202af8fd615471189dd820c8a8c3d94b28f",
+        "produced_protocol": "fd480a76-b134-4ef7-adfe-b0e054639807",
+        "operand_rva": "0x11a4",
+        "guid_rva": "0x6040",
+        "install_call_rva": "0x11b2",
+        "registration": "InstallMultipleProtocolInterfaces",
+        "depex": [
+          "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+          "83e72b1e-6842-407c-96c3-6bdee8255034",
+          "07e53e7b-e480-480d-b74d-21ae179b7178"
+        ]
+      },
+      "SiliconDataInitDxe": {
+        "source": "2003 stock CAP",
+        "ffs_guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+        "pe_sha256": "ddaafd64cbbd4c2f42d1a5854021f83a5441ddf4dce17cb411896f7dde7318ad",
+        "ffs_sha256": "72c385e9488277daf20116eca37d4ce7d22930cd44246b8be3cb582e3bf2a43a",
+        "produced_protocol": "83e72b1e-6842-407c-96c3-6bdee8255034",
+        "operand_rva": "0x1318",
+        "guid_rva": "0x2010",
+        "install_call_rva": "0x1329",
+        "registration": "InstallProtocolInterface",
+        "depex": [
+          "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+        ],
+        "required_guid_hob": "7650a0f2-0d91-4b0c-923b-bdcf22d16435"
+      },
+      "CsrPseudoOffsetInitDxe": {
+        "source": "2003 stock CAP",
+        "ffs_guid": "41fa68ea-3af0-458b-afd5-1eefe9dd6f66",
+        "pe_sha256": "35562ce4778ccda0e14d639c385aeeccde1a5648572bc264c3e78bf44ab038cc",
+        "ffs_sha256": "006ee426a9e377b566ae5acf54ea3ef1c0a9dc30c9333aef61ab2d259283bcaa",
+        "produced_protocol": "07e53e7b-e480-480d-b74d-21ae179b7178",
+        "operand_rva": "0x13a8",
+        "guid_rva": "0x2000",
+        "install_call_rva": "0x13ba",
+        "registration": "InstallProtocolInterface",
+        "depex": [
+          "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+        ],
+        "required_guid_hob": "5921e6f4-d672-45ca-bff1-3447a41e214a"
+      },
+      "CmosDxe": {
+        "source": "2003 stock CAP",
+        "ffs_guid": "3237418a-478c-4700-b59f-768e2ccbc726",
+        "pe_sha256": "b588b954dc7422af35cd5f59936c8c9d17a94730096826b597ea97a489ca1630",
+        "ffs_sha256": "ff1270ad886bd7dfbadf314816306e86abff431621ef4adc9b437350f8fe09af",
+        "produced_protocol": "9851740c-22e0-440d-9090-ef2d71c251c9",
+        "operand_rva": "0x74b",
+        "guid_rva": "0x2430",
+        "install_call_rva": "0xdb9",
+        "registration": "InstallMultipleProtocolInterfaces",
+        "depex": [
+          "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+          "6441f818-6362-4e44-b570-7dba31dd2453",
+          "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+        ],
+        "indirect_chain": [
+          "0x74b loads GUID",
+          "0x7c3 writes object +0x58",
+          "0xe58/0xe5f binds method +0x40 to 0xd90",
+          "0x6ef calls the method",
+          "0xda1 puts &object->GUID into RDX",
+          "0xdb9 installs"
+        ]
+      },
+      "PasswordSupport dependency installer": {
+        "source": "2003 stock CAP",
+        "ffs_guid": "98584c0b-49d6-4baf-b542-ecee2582409c",
+        "pe_sha256": "138ea8006099690732e1a18e9a363d3bb5c4f06298a5570def10d9a1c902b946",
+        "ffs_sha256": "ab059db4793d15c23d064f1475f0becd6b928ac5fb348470ae761be6ce0ada3e",
+        "produced_protocol": "33381f15-15ed-467a-a6c9-cc1b86cad8d8",
+        "operand_rva": "0x204a",
+        "guid_rva": "0x4f20",
+        "install_call_rva": "0x20cc",
+        "registration": "InstallProtocolInterface",
+        "depex": [
+          "755b6596-6896-4ba3-b3dd-1c629fd1ea88",
+          "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+        ],
+        "required_prior_LocateProtocol_at_0x2015": "755b6596-6896-4ba3-b3dd-1c629fd1ea88",
+        "prior_protocol_static": {
+          "protocol": "755b6596-6896-4ba3-b3dd-1c629fd1ea88",
+          "source_ffs": "cbc59c4a-383a-41eb-a8ee-4498aea567e4",
+          "ffs_sha256": "28da8f9217eb7d0da4802ecac756995c10c39fb9350db3b160d81e10a5ffce4e",
+          "pe_sha256": "157bd95ea06bdcfa7f8715270b2347382b0ceca2cb4d83850dac691c8dd81c7c",
+          "install": "GUID loaded at 0x12e4, InstallProtocolInterface at 0x12fd",
+          "depends_on": "fd480a76-b134-4ef7-adfe-b0e054639807",
+          "execution": "static only"
+        }
+      }
+    },
+    "observer_efi_sha256": "997a2019deb01fa22152d48f26c47b1c03e61202d5fed06e7f50180fc19d697f",
+    "second_2003_PCD_source": {
+      "namespace": "e7ccb2db-c180-4b42-8604-4689a7f610ad",
+      "token": 2,
+      "type": "STRING / VOID*",
+      "file_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "volume_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+      "ffs_sha256": "53ed7ba1d49b41ccbfe6581376c698400d40c203b0688a41be2fbd0d1564c3f9",
+      "raw_sha256": "99c3160c3442afd07eb2fdb504c25f63b92b47019e211f2ef590b9b39504974f",
+      "external_map_row": 0,
+      "local_token": 1,
+      "max_size": 152,
+      "current_size": 152,
+      "payload_sha256": "85ada57e1f601e962d705f389285adb4e74f450bc00672240dfef7399d82457f",
+      "scope": "Factory default before any server PEIM populates discovery data."
+    },
+    "two_token_fixture": {
+      "base_ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+      "test_ovmf_code_sha256": "12bf29a34b628f2a2f86e69bc5478539330cc81d84fd87f7ff844e7748b6939b",
+      "old_ovmf_dxe_database_sha256": "9d43f7aa3f71212e5c6266de1f35ab0010e0dba1c496e22f3f1704cf81e0794d",
+      "new_ovmf_dxe_database_sha256": "68f239758b7aef32932a3261aae9bbd9b29ac37c2d607d8f6eb84cbe16d7b160",
+      "ovmf_pei_local_token_count": 30,
+      "ovmf_dxe_mapping": {
+        "map_offset": 904,
+        "guid_index": 1,
+        "local_token": 61,
+        "data_offset": 448,
+        "value": 2147483648
+      }
+    },
+    "service_FV_ffs_order": [
+      "RegAccessDxe",
+      "SiliconDataInitDxe",
+      "CsrPseudoOffsetInitDxe",
+      "CmosDxe",
+      "PasswordSupport dependency installer",
+      "Setup",
+      "PasswordSupport"
+    ],
+    "service_FV_sha256": "4ec0abf332eb08dd5691b9ab18cc81b476b0af32b3eba1be9a3aa9f2c108e35d",
+    "AMITSE_FV_sha256": "0dd9c05bc12fd0592a3cfcbb8ee5d94a5a6bce7441324b0c487a95f11e2c650b",
+    "native_provider_evidence": {
+      "RegAccessDxe": {
+        "loaded": false
+      },
+      "SiliconDataInitDxe": {
+        "loaded": true,
+        "start_failure": "Not Found"
+      },
+      "CsrPseudoOffsetInitDxe": {
+        "loaded": true,
+        "start_failure": "Not Found"
+      },
+      "CmosDxe": {
+        "loaded": true,
+        "start_failure": null,
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x74b",
+          "0x7c3",
+          "0xe58",
+          "0x6ef",
+          "0xda1",
+          "0xdb9"
+        ]
+      },
+      "PasswordSupport dependency installer": {
+        "loaded": false
+      },
+      "Setup": {
+        "loaded": false
+      },
+      "PasswordSupport": {
+        "loaded": false
+      },
+      "AMITSE": {
+        "loaded": true,
+        "start_failure": null,
+        "entry_seen": true,
+        "translated_original_rvas": [
+          "0x8fd",
+          "0x900",
+          "0x907",
+          "0xa07",
+          "0xa0a",
+          "0xa1b",
+          "0xa1e",
+          "0x11f5",
+          "0x1234"
+        ]
+      }
+    },
+    "stages": {
+      "services.before": {
+        "services.setup_missing": 564,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 63,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 0,
+        "services.TseResident": 0,
+        "services.TseFormBrowser2": 0
+      },
+      "services.after": {
+        "services.setup_missing": 52,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 55,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 0,
+        "services.TseResident": 0,
+        "services.TseFormBrowser2": 0
+      },
+      "services.after_amitse": {
+        "services.setup_missing": 52,
+        "services.passwordsupport_missing": 2,
+        "services.provider_missing": 55,
+        "services.SetupHii": 0,
+        "services.SetupConfigAccess": 0,
+        "services.TseHii": 1,
+        "services.TseResident": 1,
+        "services.TseFormBrowser2": 1
+      }
+    },
+    "observed_protocol_notifications": [
+      "9851740c-22e0-440d-9090-ef2d71c251c9"
+    ],
+    "required_silicon_CSR_hobs_present": [
+      false,
+      false
+    ],
+    "stock_PEI_binaries_containing_these_GUIDs_static_only": {
+      "7650a0f2-0d91-4b0c-923b-bdcf22d16435": [
+        {
+          "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+          "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+          "pe_or_te_sha256": "a3459f6d835cc84ed850507e19795c123a62bf9aa3db8f5785ada8037336c22f"
+        },
+        {
+          "ffs_guid": "d71c8ba4-4af2-4d0d-b1ba-f2409f0c20d3",
+          "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+          "pe_or_te_sha256": "f02a06ccd613552ab4dbe707b499680833a1a00e17bfc93452353964523f905b"
+        }
+      ],
+      "5921e6f4-d672-45ca-bff1-3447a41e214a": [
+        {
+          "ffs_guid": "05885d44-9588-428e-9eb0-1ca7e54ca96b",
+          "fv_guid": "1638673d-efe6-400b-951f-abac2cb31c60",
+          "pe_or_te_sha256": "500a4f520b6cf77302aa6dc1e11ee022a9db6ffbb8c9b096d981dcbedd5686b6"
+        },
+        {
+          "ffs_guid": "8f7f3d20-9823-42dd-9ff7-53dac93ef407",
+          "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+          "pe_or_te_sha256": "2298d8ae654e4cc66bf28023df6332dc3f4c1b8e2a1ba6e5cf2ae53e938d02d7"
+        },
+        {
+          "ffs_guid": "2c6cacc6-6c3c-4aa7-b2de-384dae2b0352",
+          "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+          "pe_or_te_sha256": "7031b57c7009b9817c43819dab45851fc5e9ae5f4cd2aafecf380556eeddac65"
+        },
+        {
+          "ffs_guid": "d71c8ba4-4af2-4d0d-b1ba-f2409f0c20d3",
+          "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+          "pe_or_te_sha256": "f02a06ccd613552ab4dbe707b499680833a1a00e17bfc93452353964523f905b"
+        },
+        {
+          "ffs_guid": "2c6cacc6-6c3c-4aa7-b2de-384dae2b0352",
+          "fv_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+          "pe_or_te_sha256": "21fc36cc0f446fc4a2bf4cf308e01af63fd4e9e7b29e020debcedce6bba60e44"
+        }
+      ]
+    },
+    "native_AMITSE_ECAM_qmp": "0x0000000080000000",
+    "assertions": []
+  }
+}

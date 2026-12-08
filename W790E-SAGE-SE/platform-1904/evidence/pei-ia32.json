@@ -1,0 +1,30 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "stock_cap_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "base_ia32_ovmf_sha256": "c8161f6e8464778e13795297e87f5e83cf97c8987480eea1d80742f6c98c18a9",
+  "test_ovmf_sha256": "f9215ff635fec6317427e85afd05e8bbb9e0e3df2464785b5d0d2c6363bd4c8e",
+  "files": {
+    "SiliconDataInitPeim": {
+      "guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+      "ffs_sha256": "c53216f26c33ce884f991211d6c1bb08b9306617f3ebcf9e379212609b969691",
+      "te_sha256": "b622f7ed314335471190b1e963af653571f584734930c2713408018d8e781335",
+      "te_machine": "0x14c",
+      "loading_event": "Loading PEIM C7D9BAF4-DC9D-4B22-B4E7-7500EAA7B67F",
+      "entry_event": "Loading PEIM at 0x0001FE9D180 EntryPoint=0x0001FE9D2D5 "
+    },
+    "CsrPseudoOffsetInitPeim": {
+      "guid": "8f7f3d20-9823-42dd-9ff7-53dac93ef407",
+      "fv_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+      "ffs_sha256": "09528044f2402a9c46ffdea05bb6f63c82b528205e19fba6ddecc679fd48dd8c",
+      "te_sha256": "e11bf9ac67b08d3e24cddf2a4cdba5ed2b0ae8bcc72cb6e5edb5425d0726e33e",
+      "te_machine": "0x14c",
+      "loading_event": "Loading PEIM 8F7F3D20-9823-42DD-9FF7-53DAC93EF407",
+      "entry_event": "Loading PEIM at 0x0001FE99180 EntryPoint=0x0001FE992D5 "
+    }
+  },
+  "stop_lines": [],
+  "pei_dispatch_started": true,
+  "silicon_data_ppi_installed": true
+}

@@ -1,0 +1,325 @@
+{
+  "board": "ASUS Pro WS W790E-SAGE SE",
+  "version": "1904",
+  "stock_cap_sha256": "aba26bf927de341f1859dd6b5f35645564d5aea104fb26bcc7b5a98bcd96b0b3",
+  "review_image_sha256": "b1223ca05cf9630382e5fc014457d3c6343aaf7d970b58e5769950200f65ac02",
+  "debian_package_sha256": "e73d3d1a8799f7f6fc16b73501d913edcdd86237556fbff30693e747e6dc262e",
+  "mixed_base_code_sha256": "b157d97b1f69729514feb7f201d2cbe4957f23ab77920e361fe9f822ba49ca4c",
+  "template_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "dual_pcd_ovmf": {
+    "base_ovmf_code_sha256": "b157d97b1f69729514feb7f201d2cbe4957f23ab77920e361fe9f822ba49ca4c",
+    "test_ovmf_code_sha256": "2ff092dd3b853b7fc18e323c9b7e52c4b682f52bf202525b6fd822c42e5c10ad",
+    "old_ovmf_dxe_database_sha256": "dce91518637de0a1449264aa4a7876672efda6c0381d5f3fb4810d3a9fcf4c38",
+    "new_ovmf_dxe_database_sha256": "4285f4132e1a2e3579a8f8e42ebbf9048f63d45aabada117f18a8529040eb301",
+    "ovmf_pei_local_token_count": 30,
+    "ovmf_dxe_mapping": {
+      "map_offset": 872,
+      "guid_index": 1,
+      "local_token": 59,
+      "data_offset": 432,
+      "value": 2147483648
+    }
+  },
+  "mixed_test_code_sha256": "4c576b16d899c2d9953f44a647bd14cb72f87ab0e2a61e0ce239a582ebfa3393",
+  "stock_peim_ffs_sha256": {
+    "SiliconDataInitPeim": "c53216f26c33ce884f991211d6c1bb08b9306617f3ebcf9e379212609b969691",
+    "CsrPseudoOffsetInitPeim": "09528044f2402a9c46ffdea05bb6f63c82b528205e19fba6ddecc679fd48dd8c"
+  },
+  "run": {
+    "observer_efi_sha256": "072b5a78dcb4f49764351dbb1b459090cf617e4f8d2c37dac88fd768b8cd4d87",
+    "phase_contents": [
+      [
+        "MenuData",
+        "Provider"
+      ],
+      [
+        "CmosDxe",
+        "SiliconDataInitDxe",
+        "CsrPseudoOffsetInitDxe",
+        "RegAccessDxe"
+      ],
+      [
+        "InventoryBoard",
+        "InventoryService"
+      ],
+      [
+        "AMITSE"
+      ],
+      [
+        "Setup"
+      ],
+      [
+        "Bds"
+      ]
+    ],
+    "ram_fv_sha256": [
+      "bff779c731cbcda5cbd47843e34c5ef96c1fc1429619c28c313827dd79f13925",
+      "0b680694ace5fa79424b9165ff2ce7fedcdd45c5685de94a785285f00565a641",
+      "ab7a3e27d99ea22975de69c35927729b52bd1a4d99fae52799100b8dac0071fe",
+      "afc712b33f396b0fe36edf76205d24b1fe0fb169f3dafef64b15ac8cf7b20e9f",
+      "984c844ab256e05e0355a11c59136c90530c682280c029673e2991d9d136cdb4",
+      "3e3f08414fe922e0d6dc28da1055702c5e5372f2700814d881abc26ceeaa7158"
+    ],
+    "events": [
+      "BOARD_HOB_MASK 0000000000000003",
+      "SETUP_DEPENDENCY_MASK 00000000000001cb",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PCD_NAMESPACES 0000000000000003",
+      "BOARD_PCD_NAMESPACE 0000000000000001",
+      "PLATFORM_ECAM 0000000080000000",
+      "PLATFORM_PTR_DEFAULT_BYTES 0000000000000098",
+      "PHASE 0000000000000000",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000001cb",
+      "LOADED_FFS_MASK 0000000000000001",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000000",
+      "Q35_PMBASE_BEFORE 0000000000000601",
+      "Q35_PMBASE_AFTER 0000000000000501",
+      "Q35_TIMER_ADVANCES 0000000000000001",
+      "PHASE 0000000000000001",
+      "PROTOCOL_NOTIFICATION 0000000000000003",
+      "PROTOCOL_NOTIFICATION 0000000000000001",
+      "PROTOCOL_NOTIFICATION 0000000000000002",
+      "PROTOCOL_NOTIFICATION 0000000000000000",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000003ff",
+      "LOADED_FFS_MASK 0000000000000001",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000000",
+      "PHASE 0000000000000002",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000003ff",
+      "LOADED_FFS_MASK 0000000000000001",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000000",
+      "PHASE 0000000000000003",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000003ff",
+      "LOADED_FFS_MASK 0000000000000005",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000001",
+      "PHASE 0000000000000004",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000003ff",
+      "LOADED_FFS_MASK 0000000000000007",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000001",
+      "PHASE 0000000000000005",
+      "DXE_RETURN 0000000000000000",
+      "SETUP_DEPENDENCY_MASK 00000000000003ff",
+      "LOADED_FFS_MASK 0000000000000007",
+      "ASUS_HII_PACKAGE_LISTS 0000000000000000",
+      "ASUS_CONFIG_ACCESS_OWNERS 0000000000000000",
+      "PROVIDER_FLAGS 0000000000000001",
+      "READ_CREDENTIAL_STATUS 800000000000000e",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000001",
+      "VM_RAPL_POWER_UNIT 0000000000000000",
+      "AMITSE_OWNS_FORM_BROWSER2 0000000000000001",
+      "ORIGINAL_BDS_ARCH_PRESENT 0000000000000001",
+      "RESTORED_Q35_PMBASE 0000000000000601",
+      "ORIGINAL_BDS_ENTRY 0000000000000001",
+      "PROTOCOL_NOTIFICATION 0000000000000004",
+      "Q35_PMBASE_BEFORE 0000000000000601",
+      "Q35_PMBASE_AFTER 0000000000000501",
+      "Q35_TIMER_ADVANCES 0000000000000001",
+      "PROTOCOL_NOTIFICATION 0000000000000005",
+      "REAL_SETUP_CONFIG_ACCESS 0000000000000001",
+      "SETUP_HII_FORM_NOTIFY 0000000000000001",
+      "SECURITY_FORM_IN_PACKAGE 0000000000000001",
+      "MANAGEMENT_ACTIONS_IN_SECURITY 0000000000000000"
+    ],
+    "stop": "UEFI exception",
+    "assertions": [],
+    "drivers": {
+      "Provider": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x5f30",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {}
+      },
+      "CmosDxe": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x4d4",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x6ef": true,
+          "0x74b": true,
+          "0x7c3": true,
+          "0xe58": true,
+          "0xda1": true,
+          "0xdb9": true
+        }
+      },
+      "SiliconDataInitDxe": {
+        "loaded": false
+      },
+      "CsrPseudoOffsetInitDxe": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x1114",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x129e": true,
+          "0x12ab": true,
+          "0x13a8": true,
+          "0x13ba": true,
+          "0x13cb": false
+        }
+      },
+      "RegAccessDxe": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x1188",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x11a4": true,
+          "0x11b2": true
+        }
+      },
+      "InventoryBoard": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x4c4",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x52a": true,
+          "0x536": true
+        }
+      },
+      "InventoryService": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x4d0",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x3d47": true,
+          "0x3d52": true
+        }
+      },
+      "AMITSE": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x5a0",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x5a0": true,
+          "0x7fd": true,
+          "0x800": true,
+          "0x807": true,
+          "0x8ee": true,
+          "0x907": true,
+          "0x90a": true,
+          "0x91b": true,
+          "0x91e": true
+        }
+      },
+      "Setup": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x590",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x13d2": true,
+          "0x1078": true,
+          "0x11fd": true,
+          "0xc34": true,
+          "0xdaf": true,
+          "0xdd7": true,
+          "0x9fac": true,
+          "0x9fc4": true,
+          "0x36aa": true,
+          "0x36ec": true,
+          "0x1a75f8": false
+        }
+      },
+      "Bds": {
+        "loaded": true,
+        "load_evidence": "UEFI LoadedImage FV file path",
+        "resident_after_dispatch": true,
+        "entry_rva": "0x520",
+        "entry_seen": true,
+        "start_failure": null,
+        "watched_installs_during_start": [],
+        "observed_rvas": {
+          "0x113a2": true,
+          "0x25e0": true,
+          "0x1904": true
+        }
+      }
+    },
+    "keyboard_f2_sent": true,
+    "cpu": "max",
+    "exception": {
+      "type": "00(#DE - Divide Error)",
+      "image_rva": [
+        [
+          "Setup",
+          "0x36ec"
+        ]
+      ]
+    },
+    "sampled_pc_in_resident_image": [],
+    "cpu_sample": {
+      "rdx_low16": "0x3f8",
+      "instructions": [
+        "eb f2                    jmp      0x1f0505ac",
+        "48 83 c4 18              addq     $0x18, %rsp",
+        "c3                       retq",
+        "9c                       pushfq",
+        "58                       popq     %rax"
+      ]
+    },
+    "setup_install_readback": {
+      "config_owner_handle_nonzero": true,
+      "hii_package_handle_nonzero": true,
+      "installer_success_flag": 1,
+      "callback_points_to_native12": true,
+      "route_points_to_native12": true
+    },
+    "amitse_global_rva": "0x83340",
+    "amitse_global_ecam_qmp_readback": "0x80000000"
+  }
+}

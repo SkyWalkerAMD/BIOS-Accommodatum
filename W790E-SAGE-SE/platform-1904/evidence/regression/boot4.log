@@ -1,0 +1,64 @@
+PASS watchdog disabled for guest-side PBKDF2 checks
+PASS read checkpoint from the preceding QEMU process
+PHASE 4
+PASS open test application's read-only boot volume
+PASS open the 1904 review-image provider
+PASS provider file has exactly the reviewed length
+PASS guest independently verifies provider PE32 SHA-256
+PASS UEFI LoadImage accepts the frozen provider
+PASS UEFI StartImage starts the frozen provider
+PASS frozen provider publishes its named v1 protocol
+PASS frozen provider cold flags agree with previous durable record and contain no owner or grant
+FROZEN_PROVIDER_FLAGS 1
+PASS frozen provider denies Begin from the ordinary test application
+PASS frozen provider denies an unowned request
+PASS frozen provider denies unowned change and clear
+PASS rejected requests leave frozen provider flags unchanged
+PASS UEFI CPU timer is available
+PASS monotonic timer calibrated against UEFI Stall
+PASS frozen lifecycle core initialized from the shared OVMF variable
+PASS a new process inherits no active session or password grant
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+PASS durable credential matches the preceding process checkpoint
+PASS new test UI session starts without authentication
+STEP retired_a_again
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE retired_a_again
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+PASS operation preserved the exact previous durable credential
+PASS operation granted no authorization
+PASS retry deadline elapsed on the UEFI timer
+STEP retired_b_again
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE retired_b_again
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+PASS operation preserved the exact previous durable credential
+PASS operation granted no authorization
+PASS retry deadline elapsed on the UEFI timer
+STEP new_c_unlocks
+PASS console operation returned the expected outcome
+PASS frozen console reports the expected password-core status
+DONE new_c_unlocks
+PASS only the newly enrolled credential passed this cold-start sequence
+PASS leaving the page revokes the session
+PASS new test UI session starts without authentication
+PASS reentry after the fourth-boot unlock is locked
+PASS read back complete NV and boot-service-only record
+PASS read-back record passes production format and checksum validation
+PASS on-disk credential generation and enabled flag match expectation
+PASS in-memory and durable credential records agree byte for byte
+PASS leaving the page revokes the session
+PASS completion checkpoint persisted in shared OVMF VARS
+CHECKS 54
+SAGE_CYCLE_PASS
