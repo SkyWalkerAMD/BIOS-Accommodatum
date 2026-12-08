@@ -1,0 +1,94 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "board_baseline_commit": "76acfe538a42a440cadb2db20839a495920f38e4",
+  "stock_signature_report_sha256": "9532f1faba3fd47bec23991bcddbac079163bdefa00ea7167d429221177b8488",
+  "fresh_menu_replay": {
+    "library_bytes": 117446,
+    "library_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+    "zig": "0.14.1",
+    "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "password_core_assertions": 1844,
+    "compiled_x64_objects": 5,
+    "host_assertions": 393,
+    "fresh_host_processes": 20,
+    "hii_publication_cases": 13,
+    "ovmf_checks": 182,
+    "ovmf_cold_boots": [
+      {
+        "phase": "enroll",
+        "checks": 48
+      },
+      {
+        "phase": "old_after_interruption",
+        "checks": 29
+      },
+      {
+        "phase": "new_after_change",
+        "checks": 37
+      },
+      {
+        "phase": "committed_before_readback",
+        "checks": 36
+      },
+      {
+        "phase": "cleared",
+        "checks": 32
+      }
+    ],
+    "vars_chain_verified": true,
+    "qemu_only_efi_sha256": "03c980909a2440a53561a1c9aa04f14b4c9c3aa90639bab2c4d970c7e6d6d70d",
+    "published_component_manifest_entries_checked": 83,
+    "matching_baseline_replay_report_sha256": "0b3eb7e1130451a626ff9b76ffc064eace464e9b72eb26e38b2af70ba9338412"
+  },
+  "hii_from_rebuilt_library": {
+    "stock_hii_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+    "generated_hii_sha256": "a2c19e11b80117898af1de90e0ea8fa8702aeefbfabfda7ce0aea312f1364ac8",
+    "generated_bytes": 1782911,
+    "security_actions": [
+      "0xffd0",
+      "0xffd1",
+      "0xffd2"
+    ],
+    "original_ifr_preserved_after_removing_new_actions": true,
+    "stock_platform_password_questions": [
+      {
+        "qid": "0x271e",
+        "opcode": "ACTION",
+        "title": "Administrator Password"
+      },
+      {
+        "qid": "0x271f",
+        "opcode": "ACTION",
+        "title": "User Password"
+      },
+      {
+        "qid": "0x0017",
+        "opcode": "PASSWORD",
+        "title": "Administrator Password"
+      },
+      {
+        "qid": "0x0018",
+        "opcode": "PASSWORD",
+        "title": "User Password"
+      }
+    ],
+    "management04_publish_and_rollback_in_ovmf": true
+  },
+  "inherited_ia32_evidence": {
+    "manifest_sha256": "4222c2bd689c7297431a2422be1f41e1294bb43898dbb0c763bc2e42027e6075",
+    "entries_verified": 19,
+    "ia32_results_sha256": "fdf7b7c9b66f5ac1401ca809abf0763ea7507f9e0744bcc5ae266d3d5b8ab190",
+    "handoff_results_sha256": "41bfb723cdc5c6c6b2aef05aa6ec2eeb062d46119b3e7c5714443188d7abf25e",
+    "rerun_this_round": false
+  },
+  "delivery": {
+    "modified_cap": null,
+    "signing_input": null,
+    "native_owner_bound": false,
+    "authorised_flashback_signing_workflow_supplied": false,
+    "hardware_update": "pending",
+    "native_menu_acceptance": "pending",
+    "recovery": "unmodified stock 0603"
+  }
+}

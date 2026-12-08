@@ -1,0 +1,42 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "bios_version": "0603",
+  "input": "factory_recovery",
+  "bytes": 67112960,
+  "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "flashback_filename": "A5709.CAP",
+  "scheme": "RSA-2048 PSS / SHA-256 / MGF1-SHA256 / 8-byte salt",
+  "signed_rom_area_count": 14,
+  "signed_rom_bytes": 26075087,
+  "signed_layout_bytes_including_terminator": 792,
+  "signed_firmware_digest": "00e772a6fe879938e972f34ccc6d47cdbf98eac57ac84e9825251813fece37e6",
+  "firmware_signature_valid": true,
+  "certificate_message": "SHA-256 of the 256-byte firmware signing modulus",
+  "firmware_modulus_sha256": "44f163934b42284c9a646a6ac5d59f6798b98170cd6b20c2ed483c96567ffa1e",
+  "certificate_signature_valid": true,
+  "certificate_modulus_sha256": "9d6f3acabb2aa73885209894db1a06242206a3c51226b01fd88a2270723dc104",
+  "matches_image_fwkey": true,
+  "signed_menu_volume": {
+    "cap_offset": 25432064,
+    "end_exclusive": 31920128,
+    "bytes": 6488064,
+    "sha256": "90ed967774e636482d982ee9c77ef3973b3cb0beab876a84079a6a6baa95e9b9",
+    "packed_section_bytes": 4291540,
+    "modules": {
+      "setup": {
+        "ffs_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+        "ffs_sha256": "ed9667b836c6853e22dcc0a9bf26205dba39f2c25f08d3c4f65152f938ae1cae",
+        "pe_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e"
+      },
+      "amitse": {
+        "ffs_guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+        "ffs_sha256": "63da8234d42a672411081b14a9e898407d0f17f5bd1f135030515629a176a082",
+        "pe_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe"
+      }
+    }
+  },
+  "changed_packed_dxe_rejected_by_stock_signature": true,
+  "changed_layout_rejected_by_stock_signature": true,
+  "physical_flashback_trust_policy": "unverified",
+  "physical_update_performed": false
+}
