@@ -1,0 +1,2 @@
+# Keep the exact bytes listed in SHA256SUMS.txt across Windows checkouts.
+* -text

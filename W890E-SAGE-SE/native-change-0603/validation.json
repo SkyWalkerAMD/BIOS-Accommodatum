@@ -1,0 +1,334 @@
+{
+  "status": "PASS",
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "baseline_commit": "8d59b1bce1630f7f40a68480061c84b5f5dfb053",
+  "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "zig": "0.14.1",
+  "base_library_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+  "owner_library": "W890PasswordChange0603.lib",
+  "owner_library_bytes": 3902,
+  "owner_library_sha256": "a4fa486f94aeeb4f6855003cda4574ba2c3b4fc05041b56dfdc0c5a8a4de5566",
+  "whole_archive_import_free_link": true,
+  "owner_package": "W890SecurityChange0603.hii",
+  "hii": {
+    "form": "0x271d",
+    "action": "0xffd0",
+    "callback_flag": 4,
+    "scope": "original Administrator Password GRAY_OUT_IF SystemAccess == 1",
+    "stock_forms_recovered_after_removing_one_action": true,
+    "display_language_readbacks": [
+      "en-US",
+      "fr-FR",
+      "zh-cht",
+      "zh-chs",
+      "ja-JP",
+      "de-DE",
+      "es-ES",
+      "ru-RU",
+      "ko-KR"
+    ],
+    "keyword_package_unchanged": true,
+    "stock_package_sha256": "75a727401471a17eeec7d8f96547332faf38a58dfae30750a1f81117a230b4fa",
+    "hii_bytes": 1780289,
+    "hii_sha256": "072bb730760921e192d7f7e63021eda7d611a2dfef7e8e5ecaa22c521fcfbb6b",
+    "forms_sha256": "737faaba0369fe42d19d0422bb4ea25301602b683d0e315b2d2eeeb1b64606a5"
+  },
+  "oem_dispatch_test": {
+    "stock_setup_sha256": "c1cf9d755c2ea043d44f19fdf4009cf8b12b03f85e8939034de19ee18251b72e",
+    "stock_amitse_sha256": "43f80bf738e0b1101431b7319a8a9c0060655e708f22f5b6379620aee862e6fe",
+    "amitse_forwarder_rva": "0x3e424",
+    "verified_setup_registration_calls": [
+      "0xf864",
+      "0x1d2dd",
+      "0x1d798"
+    ],
+    "amitse_config_access_call_rva": "0x3e4ed",
+    "verified_display_role_limit": "AMITSE's EFI_NOT_FOUND branch writes 0 to volatile SystemAccess through its role setter",
+    "original_dispatch_code_sha256": "5513d3aa199307456fa8b76e3e47a16508adf8de7b454ecdaebd04a3b0d88805",
+    "original_register_code_sha256": "b5a00e15663498ad3df85f4b611ed0e2fc8611d9123d0035dd9201d99f1d2813",
+    "fixed_rows": 883,
+    "private_qid_absent_from_fixed_table": true,
+    "stock_platform_action_qids": [
+      "0x271e",
+      "0x271f"
+    ],
+    "stock_handler_rva": "0xd604",
+    "test_substitutions": "Scripted selection, HII lookup protocols, static data, pool and fixed-control endpoints"
+  },
+  "input_origin": "host-scripted keys, browser page, platform login and UEFI services",
+  "fresh_host_processes": 11,
+  "checks": 131,
+  "boots": [
+    {
+      "name": "missing",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "Change-only action requires an existing enabled credential",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 0
+    },
+    {
+      "name": "disabled",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "Change-only action requires an existing enabled credential",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 0
+    },
+    {
+      "name": "guards",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "A privileged-looking form without an authenticated login is denied",
+        "Owner denies invalid visit 0x271d/False/True",
+        "Owner denies invalid visit 0x2713/True/True",
+        "Owner denies invalid visit 0x271d/True/False",
+        "Selected question is independently checked",
+        "ConfigAccess owner identity is checked",
+        "AMITSE propagates lookup failure 1 before reaching the action",
+        "AMITSE propagates lookup failure 2 before reaching the action",
+        "Unknown browser action is unsupported",
+        "Wrong IFR type is unsupported",
+        "All entry guards ran before any prompt",
+        "Reauthentication as another admin during input invalidates the original turn",
+        "Refreshing the HII generation during input cancels the change",
+        "Failed owner checks preserve all bytes",
+        "Stock fixed action 0x271e receives platform input 1 with original arguments",
+        "Stock fixed action 0x271e receives platform input 2 with original arguments",
+        "Stock fixed action 0x271e receives platform input 3 with original arguments",
+        "Stock fixed action 0x271f receives platform input 1 with original arguments",
+        "Stock fixed action 0x271f receives platform input 2 with original arguments",
+        "Stock fixed action 0x271f receives platform input 3 with original arguments",
+        "All six calls reached fixed stock endpoints without a private dialog or write",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 2
+    },
+    {
+      "name": "wrong",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "wrong returns an error and displays no success",
+        "Rejected operation leaves all 128 previous bytes intact",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 3
+    },
+    {
+      "name": "mismatch",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "mismatch returns an error and displays no success",
+        "Rejected operation leaves all 128 previous bytes intact",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 3
+    },
+    {
+      "name": "cancel",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "Escape at current cancels without reporting success",
+        "Escape at new cancels without reporting success",
+        "Escape at confirmation cancels without reporting success",
+        "Rejected operation leaves all 128 previous bytes intact",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 5
+    },
+    {
+      "name": "reject",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "reject returns an error and displays no success",
+        "Rejected operation leaves all 128 previous bytes intact",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 3,
+      "SetVariable_attempts": 1,
+      "masked_dialogs": 3
+    },
+    {
+      "name": "false-success",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "false-success returns an error and displays no success",
+        "Unconfirmed storage faults the provider for this boot",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 3,
+      "SetVariable_attempts": 1,
+      "masked_dialogs": 1
+    },
+    {
+      "name": "unreadable",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "unreadable returns an error and displays no success",
+        "Unconfirmed storage faults the provider for this boot",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 3,
+      "SetVariable_attempts": 1,
+      "masked_dialogs": 1
+    },
+    {
+      "name": "change",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "Registered action CHANGING completes",
+        "Original AMITSE and the owner each resolve the selected HII ConfigAccess",
+        "Current, new, confirmation and success appear in order with masked input",
+        "Success was still absent at SetVariable and at exact-byte readback",
+        "Readback is a full generation-2 B record with a fresh salt",
+        "CHANGED acknowledges without rereading keys or rewriting the credential",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "Stock fixed action 0x271e receives platform input 1 with original arguments",
+        "Stock fixed action 0x271e receives platform input 2 with original arguments",
+        "Stock fixed action 0x271e receives platform input 3 with original arguments",
+        "Stock fixed action 0x271f receives platform input 1 with original arguments",
+        "Stock fixed action 0x271f receives platform input 2 with original arguments",
+        "Stock fixed action 0x271f receives platform input 3 with original arguments",
+        "All six calls reached fixed stock endpoints without a private dialog or write",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 3,
+      "SetVariable_attempts": 1,
+      "masked_dialogs": 3
+    },
+    {
+      "name": "cold",
+      "checks": [
+        "Stock registrar handles missing authority, allocation retry and duplicate registration",
+        "New process starts locked with the persisted B record",
+        "Leave the previous visit",
+        "Reentry rejects the other password",
+        "A fresh Ai Tweaker visit accepts the expected password",
+        "Same-page check succeeds",
+        "Cold-start verification makes no credential writes",
+        "All input requests used scripted keys",
+        "Every screen allocation is wiped and returned",
+        "No graphics transfer used a replaced protocol instance",
+        "Text attributes, cursor and framebuffer match the expected browser screen"
+      ],
+      "GetVariable": 1,
+      "SetVariable_attempts": 0,
+      "masked_dialogs": 2
+    }
+  ],
+  "ovmf": {
+    "qemu": "QEMU emulator version 11.1.0 (v11.1.0-12130-ge470268ff4)",
+    "code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "template_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "services": "OVMF HII Database/Strings, ConfigAccess discovery, pool, GOP, EFI Get/SetVariable",
+    "inputs": "scripted page, platform login and keys, initial private A record",
+    "checked_assertions": 25,
+    "cold_boots": [
+      {
+        "phase": "change",
+        "checks": [
+          "OVMF installs owner's ConfigAccess",
+          "NewPackageList publishes the single-action 0603 HII package",
+          "Size and allocate real HII export",
+          "Exported owner and complete Security forms match the build",
+          "GetString resolves Ai Tweaker Password from the installed HII handle",
+          "Test precondition installs existing A in private OVMF VARS",
+          "Setup registrar installs the handler using the real HII owner",
+          "Runtime02 binds real EFI variable services",
+          "AMITSE resolves ConfigAccess and Setup dispatches current A, new B, confirmation B",
+          "Independent EFI GetVariable matches every newly committed byte",
+          "Stock AMITSE CHANGED completes with no additional input",
+          "Ai Tweaker visit rejects A",
+          "Real firmware retry interval elapsed",
+          "Fresh Ai Tweaker visit accepts B"
+        ],
+        "VARS_before": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+        "VARS_after": "94fb782cf5b24eaea36dea7c8965423cca10f39e621b279a9ce1a6ef95e8a692"
+      },
+      {
+        "phase": "cold",
+        "checks": [
+          "OVMF installs owner's ConfigAccess",
+          "NewPackageList publishes the single-action 0603 HII package",
+          "Size and allocate real HII export",
+          "Exported owner and complete Security forms match the build",
+          "GetString resolves Ai Tweaker Password from the installed HII handle",
+          "Cold GetVariable reads the saved generation-2 credential",
+          "Setup registrar installs the handler using the real HII owner",
+          "Runtime02 binds real EFI variable services",
+          "Ai Tweaker visit rejects A",
+          "Real firmware retry interval elapsed",
+          "Fresh Ai Tweaker visit accepts B"
+        ],
+        "VARS_before": "94fb782cf5b24eaea36dea7c8965423cca10f39e621b279a9ce1a6ef95e8a692",
+        "VARS_after": "baa88db4a8c7577be1b66b4265f8829f768b8a17f6b4d91849d1646d11f9b422"
+      }
+    ]
+  },
+  "native_setup_boot_or_hardware": "not run",
+  "modified_capsule": null
+}

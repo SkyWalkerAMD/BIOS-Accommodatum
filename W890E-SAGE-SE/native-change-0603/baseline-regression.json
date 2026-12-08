@@ -1,0 +1,21 @@
+{
+  "model": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "baseline_commit": "8d59b1bce1630f7f40a68480061c84b5f5dfb053",
+  "scope": "Inherited 0603-menu regression suite, rerun separately from the new owner module",
+  "status": "PASS",
+  "core_assertions": 1844,
+  "x64_objects_compiled": 5,
+  "password_core_source_sha256": "39deea661699bb28d988c202a13470e306c95e77f5bd15dff07e2dc6908ce2a0",
+  "base_library_sha256": "0311af73f74d19a3e7ad1e69b981db8cd7127b7daf109ec3feb2a455ed67a21a",
+  "base_three_action_hii_sha256": "a2c19e11b80117898af1de90e0ea8fa8702aeefbfabfda7ce0aea312f1364ac8",
+  "hii_publication_cases": 13,
+  "host_processes": 20,
+  "host_assertions": 393,
+  "host_test_image_sha256": "ffbabda609cfd05d65eb33bd16c631bc014551f7b84bde6438c8ce8b7c748e40",
+  "ovmf_cold_boots": 5,
+  "ovmf_assertions": 182,
+  "ovmf_test_image_sha256": "03c980909a2440a53561a1c9aa04f14b4c9c3aa90639bab2c4d970c7e6d6d70d",
+  "board_menu_started": false,
+  "capsule_check": "0603 factory signatures, signed menu volume and changed-content negative controls matched capsule-0603/stock-signature.json"
+}

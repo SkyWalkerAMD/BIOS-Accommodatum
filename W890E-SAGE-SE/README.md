@@ -1,5 +1,7 @@
 # ASUS Pro WS W890E-SAGE SE
 
+[0603 Security 中修改已有 Ai Tweaker 密码的接入源码、单动作 HII 与验证结果](native-change-0603/README.md)
+
 [0603 USB BIOS FlashBack 原厂签名、原生集成缺项及实板验收顺序](capsule-0603/README.md)
 
 [0603 原厂平台 PE32 的 IA32 冷启动对照、HOB 实测与首项板级协议注册](ia32-0603/README.md)
