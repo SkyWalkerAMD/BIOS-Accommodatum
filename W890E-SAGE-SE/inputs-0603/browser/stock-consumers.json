@@ -1,0 +1,32 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "evidence": "static stock FFS/PE call sites",
+  "modules": {
+    "beaeffe1-0633-41b5-913c-9389339c2927": {
+      "ffs_sha256": "3258cc9cf3860033c9b19877038d5cc81ff6d2e2a056f143faec8119aa46cca2",
+      "pe_sha256": "94084d0a55203aec4931bbf4cf6890409e12e17f049648d72754b9a337a0243b",
+      "located_protocol": "6fd5b00c-d426-4283-9887-6cf5cf1cb1fe",
+      "service": "LocateProtocol",
+      "calls_on_located_interface": true,
+      "expression_dispatch_case": "0x60",
+      "redfish_language_prefix": true,
+      "native_setup_role_from_this_path_observed": false
+    },
+    "9d0cea63-745b-417d-bba4-e5193061c907": {
+      "ffs_sha256": "cdfb0e567b90e4dfe5e61dee75fcc9b27b0507d177a42bb30f5f7aee5230ee61",
+      "pe_sha256": "9a1cc12c32983a0df04a3d80c0326ccd9fd15af7388569ca0cab14d1c5de18eb",
+      "subscribed_guids": [
+        "073e7e01-2611-4e85-b896-a3b6767cba00",
+        "b9b038b0-e2b6-4aab-9435-4165ecfed032"
+      ],
+      "separate_callbacks": true,
+      "services": [
+        "CreateEvent",
+        "RegisterProtocolNotify"
+      ],
+      "runtime_event_observed": false
+    }
+  }
+}

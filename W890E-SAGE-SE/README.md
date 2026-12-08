@@ -1,5 +1,7 @@
 # ASUS Pro WS W890E-SAGE SE
 
+[0603 板级 HOB 的 PEI 创建者、原生 Setup 通知与继续验证所需材料](inputs-0603/README.md)
+
 [0603 原厂 AMITSE 启动实测、Setup 板级依赖和 Ai Tweaker 菜单验收状态](native-0603/README.md)
 
 [0603 Ai Tweaker 独立密码菜单组件、源码和验证结果](0603-menu/README.md)

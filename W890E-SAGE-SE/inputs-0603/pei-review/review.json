@@ -1,0 +1,71 @@
+{
+  "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "extractor_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0",
+  "hob_guid": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+  "body_files_scanned": 2343,
+  "matching_images": [
+    {
+      "ffs": "02ba5cfc-d092-4404-9e52-a1b018525056",
+      "file_type": "SMM module",
+      "section": "PE32 image",
+      "image_sha256": "7b468fb76d6f849a7d45150670a96cf369be555d6e7d938fb168ed88077d674d",
+      "guid_literals": 1
+    },
+    {
+      "ffs": "817b8ce3-be6a-4726-bf4c-a6bf690614f2",
+      "file_type": "PEI module",
+      "section": "TE image",
+      "image_sha256": "1f8eb3bf814618da6fa8a73fb51a7e1f85afba490065ab9b5635a7f032ec6974",
+      "guid_literals": 1,
+      "embedded_ascii": "SiDataInitPreMem"
+    },
+    {
+      "ffs": "9faad0ff-0e0c-4885-a738-bab4e4fa1e66",
+      "file_type": "PEI module",
+      "section": "PE32 image",
+      "image_sha256": "a2d260d3a57f99e7e6d5ef63a770c108ee33bd7f5203864ffc8b4c056fa66921",
+      "guid_literals": 1
+    },
+    {
+      "ffs": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "file_type": "PEI module",
+      "section": "PE32 image",
+      "image_sha256": "184ea776f8221e4267d1eed03a047b2c1ad224e589887e28d30ab79fcb1a2632",
+      "guid_literals": 1
+    },
+    {
+      "ffs": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "file_type": "PEI module",
+      "section": "TE image",
+      "image_sha256": "42f76b5b6fe69453439830fc585fe36d4a1bfb69d6d7453ca4d891bdae57c80a",
+      "guid_literals": 1
+    },
+    {
+      "ffs": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "file_type": "DXE driver",
+      "section": "PE32 image",
+      "image_sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+      "guid_literals": 1
+    }
+  ],
+  "c7d9baf4_conditional_creation_body_comparison": {
+    "compared_bytes": 118,
+    "identical_bytes": 108,
+    "changed_bytes_in_address_operands": 10
+  },
+  "pei_execution_observed": false,
+  "offline_tool_catalog": {
+    "sha256": "9e7a3e9d92847e97bfccd02425c21b5e417f217a433555ac01345779ddb2ce18",
+    "guid_labels": {
+      "02ba5cfc-d092-4404-9e52-a1b018525056": "SiliconDataInitSmm",
+      "71202eee-5f53-40d9-ab3d-9e0c26d96657": "AmiTseSetupEnterGuid",
+      "7650a0f2-0d91-4b0c-923b-bdcf22d16435": null,
+      "817b8ce3-be6a-4726-bf4c-a6bf690614f2": null,
+      "83e72b1e-6842-407c-96c3-6bdee8255034": null,
+      "9faad0ff-0e0c-4885-a738-bab4e4fa1e66": "FspmWrapperPeim",
+      "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f": "SiliconDataInitPeim",
+      "fd480a76-b134-4ef7-adfe-b0e054639807": "UsraProtocol",
+      "fe9af6aa-17f9-4a67-b009-e37579385de5": "SiliconDataInitDxe"
+    }
+  }
+}

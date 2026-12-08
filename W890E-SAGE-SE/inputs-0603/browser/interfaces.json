@@ -1,0 +1,53 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "guid_literal_occurrences_in_stock_pe": {
+    "EFI_FORM_BROWSER2_PROTOCOL": {
+      "guid": "b9d4c360-bcfb-4f9b-9298-53c136982258",
+      "setup": 2,
+      "amitse": 1
+    },
+    "EFI_HII_CONFIG_ACCESS_PROTOCOL": {
+      "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+      "setup": 1,
+      "amitse": 0
+    },
+    "EFI_HII_DATABASE_PROTOCOL": {
+      "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+      "setup": 1,
+      "amitse": 1
+    }
+  },
+  "prior_observation_sha256": "89d4cb3cc0aa30f721b44361b5ff53527ad3f1ba257f74eeb8818ec8e4993cba",
+  "prior_observations": [
+    {
+      "run": "browser",
+      "last_snapshot": "base",
+      "last_snapshot_event_ordinal": 37,
+      "stock_amitse_start_event_ordinal": 66,
+      "last_snapshot_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "snapshots_after_amitse_start": 0,
+      "send_form_called_by_probe": false
+    },
+    {
+      "run": "combined",
+      "last_snapshot": "setup",
+      "last_snapshot_event_ordinal": 113,
+      "stock_amitse_start_event_ordinal": 142,
+      "last_snapshot_counts": {
+        "all": 1,
+        "amitse-send-form-owner": 0,
+        "Setup-lists": 0,
+        "Setup-callback-owners": 0
+      },
+      "snapshots_after_amitse_start": 0,
+      "send_form_called_by_probe": false
+    }
+  ]
+}

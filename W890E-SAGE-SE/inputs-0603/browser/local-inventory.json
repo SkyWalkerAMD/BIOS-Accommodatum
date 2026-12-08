@@ -1,0 +1,95 @@
+{
+  "board_source": {
+    "files": 933,
+    "source_files_checked": 595,
+    "build_file_extensions": {},
+    "candidate_names": {},
+    "files_with_candidate_symbols": {
+      "EDK_form_browser_extension": 0,
+      "EDK_form_display_engine": 0,
+      "UEFI_user_manager": 0,
+      "AMI_post_manager": 0,
+      "AMI_ASUS_setup_protocol": 0
+    }
+  },
+  "board_context_zip": {
+    "files": 4636,
+    "source_files_checked": 641,
+    "build_file_extensions": {},
+    "candidate_names": {},
+    "files_with_candidate_symbols": {
+      "EDK_form_browser_extension": 0,
+      "EDK_form_display_engine": 0,
+      "UEFI_user_manager": 0,
+      "AMI_post_manager": 0,
+      "AMI_ASUS_setup_protocol": 0
+    }
+  },
+  "project_components_zip_board_sources": {
+    "files": 930,
+    "source_files_checked": 593,
+    "build_file_extensions": {},
+    "candidate_names": {},
+    "files_with_candidate_symbols": {
+      "EDK_form_browser_extension": 0,
+      "EDK_form_display_engine": 0,
+      "UEFI_user_manager": 0,
+      "AMI_post_manager": 0,
+      "AMI_ASUS_setup_protocol": 0
+    }
+  },
+  "archived_observation_metadata": {
+    "notes_name_the_board_and_version": true,
+    "notes_mark_hardware_collection": true,
+    "manifest_marks_original_main": true,
+    "manifest_post_setup_only": true,
+    "manifest_password_operations": 0,
+    "bound_structure_packet_found": true,
+    "reconciliation_grants_authority": false,
+    "parser_claims_production_callback_authority": false
+  },
+  "generic_reference_declarations": {
+    "FormBrowser2.h": {
+      "sha256_lf": "329cd243679cd5ddc8231bb72938fc9ee3b4955837810c27e8f3e73dbd144427",
+      "guid": "b9d4c360-bcfb-4f9b-9298-53c136982258",
+      "members": [
+        "SendForm",
+        "BrowserCallback"
+      ]
+    },
+    "HiiConfigAccess.h": {
+      "sha256_lf": "f9644a79ca0c1b1c71f8790816032f09eb73b8ae3f7260b2563fa75005271241",
+      "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+      "members": [
+        "ExtractConfig",
+        "RouteConfig",
+        "Callback"
+      ]
+    },
+    "HiiDatabase.h": {
+      "sha256_lf": "f0ed035611c447e0f7143602889b889ed34e4afe4c7ec00f19d231d18e7a4b7f",
+      "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+      "members": [
+        "NewPackageList",
+        "RemovePackageList",
+        "UpdatePackageList",
+        "ListPackageLists",
+        "ExportPackageLists",
+        "RegisterPackageNotify",
+        "UnregisterPackageNotify",
+        "FindKeyboardLayouts",
+        "GetKeyboardLayout",
+        "SetKeyboardLayout",
+        "GetPackageListHandle"
+      ]
+    }
+  },
+  "related_board_map": {
+    "board_slug": "asus-pro-ws-w890e-sage-se",
+    "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+    "status": "STATIC_CODE_BINDING_VERIFIED",
+    "ffs_guid": "F44363D2-E07D-4D2C-ACAC-DD73C43F6E25",
+    "package_list_guid": "F44363D2-E07D-4D2C-ACAC-DD73C43F6E25",
+    "formset_guid": "56A192DB-E822-46AB-9277-47C961A1FAE6"
+  }
+}

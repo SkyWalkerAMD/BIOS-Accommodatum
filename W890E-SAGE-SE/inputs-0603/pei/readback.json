@@ -1,0 +1,134 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "hob_guid": "7650a0f2-0d91-4b0c-923b-bdcf22d16435",
+  "inventory": {
+    "distinct_lzma_sections": 43,
+    "pei_core_peim_or_combined_files": 149,
+    "pei_executable_sections": 149,
+    "valid_ffs2_or_ffs3_volumes": 27
+  },
+  "scope": "static CAP readback",
+  "cold_boot_observed": false,
+  "images": [
+    {
+      "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "volume_cap_offset": "0x3b01000",
+      "ffs_cap_offset": "0x3b12f78",
+      "ffs_sha256": "f5e930c95d339e3c8d1355a5e7cbab45b511c08d01373c19a074e89a2310fdd2",
+      "image_format": "TE",
+      "machine": "IA32",
+      "image_sha256": "42f76b5b6fe69453439830fc585fe36d4a1bfb69d6d7453ca4d891bdae57c80a",
+      "image_bytes": 2672,
+      "ui_names": [],
+      "pei_depex_all_of": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "999e699c-b013-475e-b17b-f3a8ae5c4875"
+      ],
+      "guid_pointer_operand_rvas_in_text": [
+        "0x617"
+      ],
+      "role": "conditional producer",
+      "entry_route": "direct PEIM entry call",
+      "precondition": "LocatePpi returned an error and lookup of the target HOB returned null",
+      "entry_guard_ppi": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+      "subsequent_install_ppi": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+      "services": [
+        "LocatePpi",
+        "GetHobList",
+        "CreateHob (GUID extension)",
+        "InstallPpi"
+      ]
+    },
+    {
+      "ffs_guid": "817b8ce3-be6a-4726-bf4c-a6bf690614f2",
+      "volume_cap_offset": "0x3b01000",
+      "ffs_cap_offset": "0x3b35df0",
+      "ffs_sha256": "5798f99d7f954d2e1349d7ec7fa2f50ee9e7710c4c3ad5e269afc464d17f2913",
+      "image_format": "TE",
+      "machine": "IA32",
+      "image_sha256": "1f8eb3bf814618da6fa8a73fb51a7e1f85afba490065ab9b5635a7f032ec6974",
+      "image_bytes": 1998960,
+      "ui_names": [],
+      "pei_depex_all_of": [
+        "c133fe57-17c7-4b09-8b3c-97c189d0ab8d",
+        "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+        "6cc45765-cce4-42fd-bc56-011aaac6c9a8",
+        "90766a99-9ca5-44de-94da-dcc1d2d6da1f",
+        "104c7177-c2e6-44f0-aee3-9d0d9a52cadf",
+        "4dde9cda-8293-4f96-8218-63ea375ad18e",
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "999e699c-b013-475e-b17b-f3a8ae5c4875"
+      ],
+      "guid_pointer_operand_rvas_in_text": [
+        "0x2ff1",
+        "0xdc76f"
+      ],
+      "role": "conditional producer and separate lookup",
+      "entry_route": [
+        "DataInitPreMemTable",
+        "SiDataInitPreMem"
+      ],
+      "precondition": "named task dispatched and lookup of the target HOB returned null",
+      "services": [
+        "GetHobList",
+        "CreateHob (GUID extension)"
+      ]
+    },
+    {
+      "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+      "volume_cap_offset": "0x3e3f000",
+      "ffs_cap_offset": "0x3e9ba38",
+      "ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+      "image_format": "PE32",
+      "machine": "IA32",
+      "image_sha256": "184ea776f8221e4267d1eed03a047b2c1ad224e589887e28d30ab79fcb1a2632",
+      "image_bytes": 3328,
+      "ui_names": [],
+      "pei_depex_all_of": [
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      ],
+      "guid_pointer_operand_rvas_in_text": [
+        "0x738"
+      ],
+      "role": "conditional producer",
+      "entry_route": "direct PEIM entry call",
+      "precondition": "LocatePpi returned an error and lookup of the target HOB returned null",
+      "entry_guard_ppi": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+      "subsequent_install_ppi": "4dde9cda-8293-4f96-8218-63ea375ad18e",
+      "services": [
+        "LocatePpi",
+        "GetHobList",
+        "CreateHob (GUID extension)",
+        "InstallPpi"
+      ]
+    },
+    {
+      "ffs_guid": "9faad0ff-0e0c-4885-a738-bab4e4fa1e66",
+      "volume_cap_offset": "0x3e3f000",
+      "ffs_cap_offset": "0x3ef1b70",
+      "ffs_sha256": "bd66d9917d9078f2cebc6fb10aeab00794dbbe8e03ff03fbbb6e61d461d35136",
+      "image_format": "PE32",
+      "machine": "IA32",
+      "image_sha256": "a2d260d3a57f99e7e6d5ef63a770c108ee33bd7f5203864ffc8b4c056fa66921",
+      "image_bytes": 5888,
+      "ui_names": [],
+      "pei_depex_all_of": [
+        "7408d748-fc8c-4ee6-9288-c4bec092a410",
+        "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+        "c074660f-baef-41d8-a436-9041ff537d12"
+      ],
+      "guid_pointer_operand_rvas_in_text": [
+        "0xdad",
+        "0xdc4"
+      ],
+      "role": "transfer between two existing GUID HOBs",
+      "entry_route": "conditional wrapper branch after FspMemoryInit",
+      "source_list": "FspMemoryInit output HobListPtr",
+      "destination_list": "current platform PEI GetHobList",
+      "precondition": "matching GUID HOB found in each list",
+      "creates_target_at_either_reference": false
+    }
+  ]
+}

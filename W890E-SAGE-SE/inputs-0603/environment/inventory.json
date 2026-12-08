@@ -1,0 +1,88 @@
+{
+  "baseline_commit": "1d685fe897e1aba671d69fd602faeb52a5413a29",
+  "scope": {
+    "adjacent_parameter_board": {
+      "config_headers_read": 6,
+      "files": 8
+    },
+    "board_handoff": {
+      "config_headers_read": 1,
+      "files": 4
+    },
+    "board_research": {
+      "files": 933,
+      "sources_checked_for_machine_declarations": 888
+    },
+    "board_track": {
+      "binary_headers_read": 1,
+      "config_headers_read": 21,
+      "files": 119
+    },
+    "build_inputs": {
+      "archive_members": 14682,
+      "binary_headers_read": 3,
+      "config_headers_read": 2,
+      "files": 12,
+      "zip_archives": 5
+    },
+    "firmware": {
+      "archive_members": 2494,
+      "binary_headers_read": 2,
+      "config_headers_read": 5,
+      "files": 10,
+      "zip_archives": 6
+    },
+    "private_context": {
+      "archive_members": 16019,
+      "binary_headers_read": 176,
+      "config_headers_read": 8375,
+      "files": 12,
+      "zip_archives": 5
+    },
+    "public_board": {
+      "archive_members": 8,
+      "config_headers_read": 1,
+      "files": 1,
+      "zip_archives": 1
+    },
+    "reference_research": {
+      "files": 5,
+      "sources_checked_for_machine_declarations": 4
+    },
+    "shared_research": {
+      "files": 91,
+      "sources_checked_for_machine_declarations": 88
+    }
+  },
+  "verified_facts": {
+    "other_board_ram_test_iso_sha256": "05dccec80c7ae1c831abc39dd5e0633a0d411584dd020a646cd2642195686d3d",
+    "other_board_ram_test_iso_volume": "SAGE_N13_RAM09",
+    "stock_cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+    "stock_cap_bytes": 67112960,
+    "setup_structure_sources_with_simics_field": 1,
+    "public_se_component_efi_count": 5,
+    "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "ovmf_blank_vars_sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    "shared_qemu_matches_prior_executable": true,
+    "non_se_native_reports": 2,
+    "non_se_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "matching_se_parameter_jsons": 3
+  },
+  "se_private_binary_categories": {
+    "AMITSE layout": 1,
+    "HII forms": 36,
+    "signature material": 9,
+    "synthetic records": 8
+  },
+  "se_private_qemu_machines": {
+    "q35,accel=tcg": 24
+  },
+  "se_private_other_records": {
+    "edk2_pflash": 24,
+    "firmware_update_backend_configs": 1,
+    "members": 4636,
+    "research_snapshot_records": 1
+  },
+  "unresolved_candidate_counts": {},
+  "assessment": "no runnable SE 0603 environment identified"
+}

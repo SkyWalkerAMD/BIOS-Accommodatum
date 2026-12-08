@@ -1,0 +1,56 @@
+{
+  "board": "ASUS Pro WS W890E-SAGE SE",
+  "bios_version": "0603",
+  "cap_sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+  "evidence": "readback of two original FFS2 volumes",
+  "volumes": [
+    {
+      "volume_guid": "8ad52b63-f7ec-48c5-b2cd-45db4f14044b",
+      "cap_offset": "0x03b01000",
+      "bytes": 3260416,
+      "fsp_info": {
+        "image_id": "GNRSRFSP",
+        "image_revision": "0x02000150",
+        "component_attributes": "0x2003",
+        "configuration_signature": "GNRUPD_M",
+        "image_length_equals_fv_length": true
+      },
+      "pei_apriori_entries": 0,
+      "pei_apriori_ffs_sha256": null,
+      "candidate_modules": [
+        {
+          "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+          "ffs_sha256": "f5e930c95d339e3c8d1355a5e7cbab45b511c08d01373c19a074e89a2310fdd2",
+          "apriori_position_1_based": null
+        },
+        {
+          "ffs_guid": "817b8ce3-be6a-4726-bf4c-a6bf690614f2",
+          "ffs_sha256": "5798f99d7f954d2e1349d7ec7fa2f50ee9e7710c4c3ad5e269afc464d17f2913",
+          "apriori_position_1_based": null
+        }
+      ]
+    },
+    {
+      "volume_guid": "61c0f511-a691-4f54-974f-b9a42172ce53",
+      "cap_offset": "0x03e3f000",
+      "bytes": 1843200,
+      "fsp_info": null,
+      "pei_apriori_entries": 25,
+      "pei_apriori_ffs_sha256": "b26d6e27d9819e3e050a51cf1428bf14ac1fca77d190565de7a212f4dcc3cf46",
+      "candidate_modules": [
+        {
+          "ffs_guid": "c7d9baf4-dc9d-4b22-b4e7-7500eaa7b67f",
+          "ffs_sha256": "bce466f18cc951556aafe75bc86490713bb0a61ef83dddf59007cbaf765a1435",
+          "apriori_position_1_based": 10
+        },
+        {
+          "ffs_guid": "9faad0ff-0e0c-4885-a738-bab4e4fa1e66",
+          "ffs_sha256": "bd66d9917d9078f2cebc6fb10aeab00794dbbe8e03ff03fbbb6e61d461d35136",
+          "apriori_position_1_based": null
+        }
+      ]
+    }
+  ],
+  "pei_dispatch_observed": false,
+  "actual_hob_creation_observed": false
+}
