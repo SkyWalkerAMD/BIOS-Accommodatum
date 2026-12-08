@@ -1,0 +1,49 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_setup_pe_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "depex_sha256": "d12a82a87a03e18907763fa95c2fce2e14849cc40c49b3706eff5e2ac93ab36d",
+  "probe_efi_sha256": "387db37452e763b059433641fe10ed4409fd9505bf41213f96712f6e25fa1ff2",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "stock_setup_dxe_can_dispatch_in_test_vm": false,
+  "protocols": [
+    {
+      "guid": "6441f818-6362-4e44-b570-7dba31dd2453",
+      "installed": true
+    },
+    {
+      "guid": "1e5668e2-8481-11d4-bcf1-0080c73c8881",
+      "installed": true
+    },
+    {
+      "guid": "fd480a76-b134-4ef7-adfe-b0e054639807",
+      "installed": false
+    },
+    {
+      "guid": "13a3f0f6-264a-3ef0-f2e0-dec512342f34",
+      "installed": true
+    },
+    {
+      "guid": "83e72b1e-6842-407c-96c3-6bdee8255034",
+      "installed": false
+    },
+    {
+      "guid": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+      "installed": true
+    },
+    {
+      "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+      "installed": true
+    },
+    {
+      "guid": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+      "installed": true
+    },
+    {
+      "guid": "3152bca5-eade-433d-862e-c01cdc291f44",
+      "installed": true
+    }
+  ],
+  "scope": "LocateProtocol in OVMF; unmodified stock Setup DXE prerequisites"
+}

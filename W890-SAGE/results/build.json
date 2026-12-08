@@ -1,0 +1,12 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "compiler": "Zig 0.14.1",
+  "artifact": "W890-SAGE-0603-AiTweaker-VM.efi",
+  "artifact_type": "unsigned x64 EFI application, QEMU/OVMF test frontend",
+  "bytes": 20480,
+  "sha256": "691d10bb30d9997c9c3e09e8de948335849c9a9a986e1e93a7070850e2fedb0f",
+  "board_profile_sha256": "de737849d0631d3eaf259467466038cc68db2519099e0201be6e34a0d57bae54",
+  "protected_form_count": 27
+}

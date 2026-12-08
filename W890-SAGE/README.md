@@ -1,11 +1,54 @@
-# Pro WS W890-SAGE 0603 原厂基线
+# ASUS Pro WS W890-SAGE 0603 · Ai Tweaker 独立密码 VM01
 
-本目录提供 Ai Tweaker 独立密码开发用的只读校验器。当前进度是原厂板型和菜单定位，独立密码功能仍在开发前期。
+本次交付包含可交互的 x64 UEFI 虚拟机应用、故障注入测件、构建源码和验收记录。独立口令的登记、改密、清除、重入和 F10 已在 QEMU/OVMF 测试前端实现。ASUS 原生 Setup 的整机集成仍待完成，目前没有本板可刷写的修改版 CAP。
 
-从 ASUS 下载 Pro WS W890-SAGE 原厂 0603 ZIP，使用 Python 3.11 或更新版本在本目录运行下列命令。也可传入该 ZIP 中的原厂 CAP 路径。[ASUS BIOS 支持页](https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE)
+| 产物 | 字节 | SHA-256 |
+|---|---:|---|
+| [Ai Tweaker VM 应用](artifacts/W890-SAGE-0603-AiTweaker-VM.efi) | 20,480 | `691d10bb30d9997c9c3e09e8de948335849c9a9a986e1e93a7070850e2fedb0f` |
+| [写入失败与旧授权回归用 EFI](artifacts/W890-SAGE-0603-QA-WriteFailure.efi) | 22,016 | `f31ff0d45211e03a94d4d01c285cde9fd65c728a421eed24e460b88bb48637a4` |
+
+两份产物均为未签名 PE32+ EFI application，入口要求虚拟机提供指定的 QEMU 测试标记。每次构建从本板原厂 0603 核对 Setup 和 IFR。测试使用随机生成的口令和空白 OVMF 变量模板，公开交付包含源码与脱敏报告。[EFI 校验清单](SHA256SUMS.txt) · [构建记录](results/build.json)
+
+## 原厂入口和证据
+
+原厂 CAP 的 SHA-256 为 `405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e`，大小 67,112,960 字节。相同版本、相同大小的 W890E-SAGE SE CAP 已作为负例实测，校验器在板型摘要检查处返回 1。原厂 FlashBack 文件名为 `A5710.CAP`。[原厂来源与摘要](baseline.json) · [两板实测](qa/boards-result.json) · [ASUS 固件页](https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-w890-sage/helpdesk_bios?model2Name=Pro-WS-W890-SAGE)
+
+| 原厂路径 | 来自本板 0603 的结果 |
+|---|---|
+| Security `0x271D` | 可见的 Administrator/User 问题为 `0x17` / `0x18`，均由 AMITSE 类型 13 密码控件管理，原厂工厂为两者注册回调 RVA `0x230C4`。同名 ACTION `0x271E` / `0x271F` 位于恒真抑制条件内。 |
+| Ai Tweaker `0x2713` | Setup 根表单 `0x2710` 的 Q3 经普通 REF 进入，类型 1 回调为 `0x22D2C`。左右页签使用类型 14 和回调 `0x22E64`。IFR 引用图和原生页面目录都给出 27 个相关页面。 |
+| F10 | 原生热键扫描码 `0x14` 经过 `0x4B4D8` 到达保存处理程序。14 项原厂 x64 回放核对了控件注册、选页和热键。另有 17 项组合测试，模拟调度者先调用与交付 EFI 同一批目标文件编译的门控，再将允许的事件交给原厂代码。 |
+
+上述 RVA 都相对于本板原厂 AMITSE。独立口令使用单独的 `W890SageAiTweakerCredential` 变量和本板专用 GUID。测试记录包括原厂密码控件注册，以及独立存储与原厂命名空间的隔离。[回调与组合回放](native/README.md) · [受保护表单清单](results/board_profile.json) · [密码核心与变量格式](password/README.md)
+
+## 已验证的行为
+
+- 首次使用时，从 Security 登记 8–64 个可打印 ASCII 字符。每次改密、清除均重新验证当前口令。密码管理操作成功后立即写入 NV 并回读。授权清除保留显式停用状态，冷启动后允许直接进入。
+- 虚拟机前端通过普通入口和收藏夹测试入口验证目标表单。离开受保护子树后须重新认证。错误旧密、确认不符、保存出错、损坏记录及另一驻留实例改密都有回归。无法确定存储结果时，当前授权失效。
+- 主机回归逐一检查 27 个受保护表单和 4 个公开页面，在三种凭据状态下共执行 93 次访问与编辑权限判定。另一个已授权实例改密后，原实例的下一次导航、编辑和 F10 均撤权、丢弃未提交修改并返回主菜单。[完整表单与旧授权回归](password/stale-ui-results.json)
+- 独立验收分别启动 7 个 QEMU 进程，共用一份 OVMF pflash，37 个分组检查通过。5 次使用上表的 VM 应用，2 次使用同源故障测件。QMP 发送真实 F10 扫描码，宿主直接读回变量，核对保存成功、失败及 Esc 丢弃。用于 F10 的字段是一个虚拟机测试字节。每次运行核对启动介质上的实际 EFI 摘要。[七次冷启动报告](qa/vm-result.json) · [测试步骤](qa/README.md)
+
+## 原生集成的待验项
+
+普通引用、左右页签、收藏和历史返回需要在原生浏览器进入目标页前统一鉴权；保存时还需核对仍有权提交的受保护修改。目前组合测试中的调度者承担这些调用。原厂 Administrator/User 的设置、认证、清除及完整 ASUS F10 提交流程仍待在能运行本板原生 Setup 的环境验收。
+
+本次 OVMF 实测满足原厂 Setup DXE 的 9 项启动依赖中的 7 项。进一步将本板两份配套原厂 FFS 交给标准 PI 分派器后，两项缺失协议仍未出现。再加入原厂 AMITSE、Setup 及其页面数据，观察到了 AMITSE 加载，25 秒内未观察到分派返回或可交互的 ASUS Setup。实机刷写和冷启动由板主另行安排。[协议实测](results/native-dispatch.json) · [配套驱动试验](results/stock-services.json) · [原厂浏览器试验](results/stock-browser.json)
+
+## 离线复现
+
+在本板目录下打开 64 位 Windows PowerShell。准备 Python 3.11+、Zig 0.14.1、Unicorn 2.1.4、QEMU x86_64、配套的 OVMF CODE 与空白 VARS，以及两块板各自的 0603 输入。实测工具版本与固件摘要保存在验收记录中。以下变量示例指向提前准备的本地文件。
 
 ```powershell
-python -B verify_baseline.py .\Pro-WS-W890-SAGE-ASUS-0603.ZIP
+$stock = 'F:/inputs/Pro-WS-W890-SAGE-ASUS-0603.ZIP'
+$seCap = 'F:/inputs/Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP'
+$zig = 'F:/tools/zig-x86_64-windows-0.14.1/zig.exe'
+$qemu = 'F:/tools/qemu/qemu-system-x86_64.exe'
+$code = 'F:/tools/qemu/share/edk2-x86_64-code.fd'
+$vars = 'F:/tools/qemu/share/edk2-i386-vars.fd'
+$work = 'F:/project/BIOS-Accommodatum/.tmp-codex/W890-SAGE/reproduce'
+python -B verify_baseline.py $stock
+python -B build.py --zig $zig --firmware $stock --work "$work/ui"
+python -B reproduce.py --stock-zip $stock --se-cap $seCap --zig $zig --qemu $qemu --code $code --vars-template $vars --work $work
 ```
 
-程序先核对输入摘要，再从 Setup 中读取英文标题、表单和跳转。对本板 0603 已核实 Security 为 `0x271D`、Ai Tweaker 为 `0x2713`。W890E-SAGE SE 的 0603 已作为错板样本验证，校验器会拒绝该输入。[基线清单](baseline.json)
+若使用离线模块目录，在最后一条命令附加 `--unicorn-dir F:/tools/offline-python-modules`。复现程序分别重建两次并与两份交付 EFI 逐字节比较，随后执行回放和虚拟机验收。新报告保存在指定工作目录；随机口令和盐会使每次的 pflash 摘要不同。[完整复现入口](reproduce.py)

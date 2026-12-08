@@ -1,0 +1,129 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "formset_guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "root": 10000,
+  "security": 10013,
+  "advanced": 10004,
+  "favorites": 10001,
+  "tweaker": 10003,
+  "sample_child": 11975,
+  "protected_forms": [
+    {
+      "id": 1408,
+      "title": "Memory Thermal"
+    },
+    {
+      "id": 10003,
+      "title": "Ai Tweaker"
+    },
+    {
+      "id": 11391,
+      "title": "AVX Related Controls"
+    },
+    {
+      "id": 11392,
+      "title": "DIGI + VRM"
+    },
+    {
+      "id": 11393,
+      "title": "Overclocking Information"
+    },
+    {
+      "id": 11394,
+      "title": "Internal CPU Power Management"
+    },
+    {
+      "id": 11395,
+      "title": "Tweaker's Paradise"
+    },
+    {
+      "id": 11396,
+      "title": "Max Voltage Limits"
+    },
+    {
+      "id": 11397,
+      "title": "By Core Usage"
+    },
+    {
+      "id": 11398,
+      "title": "Die0 Specific Core"
+    },
+    {
+      "id": 11399,
+      "title": "Die1 Specific Core"
+    },
+    {
+      "id": 11400,
+      "title": "Advanced Memory Voltages"
+    },
+    {
+      "id": 11958,
+      "title": "DRAM Timing Control"
+    },
+    {
+      "id": 11959,
+      "title": "Skew Control"
+    },
+    {
+      "id": 11960,
+      "title": "Memory Training Algorithms"
+    },
+    {
+      "id": 11961,
+      "title": "memFlows"
+    },
+    {
+      "id": 11962,
+      "title": "memFlowsExt"
+    },
+    {
+      "id": 11963,
+      "title": "memFlowsExt2"
+    },
+    {
+      "id": 11964,
+      "title": "memFlowsExt3"
+    },
+    {
+      "id": 11965,
+      "title": "memFlowsExt4"
+    },
+    {
+      "id": 11966,
+      "title": "Basic Dimm ODT Control"
+    },
+    {
+      "id": 11967,
+      "title": "Advanced Dimm ODT Control"
+    },
+    {
+      "id": 11968,
+      "title": "Primary Timings Report"
+    },
+    {
+      "id": 11969,
+      "title": "Secondary Timings Report"
+    },
+    {
+      "id": 11970,
+      "title": "Third Timings Report"
+    },
+    {
+      "id": 11975,
+      "title": "Overclocking Presets"
+    },
+    {
+      "id": 11977,
+      "title": "Memory Presets"
+    }
+  ],
+  "incoming_refs": [
+    {
+      "from": 10000,
+      "question": 3,
+      "to": 10003
+    }
+  ]
+}

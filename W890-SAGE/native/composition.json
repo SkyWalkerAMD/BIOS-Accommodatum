@@ -1,0 +1,140 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "AMITSE_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "same_object_files_efi_sha256": "691d10bb30d9997c9c3e09e8de948335849c9a9a986e1e93a7070850e2fedb0f",
+  "test_dll_sha256": "d128c1d62835cd5dd939a398d25eb9f24c38f6a162ca54b7f981fea0c83bd164",
+  "compared_to_supplied_efi": true,
+  "native_protected_form_count": 27,
+  "cases": [
+    {
+      "case": "empty_store_ref",
+      "form": "0x2713",
+      "route": "ref",
+      "gate_status": 6,
+      "native_dispatched": false,
+      "native_page_after": 1
+    },
+    {
+      "case": "public_security",
+      "form": "0x271d",
+      "route": "ref",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 4
+    },
+    {
+      "case": "enrollment",
+      "credential_authority": "synthetic owner privilege",
+      "stored": true
+    },
+    {
+      "case": "public_root",
+      "form": "0x2710",
+      "route": "ref",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 1
+    },
+    {
+      "case": "wrong_secret_ref",
+      "form": "0x2713",
+      "route": "ref",
+      "gate_status": 1,
+      "native_dispatched": false,
+      "native_page_after": 1
+    },
+    {
+      "case": "valid_secret_during_throttle",
+      "form": "0x2713",
+      "route": "ref",
+      "gate_status": 7,
+      "native_dispatched": false,
+      "native_page_after": 1
+    },
+    {
+      "case": "valid_secret_ref",
+      "form": "0x2713",
+      "route": "ref",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 6
+    },
+    {
+      "case": "child_in_same_visit",
+      "form": "0x2ec7",
+      "route": "ref",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 31
+    },
+    {
+      "case": "authorized_f10",
+      "dirty_protected_value": true,
+      "reached_stock_f10_save_handler": true
+    },
+    {
+      "case": "leave_protected_tree",
+      "form": "0x2710",
+      "route": "tab",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 1
+    },
+    {
+      "case": "stale_dirty_f10_denied",
+      "dirty_protected_value": true,
+      "reached_stock_f10_save_handler": false
+    },
+    {
+      "case": "public_clean_f10",
+      "dirty_protected_value": false,
+      "reached_stock_f10_save_handler": true
+    },
+    {
+      "case": "reentry_wrong_secret_tab",
+      "form": "0x2713",
+      "route": "tab",
+      "gate_status": 1,
+      "native_dispatched": false,
+      "native_page_after": 1
+    },
+    {
+      "case": "reentry_valid_secret_tab",
+      "form": "0x2713",
+      "route": "tab",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 6
+    },
+    {
+      "case": "leave_for_favorites",
+      "form": "0x2711",
+      "route": "tab",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 2
+    },
+    {
+      "case": "direct_child_wrong_secret",
+      "form": "0x2ec7",
+      "route": "ref",
+      "gate_status": 1,
+      "native_dispatched": false,
+      "native_page_after": 2
+    },
+    {
+      "case": "direct_child_valid_secret",
+      "form": "0x2ec7",
+      "route": "ref",
+      "gate_status": 0,
+      "native_dispatched": true,
+      "native_page_after": 31
+    }
+  ],
+  "scope": "Synthetic dispatcher calls the actual compiled release gate before dispatching original stock x64 browser code.",
+  "boundaries": [
+    "The dispatcher, privilege, EFI variable services and browser objects are test fixtures.",
+    "The direct child request is synthetic. The stock REF executes up to its page assignment.",
+    "F10 executes up to the stock save handler. The fixture does not confirm or perform an OEM save."
+  ]
+}

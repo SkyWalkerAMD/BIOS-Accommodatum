@@ -1,0 +1,2 @@
+691d10bb30d9997c9c3e09e8de948335849c9a9a986e1e93a7070850e2fedb0f  artifacts/W890-SAGE-0603-AiTweaker-VM.efi
+f31ff0d45211e03a94d4d01c285cde9fd65c728a421eed24e460b88bb48637a4  artifacts/W890-SAGE-0603-QA-WriteFailure.efi

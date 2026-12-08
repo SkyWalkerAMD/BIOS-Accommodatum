@@ -1,0 +1,84 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "AMITSE_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "emulator": "Unicorn 2.1.4",
+  "cases": [
+    {
+      "path": "stock_factory_registration",
+      "question": "0x3",
+      "native_type": 1,
+      "callback_rva": "0x22d2c"
+    },
+    {
+      "path": "stock_factory_registration",
+      "question": "0x17",
+      "native_type": 13,
+      "callback_rva": "0x230c4"
+    },
+    {
+      "path": "stock_factory_registration",
+      "question": "0x18",
+      "native_type": 13,
+      "callback_rva": "0x230c4"
+    },
+    {
+      "path": "stock_factory_registration",
+      "question": "0x271e",
+      "native_type": 27,
+      "callback_rva": "0x6c5c"
+    },
+    {
+      "path": "stock_factory_registration",
+      "question": "0x271f",
+      "native_type": 27,
+      "callback_rva": "0x6c5c"
+    },
+    {
+      "path": "native_ref_page_assignment",
+      "from_page": 3,
+      "to_page": 6
+    },
+    {
+      "path": "native_ref_page_assignment",
+      "from_page": 6,
+      "to_page": 3
+    },
+    {
+      "path": "native_ref_page_assignment",
+      "from_page": 3,
+      "to_page": 6
+    },
+    {
+      "path": "native_tab_selection_and_callback",
+      "to_page": 6
+    },
+    {
+      "path": "native_tab_selection_and_callback",
+      "to_page": 3
+    },
+    {
+      "path": "native_tab_selection_and_callback",
+      "to_page": 6
+    },
+    {
+      "path": "native_unrelated_event",
+      "control": "ref",
+      "page": 3
+    },
+    {
+      "path": "native_unrelated_event",
+      "control": "tab",
+      "page": 3
+    },
+    {
+      "path": "native_f10_to_save_handler",
+      "scan": "0x14",
+      "handler": "0x20300"
+    }
+  ],
+  "scope": "Stock control registration, REF page assignment, tab selection, related event filtering and entry into the F10 save handler.",
+  "boundaries": [
+    "Control allocation and browser objects are fixtures. Form input contains no credential.",
+    "The native password dialog, authenticator, full GUI, save transaction and reboot are outside this replay."
+  ]
+}

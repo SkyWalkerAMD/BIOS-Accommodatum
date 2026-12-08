@@ -1,0 +1,210 @@
+{
+  "model": "ASUS Pro WS W890-SAGE",
+  "version": "0603",
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+  "AMITSE_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+  "AMITSESetupData_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+  "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+  "native_page_count": 383,
+  "native_protected_subtree": [
+    {
+      "page": 6,
+      "form": "0x2713"
+    },
+    {
+      "page": 7,
+      "form": "0x2c7f"
+    },
+    {
+      "page": 8,
+      "form": "0x2c80"
+    },
+    {
+      "page": 9,
+      "form": "0x2c81"
+    },
+    {
+      "page": 10,
+      "form": "0x2c82"
+    },
+    {
+      "page": 11,
+      "form": "0x2c83"
+    },
+    {
+      "page": 12,
+      "form": "0x2c84"
+    },
+    {
+      "page": 13,
+      "form": "0x2c85"
+    },
+    {
+      "page": 14,
+      "form": "0x2c86"
+    },
+    {
+      "page": 15,
+      "form": "0x2c87"
+    },
+    {
+      "page": 16,
+      "form": "0x2c88"
+    },
+    {
+      "page": 17,
+      "form": "0x2eb6"
+    },
+    {
+      "page": 18,
+      "form": "0x2eb7"
+    },
+    {
+      "page": 19,
+      "form": "0x2eb8"
+    },
+    {
+      "page": 20,
+      "form": "0x2eb9"
+    },
+    {
+      "page": 21,
+      "form": "0x2eba"
+    },
+    {
+      "page": 22,
+      "form": "0x2ebb"
+    },
+    {
+      "page": 23,
+      "form": "0x2ebc"
+    },
+    {
+      "page": 24,
+      "form": "0x2ebd"
+    },
+    {
+      "page": 25,
+      "form": "0x2ebe"
+    },
+    {
+      "page": 26,
+      "form": "0x2ebf"
+    },
+    {
+      "page": 27,
+      "form": "0x2ec0"
+    },
+    {
+      "page": 28,
+      "form": "0x2ec1"
+    },
+    {
+      "page": 29,
+      "form": "0x2ec2"
+    },
+    {
+      "page": 30,
+      "form": "0x580"
+    },
+    {
+      "page": 31,
+      "form": "0x2ec7"
+    },
+    {
+      "page": 32,
+      "form": "0x2ec9"
+    }
+  ],
+  "only_static_incoming_control": {
+    "from_form": "0x2710",
+    "question": "0x3",
+    "to_page": 6,
+    "to_form": "0x2713",
+    "hii_callback": false,
+    "native_type": 1,
+    "spf_record": "0x110e8"
+  },
+  "security": [
+    {
+      "question": "0x17",
+      "label": "Administrator Password",
+      "opcode": "PASSWORD",
+      "hii_callback": false,
+      "inside_suppress_if_true": false,
+      "native_type": 13,
+      "spf_record": "0x123f8"
+    },
+    {
+      "question": "0x18",
+      "label": "User Password",
+      "opcode": "PASSWORD",
+      "hii_callback": false,
+      "inside_suppress_if_true": false,
+      "native_type": 13,
+      "spf_record": "0x12438"
+    },
+    {
+      "question": "0x271e",
+      "label": "Administrator Password",
+      "opcode": "ACTION",
+      "hii_callback": true,
+      "inside_suppress_if_true": true,
+      "native_type": 27,
+      "spf_record": "0x122f8"
+    },
+    {
+      "question": "0x271f",
+      "label": "User Password",
+      "opcode": "ACTION",
+      "hii_callback": true,
+      "inside_suppress_if_true": true,
+      "native_type": 27,
+      "spf_record": "0x12378"
+    }
+  ],
+  "oem_password_store": {
+    "name": "AMITSESetup",
+    "guid": "c811fa38-42c8-4579-a9bb-60e94eddfb34",
+    "native_index": 5
+  },
+  "control_registry_rva": "0x96ab0",
+  "native_controls": {
+    "1": {
+      "input_rva": "0x7a3cc",
+      "callback_rva": "0x22d2c",
+      "registered": true
+    },
+    "13": {
+      "input_rva": "0x78d64",
+      "callback_rva": "0x230c4",
+      "registered": true
+    },
+    "14": {
+      "input_rva": "0x6c718",
+      "callback_rva": "0x22e64",
+      "registered": true
+    },
+    "27": {
+      "input_rva": "0x6a7fc",
+      "callback_rva": "0x6c5c",
+      "registered": true
+    }
+  },
+  "page_callback_loop": {
+    "phase": 3,
+    "rva": "0x3fa60",
+    "per_question_call": "0x3ed4c",
+    "return_status_directly_tested_as_entry_veto": false
+  },
+  "f10": {
+    "scan": "0x14",
+    "modifiers": 0,
+    "callback_rva": "0x4b4d8",
+    "save_wrapper_rva": "0x202d0",
+    "save_handler_rva": "0x20300"
+  },
+  "static_scope": "Shipped SPF and Setup IFR plus control, tab and hotkey dispatch in the stock AMITSE PE.",
+  "runtime_coverage": "Dynamic favorites, history, direct SendForm, OEM reset, full save and authentication require runtime evidence."
+}

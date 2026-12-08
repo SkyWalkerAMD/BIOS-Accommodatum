@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "hardware_tested": false,
+  "scope": "host C core and UEFI service mock",
+  "stock_namespace": {
+    "model": "ASUS Pro WS W890-SAGE",
+    "version": "0603",
+    "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "stock_formset_guid": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "uuid_v5_name": "ASUS Pro WS W890-SAGE/Ai Tweaker password/v1",
+    "credential_guid": "f8cc3901-9791-5bd2-b99b-12f68c6b2168",
+    "credential_name": "W890SageAiTweakerCredential",
+    "uefi_attributes": 3,
+    "setup_formset_varstore_declarations_checked": 62,
+    "raw_capsule_bytes_checked": 67112960,
+    "stock_guided_lzma_sections_checked": 46,
+    "expanded_bytes_checked": 38164422,
+    "key_occurrences": 0
+  },
+  "build": {
+    "zig_version": "0.14.1",
+    "zig_exe_sha256": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd",
+    "type": "host test DLL, PE32+ x86-64",
+    "imports": 0,
+    "independent_builds": 2,
+    "bytes": 14336,
+    "sha256": "96247b42f6bbd7abf85713268526b098dadb2b716f74e2e05b3408968927a661"
+  },
+  "passed": [
+    "factory state, length policy, entropy failure and verified enrollment",
+    "wrong credential, cooldown, stale visit and management reauthentication",
+    "failed change retains old bytes, new salt, new/old credentials after reload",
+    "failed clear survives reload, verified clear, persistent disabled, re-enroll",
+    "empty, torn, oversized, corrupt, foreign record, bad attributes and read failure",
+    "ambiguous outcomes fault closed; actual reload and stale writer protection",
+    "independent instances, changed record during authentication, live grant revocation"
+  ]
+}

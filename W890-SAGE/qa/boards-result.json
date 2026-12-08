@@ -1,0 +1,73 @@
+{
+  "version": "0603",
+  "model": "ASUS Pro WS W890-SAGE",
+  "cases": [
+    {
+      "case": "stock_zip",
+      "input": "Pro-WS-W890-SAGE-ASUS-0603.ZIP",
+      "bytes": 19883441,
+      "sha256": "4a09919476a7bc8502dc49602751814b986a53697a15a60dfd1581ead5c0c346",
+      "expected_acceptance": true,
+      "exit_code": 0,
+      "observed": {
+        "accepted": true,
+        "model": "ASUS Pro WS W890-SAGE",
+        "version": "0603",
+        "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+        "menus": [
+          {
+            "title": "Security",
+            "form_id": "0x271d",
+            "reference_question_id": "0x12"
+          },
+          {
+            "title": "Ai Tweaker",
+            "form_id": "0x2713",
+            "reference_question_id": "0x3"
+          }
+        ],
+        "hardware_tested": false
+      }
+    },
+    {
+      "case": "stock_cap",
+      "input": "Pro-WS-W890-SAGE-ASUS-0603.CAP",
+      "bytes": 67112960,
+      "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+      "expected_acceptance": true,
+      "exit_code": 0,
+      "observed": {
+        "accepted": true,
+        "model": "ASUS Pro WS W890-SAGE",
+        "version": "0603",
+        "cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+        "menus": [
+          {
+            "title": "Security",
+            "form_id": "0x271d",
+            "reference_question_id": "0x12"
+          },
+          {
+            "title": "Ai Tweaker",
+            "form_id": "0x2713",
+            "reference_question_id": "0x3"
+          }
+        ],
+        "hardware_tested": false
+      }
+    },
+    {
+      "case": "different_model_se_cap",
+      "input": "Pro-WS-W890E-SAGE-SE-ASUS-0603.CAP",
+      "bytes": 67112960,
+      "sha256": "c7b12934cd0904a9cd4cfca53f656931bd5164e3bc30b99b043c2c2cb39a92d1",
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "observed": {
+        "accepted": false,
+        "error": "CAP SHA-256 does not identify the approved Pro WS W890-SAGE 0603 baseline."
+      }
+    }
+  ],
+  "passed": true
+}

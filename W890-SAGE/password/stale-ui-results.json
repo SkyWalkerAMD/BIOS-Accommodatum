@@ -1,0 +1,101 @@
+{
+  "result": "PASS",
+  "hardware_tested": false,
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "scope": "production key dispatcher and credential core, host mock UEFI services",
+  "build": {
+    "zig_version": "0.14.1",
+    "zig_exe_sha256": "1ddf230367e07738c4a769eae66c1db7469e37bd520e81c86356453d0db2b9fd",
+    "type": "host test DLL, PE32+ x86-64",
+    "imports": 0,
+    "independent_builds": 2,
+    "bytes": 19456,
+    "sha256": "559a23856854edc30d36011840bc84506f7a6b887fd0895f68b324cb4ed89338"
+  },
+  "cases": [
+    {
+      "first_key_after_rotation": "child navigation",
+      "markers": [
+        "W890_VISIT_REVOKED",
+        "W890_MENU_MAIN"
+      ],
+      "staged_change_discarded": true,
+      "protected_writes": 0,
+      "returned_to_main": true
+    },
+    {
+      "first_key_after_rotation": "edit",
+      "markers": [
+        "W890_VISIT_REVOKED",
+        "W890_MENU_MAIN"
+      ],
+      "staged_change_discarded": true,
+      "protected_writes": 0,
+      "returned_to_main": true
+    },
+    {
+      "first_key_after_rotation": "F10 save",
+      "markers": [
+        "W890_F10_FAILED",
+        "W890_MENU_MAIN"
+      ],
+      "staged_change_discarded": true,
+      "protected_writes": 0,
+      "returned_to_main": true
+    }
+  ],
+  "direct_navigation": {
+    "protected_form_ids": [
+      "0x0580",
+      "0x2713",
+      "0x2C7F",
+      "0x2C80",
+      "0x2C81",
+      "0x2C82",
+      "0x2C83",
+      "0x2C84",
+      "0x2C85",
+      "0x2C86",
+      "0x2C87",
+      "0x2C88",
+      "0x2EB6",
+      "0x2EB7",
+      "0x2EB8",
+      "0x2EB9",
+      "0x2EBA",
+      "0x2EBB",
+      "0x2EBC",
+      "0x2EBD",
+      "0x2EBE",
+      "0x2EBF",
+      "0x2EC0",
+      "0x2EC1",
+      "0x2EC2",
+      "0x2EC7",
+      "0x2EC9"
+    ],
+    "public_form_ids": [
+      "0x2710",
+      "0x271D",
+      "0x2714",
+      "0x2711"
+    ],
+    "states": {
+      "factory": {
+        "protected_forms": 27,
+        "public_forms": 4,
+        "protected_direct_access": "denied"
+      },
+      "enabled_without_password": {
+        "protected_forms": 27,
+        "public_forms": 4,
+        "protected_direct_access": "denied"
+      },
+      "after_authorized_clear": {
+        "protected_forms": 27,
+        "public_forms": 4,
+        "protected_direct_access": "allowed"
+      }
+    }
+  }
+}

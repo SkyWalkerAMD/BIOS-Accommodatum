@@ -1,0 +1,57 @@
+{
+  "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+  "stock_ffs": [
+    {
+      "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "ffs_sha256": "5b531e4668254663e02a32c0eb438b96059214e3559f16e09b5d807b5f365ebb",
+      "pe_sha256": "19262570fe26127af7513529baa0778b81a89f2a818275849c10860c35d465d3",
+      "depex_sha256": "0022af439073edb110be200c19f758b076f4c818405aa7254cbe64cf48498a99"
+    },
+    {
+      "guid": "56d60ee4-5ccf-485c-bbbb-fedae2b24146",
+      "ffs_sha256": "8ee6e2c43ad0440b603d9178880f679d1aa7d7b0d90c6e298ff1fc1ad9aefbba",
+      "pe_sha256": "08976ac2896c362c4d86203ebdd0bb3fb036c175a0abb092ac76d99cf16e0f57",
+      "depex_sha256": "3a995da9c0a2d55b13e38396c9491c4bc5d919f76fe183108592b0a5f9e4e779"
+    },
+    {
+      "guid": "fe612b72-203c-47b1-8560-a66d946eb371",
+      "ffs_sha256": "9551e200e52d82d762bb850f546f267a2ab0b0a7cb6064f24ae4ced67024dbac"
+    },
+    {
+      "guid": "b1da0adf-4f77-4070-a88e-bffe1c60529a",
+      "ffs_sha256": "efa6d6480bde082d03b44d561719d886de7858ae2b8312a4fc55b87b24b767bc"
+    },
+    {
+      "guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+      "ffs_sha256": "4eb9ab4ea0f273dadabb3ca591009bb2eefc35bf141ba97949c72a46c57cf8a4"
+    }
+  ],
+  "scratch_volume_sha256": "b8287daeefffd8d8f8aa353a53c430e50a20146b3e2b6320ad26b4fafe83eac8",
+  "ovmf_code_sha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "stock_browser_included": true,
+  "driver_load_messages": [
+    "fe9af6aa-17f9-4a67-b009-e37579385de5",
+    "b1da0adf-4f77-4070-a88e-bffe1c60529a"
+  ],
+  "stock_driver_start_errors": [
+    {
+      "guid": "fe9af6aa-17f9-4a67-b009-e37579385de5",
+      "status": "Not Found"
+    }
+  ],
+  "wait_for_dispatch_seconds": 25,
+  "guest_exception_type": null,
+  "ordered_protocol_guids": [
+    "83e72b1e-6842-407c-96c3-6bdee8255034",
+    "fd480a76-b134-4ef7-adfe-b0e054639807"
+  ],
+  "dispatcher_completed": false,
+  "both_services_present_after": null,
+  "guest_markers": [
+    "W890_BEFORE_DISPATCH",
+    "W890_ABSENT",
+    "W890_ABSENT",
+    "W890_VOLUME_ACCEPTED"
+  ],
+  "scope": "byte-identical stock FFS files and original DEPEX, guest-only PI dispatch"
+}
