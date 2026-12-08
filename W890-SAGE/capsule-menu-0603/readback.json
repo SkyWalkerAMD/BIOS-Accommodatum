@@ -1,0 +1,320 @@
+{
+  "board": "ASUS Pro WS W890-SAGE",
+  "project": "A5710",
+  "bios": "0603",
+  "file": "A5710-0603-MENU-OFFLINE-REVIEW.CAP",
+  "kind": "complete capsule for offline menu review",
+  "parent_commit": "2165297954a0a1a241db169143b7a2c240c100c5",
+  "stock_cap": {
+    "bytes": 67112960,
+    "sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e"
+  },
+  "review_cap": {
+    "bytes": 67112960,
+    "sha256": "64ead0bce1220f0a67d7b0b87c0f0df90341652f9bff2ee9819195881029ad05"
+  },
+  "fid_version_fields": [
+    "05",
+    "35",
+    "06",
+    "03"
+  ],
+  "signature": {
+    "scheme": "RSA-2048 PSS / SHA-256 / MGF1-SHA256 / salt length 8",
+    "capsule_header_identical_to_factory": true,
+    "factory_signing_key_signature_valid": true,
+    "stock_payload_signature_valid": true,
+    "stock_signed_digest": "8673e7c1bce69df01a0587e9cd484c0842c0f11476c270aa28a0773ef54f5c94",
+    "review_signed_digest": "dc3bdcad16b845ed7562e2d3a286fcc48b3c2679f10ce7cbba14930477fc251e",
+    "review_payload_signature_valid": false,
+    "resigned": false,
+    "flashback_controller_tested": false
+  },
+  "volumes": {
+    "outer": {
+      "fv_name": "4f1c52d3-d824-4d2a-a2f0-ec40c23c5916",
+      "bytes": 6488064,
+      "header_checksum_valid": true,
+      "sha256": "5ebc426019b10e1c9c8d38c8b77368a5bf0143a1fd48a3f9d60bc4676c720d3a"
+    },
+    "inner": {
+      "fv_name": "5c60f367-a505-419a-859e-2a4ff6ca6fe5",
+      "bytes": 27873280,
+      "header_checksum_valid": true,
+      "sha256": "d2b795757c6cca15853942d5954d75f501989b64de54acb591142e4772634003"
+    },
+    "outer_ffs_before": 9,
+    "outer_ffs_after": 10,
+    "outer_padding_file_bytes": 17120,
+    "inner_ffs": 497,
+    "original_inner_ffs_byte_identical": 495,
+    "inner_order_unchanged": true,
+    "inner_free_bytes": 272,
+    "only_changed_physical_slot": {
+      "start": "0x1841078",
+      "end_exclusive": "0x1c7f980"
+    },
+    "all_other_physical_bytes_equal": true,
+    "changed_inner_files": {
+      "899407d7-99fe-43d8-9a21-79ec328cac21": {
+        "old_offset": "0x1469e0",
+        "new_offset": "0x1469e0",
+        "old": {
+          "bytes": 2099410,
+          "sha256": "4eb9ab4ea0f273dadabb3ca591009bb2eefc35bf141ba97949c72a46c57cf8a4"
+        },
+        "new": {
+          "bytes": 2101458,
+          "sha256": "d7ca9e549362d0bb8968ab3bb9a099e8c26e5db8e5414f983773af5b92b836c6"
+        },
+        "section_type": "0x10"
+      },
+      "fe612b72-203c-47b1-8560-a66d946eb371": {
+        "old_offset": "0x1990f10",
+        "new_offset": "0x1991710",
+        "old": {
+          "bytes": 97878,
+          "sha256": "9551e200e52d82d762bb850f546f267a2ab0b0a7cb6064f24ae4ced67024dbac"
+        },
+        "new": {
+          "bytes": 97008,
+          "sha256": "19804e8c747a6d5be7bfe2dd6839fed2239958787b3d524f51066f62802d8d06"
+        },
+        "section_type": "0x18"
+      }
+    }
+  },
+  "independent_extractor": {
+    "name": "UEFIExtract NE A75",
+    "archive_sha256": "20ff18208913d32c99e3b002717abeddaa3b6509ac62e6699e462b0f533be646",
+    "exe_sha256": "e372554c8ec1c8f1ad123d739072eb699cf011d12d2d71954bcdb63c79812fb0"
+  },
+  "extracted": {
+    "Setup": {
+      "bytes": 2101248,
+      "sha256": "80c000ca76dc878f3cb7c30e8fe0a19ac5d8efecaff257d1d394dde388cf512f"
+    },
+    "HII_from_Setup": {
+      "bytes": 1743323,
+      "sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744"
+    },
+    "AMITSESetupData": {
+      "bytes": 981208,
+      "sha256": "a747572558f16477301ef31c05d47051bfb9c0b63932ed92da1354fa45bbbfe4"
+    },
+    "AMITSE": {
+      "bytes": 908288,
+      "sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7"
+    }
+  },
+  "menu": {
+    "board": "ASUS Pro WS W890-SAGE",
+    "project": "A5710",
+    "bios": "0603",
+    "stock_cap_sha256": "405a62348e8cba330254e9fd2f4130224a0ce34287859e0014894816b5c6572e",
+    "stock_setup_sha256": "2f9676d9925eaa8d18c006ad4ef9ddaae362734b9a1f4e32089f18cd3caa9b75",
+    "stock_amitse_sha256": "ef8e27f2a8d25e0844607fa01c589faabc7dc63b791c68cdaa6765fe561435f7",
+    "stock_spf_sha256": "b16cf45d90a4faa6d63cb9c4442654cc1e62c4681c669a2ccce0d8990da9d2bb",
+    "outputs": {
+      "A5710-0603-Setup.hii": {
+        "bytes": 1743323,
+        "sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744"
+      },
+      "A5710-0603-AMITSESetupData.spf": {
+        "bytes": 981208,
+        "sha256": "a747572558f16477301ef31c05d47051bfb9c0b63932ed92da1354fa45bbbfe4"
+      },
+      "A5710-0603-Setup-menu.pe": {
+        "bytes": 2101248,
+        "sha256": "80c000ca76dc878f3cb7c30e8fe0a19ac5d8efecaff257d1d394dde388cf512f"
+      }
+    },
+    "package_list_guid": "899407d7-99fe-43d8-9a21-79ec328cac21",
+    "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "security_form": "0x271d",
+    "action": "0x70f2",
+    "question_occurrences_in_ifr": 1,
+    "direct_unconditional_form_child": true,
+    "prompt": "0x13a6",
+    "help": "0x13a7",
+    "titles": {
+      "en-US": "Set or change Ai Tweaker password",
+      "fr-FR": "Set or change Ai Tweaker password",
+      "zh-cht": "Set or change Ai Tweaker password",
+      "zh-chs": "设置或更改 Ai Tweaker 密码",
+      "ja-JP": "Set or change Ai Tweaker password",
+      "de-DE": "Set or change Ai Tweaker password",
+      "es-ES": "Set or change Ai Tweaker password",
+      "ru-RU": "Set or change Ai Tweaker password",
+      "ko-KR": "Set or change Ai Tweaker password",
+      "x-UEFI-AMI": null
+    },
+    "spf": {
+      "pages": 383,
+      "unique_original_records": 13637,
+      "setup_ifr_references_checked": 3380,
+      "security_page_index": 4,
+      "security_controls_before": 15,
+      "security_controls_after": 16,
+      "question_occurrences_in_setup_directory": 1,
+      "action_record_offset": "0xeae28",
+      "action_ifr_offset": "0xf7d",
+      "condition_displacement": 0
+    },
+    "original_ifr_instructions_preserved": 32125,
+    "original_strings_per_language": 5029,
+    "old_pages_and_controls_checked": true,
+    "setup_code_and_relocations_match_factory": true,
+    "startup_handler_integrated": false,
+    "flashback_candidate": false
+  },
+  "callbacks": {
+    "publisher": "A5710 Setup from final CAP; same driver for NewPackageList and ConfigAccess",
+    "published_hii_sha256": "9b004f26047f366d4291bb9527778457cd3c37d2bff44cbe8de55f359d8b1744",
+    "formset": "7b59104a-c00d-4158-87ff-f04d6396a915",
+    "setup_callback_rva": "0x2264",
+    "registration_scope": "three factory post-publication initializers that call the per-question registrar",
+    "registrar_rva": "0x7630",
+    "calls_by_factory_callsite_rva": {
+      "0x1cbf5": 33,
+      "0xf684": 294,
+      "0x1d07b": 26
+    },
+    "dynamic_bindings_after_each_initializer": [
+      33,
+      327,
+      353
+    ],
+    "compiled_bindings": 871,
+    "set_in_compiled_registry": false,
+    "set_in_dynamic_registry": false,
+    "registrar_interfaces": {
+      "setup_pe_export_directory_present": false,
+      "direct_text_calls_to_registrar": 3,
+      "relocated_image_pointers_to_registrar": 0
+    },
+    "host_registration_enabled": false,
+    "host_registrations": 0,
+    "focused": {
+      "page": 4,
+      "directory_rows_visited": 16,
+      "focused_zero_based_index": 15,
+      "control_type": 27,
+      "native_focus_succeeded": true,
+      "chinese_title_from_pe": "设置或更改 Ai Tweaker 密码"
+    },
+    "key_deliveries": 1,
+    "events": [
+      {
+        "event": "initial draw",
+        "setup_phases": [],
+        "setup_returns": [],
+        "registered_phases": [],
+        "counter_at_phase_return": [],
+        "counter_before": 0,
+        "counter_after": 0
+      },
+      {
+        "event": "one Enter",
+        "setup_phases": [
+          "CHANGING",
+          "CHANGED"
+        ],
+        "setup_returns": [
+          "0x8000000000000003",
+          "0x8000000000000003"
+        ],
+        "registered_phases": [],
+        "counter_at_phase_return": [
+          0,
+          0
+        ],
+        "counter_before": 0,
+        "counter_after": 0
+      },
+      {
+        "event": "ordinary redraw",
+        "setup_phases": [],
+        "setup_returns": [],
+        "registered_phases": [],
+        "counter_at_phase_return": [],
+        "counter_before": 0,
+        "counter_after": 0
+      },
+      {
+        "event": "second ordinary redraw",
+        "setup_phases": [],
+        "setup_returns": [],
+        "registered_phases": [],
+        "counter_at_phase_return": [],
+        "counter_before": 0,
+        "counter_after": 0
+      }
+    ],
+    "firmware_counter_present": false,
+    "w890_security_action_linked": false,
+    "credential_reads": 0,
+    "credential_writes": 0,
+    "original_ai_tweaker_navigation": [
+      {
+        "entry": "root REF",
+        "destination": "0x2713",
+        "selected_page": 6,
+        "efi_calls_through_page_assignment": 0
+      },
+      {
+        "entry": "tab",
+        "destination": "0x2713",
+        "selected_page": 6,
+        "efi_calls_through_page_assignment": 0
+      }
+    ],
+    "original_password_controls": [
+      {
+        "registered_questions": [
+          "0x17",
+          "0x18"
+        ],
+        "native_type": 13,
+        "input_question": "0x17",
+        "stored_state_fixture": "empty stock AMITSESetup cache",
+        "registered_control_callback_rva": "0x230c4",
+        "enter_prompt_from_browser_hii": "Create New Password",
+        "mask": "*",
+        "escape_scancode": "0x17",
+        "popup_cancel_return": "0x8000000000000003",
+        "control_return": "0x0",
+        "config_access_changing_calls": 0,
+        "text_entered": false,
+        "screen_rendered": false,
+        "observed_key_receiver_rva": "0x78d64",
+        "entries_at_key_receiver": 1
+      },
+      {
+        "registered_questions": [
+          "0x17",
+          "0x18"
+        ],
+        "native_type": 13,
+        "input_question": "0x18",
+        "stored_state_fixture": "empty stock AMITSESetup cache",
+        "registered_control_callback_rva": "0x230c4",
+        "enter_prompt_from_browser_hii": "Create New Password",
+        "mask": "*",
+        "escape_scancode": "0x17",
+        "popup_cancel_return": "0x8000000000000003",
+        "control_return": "0x0",
+        "config_access_changing_calls": 0,
+        "text_entered": false,
+        "screen_rendered": false,
+        "observed_key_receiver_rva": "0x78d64",
+        "entries_at_key_receiver": 1
+      }
+    ],
+    "test_inputs": "UEFI services, in-memory directories, frame/objects, font, Enter/Esc and empty stock password cache",
+    "authenticated_asus_session": false,
+    "complete_browser_booted": false,
+    "hardware_tested": false
+  },
+  "flashback_candidate": false
+}

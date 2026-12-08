@@ -363,19 +363,20 @@ class FactorySession:
         self.uc.mem_write(obj+32, bytes(self.uc.mem_read(descriptor, 64)))
         return obj, app, self.get(vtable+32), self.get(obj+8)
 
-    def visible_password(self, spf, named):
+    def visible_password(self, spf, named, input_question=0x18):
         # Boot services, the existing AMITSESetup cache, preallocated controls and
         # input events are fixtures. Original AMITSE code selects the methods and
         # owns the edit, mask, cancel and return. Only an empty prompt is cancelled.
-        controls = [self.factory_control(spf, named[q]) for q in (0x17, 0x18)]
-        require(all((key, cb) == (AMITSE+0x78d64, AMITSE+0x230c4) for _, _, key, cb in controls),
+        controls = {qid: self.factory_control(spf, named[qid]) for qid in (0x17, 0x18)}
+        require(all((key, cb) == (AMITSE+0x78d64, AMITSE+0x230c4) for _, _, key, cb in controls.values()),
                 "Wrong original PASSWORD control")
-        obj, app, keyboard, _ = controls[1]
+        obj, app, keyboard, _ = controls[input_question]
+        require(u16(bytes(self.uc.mem_read(obj+32, 64)), 12) == input_question, "Wrong input control")
         variables = spf[u32(spf, 0x34):]
         descriptors = self.alloc(len(variables))
         self.uc.mem_write(descriptors, variables)
         self.put(AMITSE+self.bp.relative(0x1d453, "488b15"), descriptors)
-        index = u32(spf, named[0x18]+8)
+        index = u32(spf, named[input_question]+8)
         cache = self.alloc(u32(variables, 0)*16)
         self.put(AMITSE+self.bp.relative(0x1d2b9, "488b15"), cache)
         self.put(cache+index*16, self.alloc(0x100))
@@ -416,7 +417,7 @@ class FactorySession:
         require(prompt_ids == [0x44] and self.browser_prompts[0x44] == "Create New Password" and
                 self.reg("RAX") == 0 and calls[SETUP+0x2264] == 0 and
                 all(calls[a] == 1 for a in sites[1:]), "Unexpected stock Security password input route")
-        return {"registered_questions": ["0x17", "0x18"], "native_type": 13, "input_question": "0x18",
+        return {"registered_questions": ["0x17", "0x18"], "native_type": 13, "input_question": hex(input_question),
                 "stored_state_fixture": "empty stock AMITSESetup cache", "registered_control_callback_rva": "0x230c4",
                 "enter_prompt_from_browser_hii": self.browser_prompts[0x44], "mask": "*",
                 "escape_scancode": "0x17", "popup_cancel_return": hex(UNSUPPORTED), "control_return": "0x0",
