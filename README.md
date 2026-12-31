@@ -5,6 +5,7 @@
 | 主板 | 文件 | 已完成的验证 |
 |---|---|---|
 | Pro WS W790-ACE | [1904 Ai Tweaker 独立密码 C06-R1](W790-ACE/W790-ACE-1904-AI-TWEAKER-C06-R1.zip?raw=true) | 固件结构检查和 9 次虚拟机冷启动。包内有原厂 1904 恢复镜像和只读诊断 EFI。此版本的主板 FlashBack、原生菜单与密码设置、修改、清除仍待实机验收。 |
+| ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S31 Sensor Status](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S31-SENSOR-STATUS-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S31.md) | IPMI 页显示传感器保护锁与上次保存的初始化结果，保留 S30 单次重试。295 项离线检查通过，含 45 项状态测试。未实刷。 |
 | ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S30 Sensor Retry](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S30-SENSOR-RETRY-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S30.md) | 新增传感器手动解锁和单次重试，保留 S29 刷新与 Type 38。250 项离线检查通过，含 44 项手动请求测试。未实刷。 |
 | ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S29 Refresh & Sensors](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S29-REFRESH-SENSORS-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S29.md) | 保留 S28 Type 38，针对 Not queried 和 VERSION_ERR 增加菜单恢复、只读等待和诊断。205 项离线检查通过，含 40 项 S28/S29 对照。未实刷。 |
 | ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S28 Linux KCS](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S28-LINUX-KCS-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S28.md) | 基于 S27，新增 SMBIOS Type 38 供 Linux 探测 ASMB10。165 项离线检查通过，另验证了 Linux 6.8 解码。FlashBack、开机及无脚本识别待实测。 |
