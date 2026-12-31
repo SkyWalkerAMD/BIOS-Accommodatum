@@ -1,0 +1,177 @@
+#!/usr/bin/python3 -I
+"""ASMB10 on ROG MAXIMUS Z790 HERO 3107, Ubuntu amd64."""
+import ctypes as c
+import fcntl
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+import time
+
+NODE = Path("/dev/ipmi0")
+IPMI = Path("/sys/class/ipmi")
+SI = IPMI / "ipmi0/device"
+HOTMOD = Path("/sys/module/ipmi_si/parameters/hotmod")
+DMI = Path("/sys/class/dmi/id")
+PCI = Path("/sys/bus/pci/devices")
+EXPECTED = bytes.fromhex("20 81 01 03 02 bf 3f 0a 00 93 10 0d 00 00 00")
+
+
+def require(condition, reason):
+    if not condition:
+        raise RuntimeError(reason)
+
+
+# Linux UAPI <linux/ipmi.h>, amd64. Keep buffers alive until ioctl returns.
+class Address(c.Structure):
+    _fields_ = [("type", c.c_int), ("channel", c.c_short), ("lun", c.c_ubyte)]
+
+
+class Message(c.Structure):
+    _fields_ = [("netfn", c.c_ubyte), ("cmd", c.c_ubyte),
+                ("length", c.c_ushort), ("data", c.c_void_p)]
+
+
+class Request(c.Structure):
+    _fields_ = [("addr", c.c_void_p), ("addr_len", c.c_uint),
+                ("msgid", c.c_long), ("msg", Message)]
+
+
+class Response(c.Structure):
+    _fields_ = [("kind", c.c_int)] + Request._fields_
+
+
+def get(fd, netfn, cmd, payload=b""):
+    require((c.sizeof(Request), c.sizeof(Response)) == (40, 48), "unexpected ABI")
+    addr = Address(0x0c, 0x0f, 0)
+    data = c.create_string_buffer(payload)
+    req = Request(c.addressof(addr), c.sizeof(addr), 1,
+                  Message(netfn, cmd, len(payload), c.addressof(data)))
+    fcntl.ioctl(fd, 0x8028690d, req)  # IPMICTL_SEND_COMMAND
+    require(select.select([fd], [], [], 5)[0], "IPMI reply timed out")
+    source = c.create_string_buffer(64)
+    buf = c.create_string_buffer(1024)
+    rep = Response(0, c.addressof(source), len(source), 0,
+                   Message(0, 0, len(buf), c.addressof(buf)))
+    fcntl.ioctl(fd, 0xc030690c, rep)  # IPMICTL_RECEIVE_MSG
+    require((rep.kind, rep.msgid, rep.msg.netfn, rep.msg.cmd) ==
+            (1, req.msgid, netfn + 1, cmd) and 1 <= rep.msg.length <= len(buf),
+            "unexpected IPMI reply")
+    require(buf.raw[0] == 0, f"IPMI {netfn:#x}/{cmd:#x} completion {buf.raw[0]:#x}")
+    return buf.raw[1:rep.msg.length]
+
+
+def verify(sensors=False):
+    require(NODE.is_char_device(), "missing /dev/ipmi0")
+    with NODE.open("r+b", buffering=0) as device:
+        fd = device.fileno()
+        numbers = (IPMI / "ipmi0/dev").read_text().strip().split(":")
+        require(os.fstat(fd).st_rdev == os.makedev(*map(int, numbers)),
+                "device number mismatch")
+        require(get(fd, 6, 1) == EXPECTED, "unexpected ASMB10 Get Device ID")
+        print("/dev/ipmi0 OK, ASMB10 1.3.13, IPMI 2.0")
+        if not sensors:
+            return
+        info = get(fd, 0x0a, 0x20)
+        require(len(info) >= 3, "short SDR info")
+        print("SDR records", int.from_bytes(info[1:3], "little"))
+        for rid, sid, label in [(3, 1, "CPU Temperature"), (5, 3, "MB Temperature"),
+                                (9, 28, "CPU Package Temp"), (32, 30, "CPU_FAN"),
+                                (33, 31, "CPU_OPT_FAN"), (34, 32, "MB_CHA_FAN1")]:
+            sdr = get(fd, 0x0a, 0x23, bytes([0, 0, rid, 0, 0, 255]))[2:]
+            fan = sid >= 30
+            units = "00120000780000000000" if fan else "80010000010000000000"
+            require(len(sdr) >= 48 and len(sdr) == sdr[4] + 5 and
+                    sdr[:4] == bytes([rid, 0, 0x51, 1]) and
+                    sdr[5:8] == bytes([0x20, 0, sid]) and
+                    sdr[20:30] == bytes.fromhex(units) and sdr[48:] == label.encode(),
+                    f"unexpected S27 SDR for {label}")
+            reading = get(fd, 4, 0x2d, bytes([sid]))
+            require(len(reading) >= 2, "short sensor reply")
+            value = "NA"
+            if reading[1] & 0x60 == 0x40:
+                value = (f"{reading[0] * 120} RPM" if fan else
+                         f"{int.from_bytes(reading[:1], signed=True)} C")
+            print(label, value)
+
+
+def board():
+    require(os.uname().machine == "x86_64" and c.sizeof(c.c_void_p) == 8,
+            "requires Ubuntu amd64")
+    for name, expected in [("board_vendor", "ASUSTeK COMPUTER INC."),
+                           ("board_name", "ROG MAXIMUS Z790 HERO"),
+                           ("bios_version", "3107")]:
+        require((DMI / name).read_text().strip() == expected, f"unexpected {name}")
+
+
+def address():
+    matches = []
+    for p in PCI.iterdir():
+        if (p / "class").read_text().strip() == "0x0c0701":
+            matches.append(p)
+    require(len(matches) == 1, "expected exactly one PCI KCS function")
+    p = matches[0]
+    require(p.name.startswith("0000:") and p.name.endswith(":01.0"),
+            "unexpected KCS PCI function")
+    for name, value in [("vendor", 0x1a03), ("device", 0x2402),
+                        ("subsystem_vendor", 0x1a03), ("subsystem_device", 0x2402),
+                        ("revision", 1)]:
+        require(int((p / name).read_text(), 16) == value, f"unexpected PCI {name}")
+    require((p / "driver").resolve().name == "ipmi_si" and
+            int((p / "enable").read_text()) > 0, "ipmi_si PCI binding not ready")
+    bars = (p / "resource").read_text().splitlines()
+    require(len(bars) >= 2, "missing BAR1")
+    for index, size in enumerate((0x100000, 0x40000)):
+        start, end, flags = (int(v, 16) for v in bars[index].split())
+        require(start > 0 and start % size == 0 and end - start + 1 == size and
+                flags & 0x1f00 == 0x200 and not flags & 0x30000000,
+                f"unexpected or disabled BAR{index}")
+        if index == 0:
+            bar0 = start
+    require(end < bar0 or start >= bar0 + 0x100000, "overlapping resources")
+    return start + 0xe88
+
+
+def ensure():
+    for module in ("ipmi_si", "ipmi_devintf"):
+        if not (Path("/sys/module") / module).exists():
+            subprocess.run(["/usr/sbin/modprobe", module], check=True)
+    interfaces = list(IPMI.glob("ipmi*"))
+    if interfaces or NODE.exists():
+        require(interfaces == [IPMI / "ipmi0"], "existing IPMI devices, leaving intact")
+        print("Existing ipmi0, skipping hotmod")
+    else:
+        addr = address()
+        require(HOTMOD.is_file(), "ipmi_si hotmod unavailable")
+        params = f"kcs,mem,{addr:#x},rsp=4,rsi=1,rsh=0"
+        require(not list(IPMI.glob("ipmi*")) and not NODE.exists(),
+                "IPMI appeared during discovery, retry")
+        print("Registering", params, flush=True)
+        HOTMOD.write_text(f"add,{params}\n")
+        for _ in range(50):
+            if NODE.is_char_device() and (SI / "params").is_file():
+                break
+            time.sleep(0.1)
+        require((SI / "params").read_text().strip().split(",")[:6] == params.split(","),
+                "unexpected kernel KCS binding")
+    verify()
+
+
+def main():
+    require(sys.argv[1:] in (["start"], ["check"], ["sensors"]),
+            "usage: z790-hero-ipmi start|check|sensors")
+    board()
+    if sys.argv[1] == "start":
+        with open("/run/z790-hero-ipmi.lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            ensure()
+    else:
+        verify(sys.argv[1] == "sensors")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"z790-hero-ipmi: {exc}")
