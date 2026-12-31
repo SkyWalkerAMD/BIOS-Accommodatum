@@ -5,6 +5,7 @@
 | 主板 | 文件 | 已完成的验证 |
 |---|---|---|
 | Pro WS W790-ACE | [1904 Ai Tweaker 独立密码 C06-R1](W790-ACE/W790-ACE-1904-AI-TWEAKER-C06-R1.zip?raw=true) | 固件结构检查和 9 次虚拟机冷启动。包内有原厂 1904 恢复镜像和只读诊断 EFI。此版本的主板 FlashBack、原生菜单与密码设置、修改、清除仍待实机验收。 |
+| ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S27 Sensors](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S27-SENSORS-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S27.md) | 包含 S26 刷新修正、ASMB10 传感器补登记和 BIOS 温度及转速显示。134 项离线检查通过。FlashBack、开机及传感器实测待完成。 |
 | ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S26 BMC Refresh](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S26-BMC-REFRESH-FlashBack-CANDIDATE.zip?raw=true) · [现场验收](Z790-HERO/S26.md) | 针对菜单停在 Not queried 的候选版。100 项离线检查通过，两个驱动已独立提取核对。FlashBack、启动、菜单和传感器实测待完成。 |
 | ROG MAXIMUS Z790 HERO | [3107 IPMI RC5 S25 Auto LAN](Z790-HERO/Z790-HERO-3107-IPMI-RC5-S25-AUTO-LAN-FlashBack-CANDIDATE.zip?raw=true) | 原包记录了构建时的离线检查。随后实机确认 BMC 自动选择 LAN 通道和静态 IPv4 地址写入。 |
 | ROG MAXIMUS Z790 HERO | [3107 S25 Inventory R8 公开测试镜像](Z790-HERO/Z790-HERO-3107-S25-INVENTORY-R8-PUBLIC-FIXTURE.zip?raw=true) · [本地配对构建工具](Z790-HERO/Z790-HERO-3107-S25-INVENTORY-R8-PAIRING-KIT.zip?raw=true) | 该镜像绑定模拟主机、测试 MAC 和测试证书。6 项网卡选择检查、24 项库存驱动模拟通过。工具包可复现相同的 CAP，或使用自有设备的资料本地构建。真实主机的库存上报需要匹配该主机与 BMC 的配对镜像。 |
